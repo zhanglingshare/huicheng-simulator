@@ -149,7 +149,7 @@ h1 .r{color:var(--red);text-shadow:0 0 34px rgba(255,107,96,.45)}
 (function(){
   if(!window.HC_ASOF) return;
   function off(id){return HC_OFFICIAL.metrics.find(function(m){return m.id===id;})||{};}
-  function cur(id){return HC_CURRENT.metrics.find(function(m){return m.id===id;})||{};}
+  function cur(id){return HC_CURRENT.metrics.find(function(m){return m.id===id||m.id===id+'_2609';})||{};}
   function txt(id,s){var e=document.getElementById(id);if(e)e.textContent=s;}
   txt('pPeriod',HC_ASOF.currentLabel+' · 官方口径');
   txt('pFai',(cur('fai').yoy||'').replace(/^[+\-]/,''));

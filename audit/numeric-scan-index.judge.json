@@ -1,0 +1,349 @@
+{
+ "file": "index.html",
+ "data": "hc-viz/data.js",
+ "items": [
+  {
+   "confidence": "high",
+   "id": "n001",
+   "kind": "indicator",
+   "note": "与真源2025年GDP总量1203.33亿元一致，对应指标id：gdp。"
+  },
+  {
+   "confidence": "high",
+   "id": "n002",
+   "kind": "indicator",
+   "note": "与真源2025年规上工业增加值同比增速+10.8%一致，对应指标id：ind_va。"
+  },
+  {
+   "confidence": "high",
+   "id": "n003",
+   "kind": "indicator",
+   "note": "与真源2025年规上工业利润总额42.51亿元一致，对应指标id：ind_profit。"
+  },
+  {
+   "confidence": "high",
+   "id": "n004",
+   "kind": "indicator",
+   "note": "与真源2025年规上工业利润同比增速+49.7%一致，对应指标id：ind_profit。"
+  },
+  {
+   "confidence": "high",
+   "id": "n005",
+   "kind": "indicator",
+   "note": "与真源2025年社会消费品零售总额805.68亿元一致，对应指标id：retail。"
+  },
+  {
+   "confidence": "high",
+   "id": "n006",
+   "kind": "indicator",
+   "note": "与真源2025年外贸进出口总额383.6亿元一致，对应指标id：trade。"
+  },
+  {
+   "confidence": "high",
+   "id": "n007",
+   "kind": "indicator",
+   "note": "与真源2025年外贸出口同比增速+17.6%一致，归属指标id：trade。"
+  },
+  {
+   "confidence": "high",
+   "id": "n008",
+   "kind": "indicator",
+   "note": "与真源2025年居民人均可支配收入同比增速+4.5%一致，对应指标id：income。"
+  },
+  {
+   "confidence": "high",
+   "id": "n009",
+   "kind": "indicator",
+   "note": "与真源2025年区本级一般公共预算收入64.60亿元一致，对应指标id：rev。"
+  },
+  {
+   "confidence": "high",
+   "id": "n010",
+   "kind": "indicator",
+   "note": "与真源2025年区本级一般公共预算收入同比增速+3.5%一致，对应指标id：rev。"
+  },
+  {
+   "confidence": "high",
+   "id": "n011",
+   "kind": "indicator",
+   "note": "数值37.1%对应真源2025年固定资产投资同比-37.1%的绝对值，对应指标id：fai。"
+  },
+  {
+   "confidence": "high",
+   "id": "n012",
+   "kind": "indicator",
+   "note": "数值47.3%对应真源2025年房地产开发投资同比-47.3%的绝对值，归属指标id：fai。"
+  },
+  {
+   "confidence": "high",
+   "id": "n013",
+   "kind": "indicator",
+   "note": "与真源2026年1-9月GDP总量883.46亿元一致，对应指标id：gdp。"
+  },
+  {
+   "confidence": "high",
+   "id": "n014",
+   "kind": "indicator",
+   "note": "与真源2026年1-9月规上工业增加值同比增速+0.8%一致，对应指标id：ind_va。"
+  },
+  {
+   "confidence": "high",
+   "id": "n015",
+   "kind": "indicator",
+   "note": "数值40.7%对应真源2026年1-9月固定资产投资同比-40.7%的绝对值，对应指标id：fai。"
+  },
+  {
+   "confidence": "high",
+   "id": "n016",
+   "kind": "indicator",
+   "note": "数值46.1%对应真源2026年1-9月工业投资同比-46.1%的绝对值，归属指标id：fai。"
+  },
+  {
+   "confidence": "high",
+   "id": "n017",
+   "kind": "indicator",
+   "note": "常住人口159.78万，与HC_POP的pop字段一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n018",
+   "kind": "indicator",
+   "note": "城镇化率85.74%，与HC_POP的urban字段一致"
+  },
+  {
+   "confidence": "medium",
+   "id": "n019",
+   "kind": "other",
+   "note": "数值632.69亿在数据源中无对应记录，无法核验"
+  },
+  {
+   "confidence": "high",
+   "id": "n020",
+   "kind": "indicator",
+   "note": "2025年GDP1203.33亿，与HC_OFFICIAL中gdp指标total一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n021",
+   "kind": "indicator",
+   "note": "规上工业增加值同比+10.8%，与HC_OFFICIAL中ind_va指标v一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n022",
+   "kind": "indicator",
+   "note": "规上工业利润42.51亿元，与HC_OFFICIAL中ind_profit指标sub一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n023",
+   "kind": "indicator",
+   "note": "2025年社零总额805.68亿，与HC_OFFICIAL中retail指标total一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n024",
+   "kind": "indicator",
+   "note": "2025年外贸进出口383.6亿，与HC_OFFICIAL中trade指标total一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n025",
+   "kind": "indicator",
+   "note": "出口同比+17.6%，与HC_OFFICIAL中trade指标detail出口数据一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n026",
+   "kind": "indicator",
+   "note": "区本级一般公共预算收入64.60亿，与HC_OFFICIAL中rev指标total一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n027",
+   "kind": "indicator",
+   "note": "固投同比下降37.1%，与HC_OFFICIAL中fai指标v一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n028",
+   "kind": "indicator",
+   "note": "房地产开发投资下降47.3%，与HC_OFFICIAL中fai指标detail数据一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n029",
+   "kind": "indicator",
+   "note": "2026年1-9月GDP883.46亿，与HC_CURRENT中gdp指标v一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n030",
+   "kind": "indicator",
+   "note": "2026年1-9月规上工业增加值同比+0.8%，与HC_CURRENT中ind_va指标yoy一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n031",
+   "kind": "indicator",
+   "note": "2026年1-9月固投同比下降40.7%，与HC_CURRENT中fai指标yoy一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n032",
+   "kind": "indicator",
+   "note": "2026年1-9月工业投资下降46.1%，与HC_CURRENT中fai指标note数据一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n033",
+   "kind": "indicator",
+   "note": "数据真源 HC_POP 中常住人口为 159.78 万，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n034",
+   "kind": "indicator",
+   "note": "数据真源 HC_POP 中城镇化率为 85.74%，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n035",
+   "kind": "indicator",
+   "note": "数据真源 n048 对应条目、n047 上下文明确高新区 2025 年产值为 632.69 亿，候选值匹配"
+  },
+  {
+   "confidence": "high",
+   "id": "n036",
+   "kind": "indicator",
+   "note": "数据真源 HC_OFFICIAL 中 gdp 指标 2025 年地区生产总值为 1203.33 亿，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n037",
+   "kind": "indicator",
+   "note": "数据真源 HC_OFFICIAL 中 rev 指标区本级一般公共预算收入为 64.60 亿，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n038",
+   "kind": "indicator",
+   "note": "数据真源 HC_OFFICIAL 中 ind_va 指标规上工业增加值同比增速为 +10.8%，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n039",
+   "kind": "indicator",
+   "note": "数据真源 HC_OFFICIAL 中 fai 指标固定资产投资同比下降 37.1%，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n040",
+   "kind": "indicator",
+   "note": "数据真源 HC_OFFICIAL 中 fai 明细房地产开发投资同比下降 47.3%，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n041",
+   "kind": "indicator",
+   "note": "数据真源 HC_CURRENT 中 gdp 指标 2026 年 1-9 月地区生产总值为 883.46 亿，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n042",
+   "kind": "indicator",
+   "note": "数据真源 HC_CURRENT 中 gdp 指标 2026 年 1-9 月同比增速为 +1.1%，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n043",
+   "kind": "indicator",
+   "note": "数据真源 HC_CURRENT 中 ind_va 指标 2026 年 1-9 月规上工业增加值同比增速为 +0.8%，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n044",
+   "kind": "indicator",
+   "note": "数据真源 HC_CURRENT 中 fai 指标 2026 年 1-9 月固定资产投资同比下降 40.7%，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n045",
+   "kind": "indicator",
+   "note": "数据真源 HC_CURRENT 中 fai 指标 note 明确工业投资同比下降 46.1%，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n046",
+   "kind": "indicator",
+   "note": "数据真源 HC_CURRENT 中 retail 指标 2026 年 1-9 月社会消费品零售额为 622.07 亿，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n047",
+   "kind": "indicator",
+   "note": "数据真源 HC_CURRENT 中 trade 指标 2026 年 1-9 月外贸进出口为 337.0 亿，候选值与真源一致"
+  },
+  {
+   "confidence": "high",
+   "id": "n048",
+   "kind": "indicator",
+   "note": "数据真源上下文明确高新区 2025 年产值为 632.69 亿，候选值与真源一致"
+  },
+  {
+   "confidence": "low",
+   "id": "n049",
+   "kind": "indicator",
+   "note": "镇街2025年GDP 76.5亿，数据真源仅含惠城区整体口径，无镇街分项指标，无法核验"
+  },
+  {
+   "confidence": "low",
+   "id": "n050",
+   "kind": "indicator",
+   "note": "三栋镇规上工业总产值160亿+，数据真源仅披露全区规上工业总产值937.92亿，无镇街对应数据，无法核验"
+  },
+  {
+   "confidence": "low",
+   "id": "n051",
+   "kind": "indicator",
+   "note": "马安镇2025年GDP 70.46亿，数据真源仅覆盖惠城区整体GDP，无镇街层级数据，无法核验"
+  },
+  {
+   "confidence": "low",
+   "id": "n052",
+   "kind": "indicator",
+   "note": "马安镇规上工业总产值142.53亿，数据真源无镇街工业产值分项，仅含全区口径数据，无法核验"
+  },
+  {
+   "confidence": "low",
+   "id": "n053",
+   "kind": "indicator",
+   "note": "汝湖镇2025年GDP 40.12亿，数据真源未收录镇街GDP数据，仅含全区整体指标，无法核验"
+  },
+  {
+   "confidence": "low",
+   "id": "n054",
+   "kind": "indicator",
+   "note": "汝湖镇规上工业产值36.86亿，数据真源无镇街层级工业产值数据，无法核验"
+  },
+  {
+   "confidence": "high",
+   "id": "n055",
+   "kind": "indicator",
+   "note": "惠城区常住人口159.78万，与数据真源HC_POP中pop字段159.78完全一致，数据准确"
+  },
+  {
+   "confidence": "high",
+   "id": "n056",
+   "kind": "indicator",
+   "note": "惠城区城镇化率85.74%，与数据真源HC_POP中urban字段85.74%完全一致，数据准确"
+  }
+ ],
+ "usage_total": 24776,
+ "response_ids": [
+  "resp_021796984515590402c3547e09b7409e300241a04980e2234131d",
+  "resp_0217969845269350ae72b855aef2dbc0c2680f9ad70d7104c08f5",
+  "resp_021796984536706b75b42a52114d75a63a7057f0ece04dd236e45",
+  "resp_021796984551121b3148bc0f12eba71a521be845022282416d09a"
+ ]
+}

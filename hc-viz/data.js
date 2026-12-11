@@ -32,17 +32,19 @@ const HC_OFFICIAL={year:2025,period:'2025 全年',source:HC_SOURCE,metrics:[
 ]};
 
 // 2026 年 1-9 月当期快报（2026-11-03 发布）——与 2025 全年口径分层，增速不可直接相加或比较
+// id 命名规则：HC_OFFICIAL 用裸 id（全站默认口径），HC_CURRENT 一律加 _2609 期次后缀。
+// 禁止两期共用同一个 id——按 id 取数会静默命中先出现的 2025 全年，显示错期数据。
 const HC_CURRENT={period:'2026年1-9月',periodShort:'1-9月',released_at:'2026-11-03',
  source:'http://www.hcq.gov.cn/zfxxgkml/hcqtjj/ywgz/content/post_5886184.html',
  metrics:[
-  {id:'gdp',k:'地区生产总值',v:'883.46',unit:'亿元',yoy:'+1.1%',status:'b',note:'全市 4712.55 亿、+3.7%'},
-  {id:'gdp2',k:'第二产业',v:'237.92',unit:'亿元',yoy:'-1.6%',status:'b',note:'上半年 -4.1%，降幅收窄 2.5pct'},
-  {id:'ind_va',k:'规上工业增加值',yoy:'+0.8%',status:'b',note:'全市 +7.1%；1-8 月曾 +1.4%'},
-  {id:'fai',k:'固定资产投资',yoy:'-40.7%',status:'b',note:'比上半年收窄 7.7pct；工业投资 -46.1%'},
-  {id:'retail',k:'社会消费品零售',v:'622.07',unit:'亿元',yoy:'+2.0%',status:'n',note:'全市 +0.3%'},
-  {id:'trade',k:'外贸进出口',v:'337.0',unit:'亿元',yoy:'+11.4%',status:'n',note:'出口 167.4 亿、+4.4%（比 1-8 月回落 10.8pct）'},
-  {id:'rev',k:'区本级一般公共预算收入',v:'46.05',unit:'亿元',yoy:'-4.1%',status:'b',note:'税收 26.30 亿、+1.7%'},
-  {id:'proj',k:'重点项目进度',yoy:'71.27%',status:'n',note:'138 宗 · 年度计划 144.59 亿 · 完成 103.05 亿 · 产业类仅 60.83%'}
+  {id:'gdp_2609',k:'地区生产总值',v:'883.46',unit:'亿元',yoy:'+1.1%',status:'b',note:'全市 4712.55 亿、+3.7%'},
+  {id:'gdp2_2609',k:'第二产业',v:'237.92',unit:'亿元',yoy:'-1.6%',status:'b',note:'上半年 -4.1%，降幅收窄 2.5pct'},
+  {id:'ind_va_2609',k:'规上工业增加值',yoy:'+0.8%',status:'b',note:'全市 +7.1%；1-8 月曾 +1.4%'},
+  {id:'fai_2609',k:'固定资产投资',yoy:'-40.7%',status:'b',note:'比上半年收窄 7.7pct；工业投资 -46.1%'},
+  {id:'retail_2609',k:'社会消费品零售',v:'622.07',unit:'亿元',yoy:'+2.0%',status:'n',note:'全市 +0.3%'},
+  {id:'trade_2609',k:'外贸进出口',v:'337.0',unit:'亿元',yoy:'+11.4%',status:'n',note:'出口 167.4 亿、+4.4%（比 1-8 月回落 10.8pct）'},
+  {id:'rev_2609',k:'区本级一般公共预算收入',v:'46.05',unit:'亿元',yoy:'-4.1%',status:'b',note:'税收 26.30 亿、+1.7%'},
+  {id:'proj_2609',k:'重点项目进度',yoy:'71.27%',status:'n',note:'138 宗 · 年度计划 144.59 亿 · 完成 103.05 亿 · 产业类仅 60.83%'}
 ],
  targets:[
   {k:'GDP 增长',goal:'+6%',actual:'+1.1%',gap:'-4.9pct'},

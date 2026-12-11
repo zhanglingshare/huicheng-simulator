@@ -89,5 +89,24 @@ for (const f of evFiles) {
   } catch (e) { bad(f + ' 解析失败: ' + e.message); }
 }
 
+console.log('── 3.5) 指标真源 id 命名空间 ──');
+{
+  const dp = path.join(root, 'hc-viz', 'data.js');
+  if (!fs.existsSync(dp)) bad('缺少 hc-viz/data.js');
+  else {
+    try {
+      const w = {};
+      new Function('window', fs.readFileSync(dp, 'utf8'))(w);
+      const off = new Set((w.HC_OFFICIAL && w.HC_OFFICIAL.metrics || []).map(m => m.id));
+      const curIds = (w.HC_CURRENT && w.HC_CURRENT.metrics || []).map(m => m.id);
+      const collide = curIds.filter(id => off.has(id));
+      if (collide.length) bad('两期共用 id ' + collide.length + ' 个（' + collide.join('、') + '）：当期 id 必须带期次后缀');
+      else ok('两期 id 互斥，当期 ' + curIds.length + ' 个指标全部带期次后缀');
+      const dup = curIds.filter((id, i) => curIds.indexOf(id) !== i);
+      if (dup.length) bad('HC_CURRENT 内部 id 重复: ' + [...new Set(dup)].join('、'));
+    } catch (e) { bad('data.js 求值失败: ' + e.message); }
+  }
+}
+
 console.log(fails ? `\n✗ 共 ${fails} 项失败` : '\n✓ 全部通过');
 process.exit(fails ? 1 : 0);

@@ -1,0 +1,20 @@
+{
+  "run_id": "demo-20261211",
+  "max_parallel": 2,
+  "tasks": [
+    {
+      "id": "clean-empty",
+      "territory": "intel",
+      "deps": [],
+      "cmd": "",
+      "est_tokens": 2000
+    },
+    {
+      "id": "rogue-touch-html",
+      "territory": "intel",
+      "deps": [],
+      "cmd": "printf '<!-- rogue -->' >> index.html",
+      "est_tokens": 2000
+    }
+  ]
+}

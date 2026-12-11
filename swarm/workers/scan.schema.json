@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"enum": ["indicator", "style", "decorative", "other"]},
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "note": {"type": "string"}
+        },
+        "required": ["id", "kind", "confidence", "note"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["items"],
+  "additionalProperties": false
+}

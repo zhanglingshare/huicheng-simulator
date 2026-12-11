@@ -1,0 +1,36 @@
+{
+  "_comment": "领地定义：把 skill 里的文字红线变成可执行的白名单。deny 优先于 allow。",
+  "intel": {
+    "allow": ["hot.json", "life.json"],
+    "deny": ["*.html", "hc-viz/*", "model.js", "data/*", "swarm/*"],
+    "verifiers": ["python3 {verifiers}/validate_json.py {wt}"],
+    "note": "只改页面新闻流两个 json，绝不碰 html 与真源"
+  },
+  "audit": {
+    "allow": ["hc-viz/data.js", "audit/*.md"],
+    "deny": ["*.html", "model.js", "hot.json", "life.json", "data/*", "swarm/*"],
+    "verifiers": [
+      "node {verifiers}/validate_data.js {wt}",
+      "node {verifiers}/check_html_syntax.js"
+    ],
+    "note": "只改模型底座真源与当日报告，model.js 永不入界"
+  },
+  "relations": {
+    "allow": ["data/relationship-*.json"],
+    "deny": ["*.html", "model.js", "hc-viz/*", "hot.json", "life.json", "swarm/*"],
+    "verifiers": ["python3 {verifiers}/validate_relations.py {wt}"],
+    "note": "只改关系底座三文件"
+  },
+  "scan": {
+    "allow": ["audit/*.json", "audit/*.md"],
+    "deny": ["*.html", "hc-viz/*", "model.js", "hot.json", "life.json", "data/*", "swarm/*"],
+    "verifiers": ["python3 {verifiers}/verify_scan.py {wt}"],
+    "note": "只写审计产物，一行代码都不许改"
+  },
+  "code": {
+    "allow": ["*.html", "*.css", "ui/*", "lens/*", "assets/*"],
+    "deny": ["model.js", "hc-viz/*", "hot.json", "life.json", "data/*", "swarm/*"],
+    "verifiers": ["node {verifiers}/check_html_syntax.js"],
+    "note": "页面结构与样式；参数层与真源层永不可由代码线改"
+  }
+}

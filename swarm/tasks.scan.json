@@ -1,0 +1,14 @@
+{
+  "_comment": "第一轮真实任务：扫描首页硬编码数字，方舟判性质，脚本复核。",
+  "run_id": "scan-20261211",
+  "max_parallel": 1,
+  "tasks": [
+    {
+      "id": "scan-index",
+      "territory": "scan",
+      "deps": [],
+      "cmd": "python3 swarm/workers/extract_candidates.py index.html --out audit/numeric-scan-index.candidates.json && python3 swarm/workers/judge_numbers.py --candidates audit/numeric-scan-index.candidates.json --data hc-viz/data.js --out audit/numeric-scan-index.judge.json && python3 swarm/workers/match_data.py --judged audit/numeric-scan-index.judge.json --data hc-viz/data.js --out audit/numeric-scan-index.json",
+      "est_tokens": 30000
+    }
+  ]
+}

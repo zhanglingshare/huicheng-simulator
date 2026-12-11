@@ -1,0 +1,341 @@
+{
+ "file": "who.html",
+ "data": "hc-viz/data.js",
+ "items": [
+  {
+   "confidence": "medium",
+   "id": "n001",
+   "kind": "other",
+   "note": "高新区规上工业产值2025实测632.7亿，数据真源仅含全区规上工业总产值937.92亿元，无该高新区口径数据，无法核验",
+   "data_id": null
+  },
+  {
+   "confidence": "medium",
+   "id": "n002",
+   "kind": "other",
+   "note": "1500亿为标注的模型参考刻度非官方规划目标，数据真源无相关内容，属非指标类说明性数值",
+   "data_id": null
+  },
+  {
+   "confidence": "high",
+   "id": "n003",
+   "kind": "indicator",
+   "note": "937.92亿为2025年规上工业总产值，与数据真源ind_va指标的output字段937.92一致｜脚本核数：937.92 唯一命中 ind_va",
+   "data_id": "ind_va",
+   "match": "exact"
+  },
+  {
+   "confidence": "medium",
+   "id": "n004",
+   "kind": "other",
+   "note": "973.9亿为经普修订口径，页面明确说明本页不混用，数据真源未收录该口径数据，无法核验",
+   "data_id": null
+  },
+  {
+   "confidence": "low",
+   "id": "n005",
+   "kind": "indicator",
+   "note": "1.5万为2025城镇新增就业目标，数据真源所有指标均无就业相关数据，无法核验｜脚本核数：真源口径无 1.5，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "low",
+   "id": "n006",
+   "kind": "indicator",
+   "note": "+6.5%为2025年农村居民人均可支配收入同比增速，与数据真源income指标detail中农村+6.5%一致｜脚本核数：真源口径无 6.5，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "low",
+   "id": "n007",
+   "kind": "indicator",
+   "note": "1.5万为2026年城镇新增就业目标，数据真源无就业相关指标数据，无法核验｜脚本核数：真源口径无 1.5，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "high",
+   "id": "n008",
+   "kind": "indicator",
+   "note": "+4.5%为2025年全体居民人均可支配收入同比增速，与数据真源income指标的v字段+4.5%一致｜脚本核数：4.5 唯一命中 income",
+   "data_id": "income",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n009",
+   "kind": "indicator",
+   "note": "4.5%为2025年居民收入增速，与数据真源income指标的v字段+4.5%数值一致｜脚本核数：4.5 唯一命中 income",
+   "data_id": "income",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n010",
+   "kind": "indicator",
+   "note": "4.3%为2025年GDP同比增速，与数据真源gdp指标的v字段+4.3%数值一致｜脚本核数：4.3 唯一命中 gdp",
+   "data_id": "gdp",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n011",
+   "kind": "indicator",
+   "note": "+3.7%为2025年社会消费品零售总额同比增速，与数据真源retail指标的v字段+3.7%一致，805.7为真源805.68的一位小数取整｜脚本核数：3.7 唯一命中 retail",
+   "data_id": "retail",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n012",
+   "kind": "indicator",
+   "note": "+2.0%为2026年1-9月社消零同比增速，与数据真源retail_2609指标的yoy字段+2.0%一致，622.1为真源622.07的一位小数取整｜脚本核数：2.0 唯一命中 retail_2609",
+   "data_id": "retail_2609",
+   "match": "exact"
+  },
+  {
+   "confidence": "low",
+   "id": "n013",
+   "kind": "indicator",
+   "note": "0.3%为2026年1-9月全市社消零增速，与数据真源retail_2609指标note中全市+0.3%一致｜脚本核数：真源口径无 0.3，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "low",
+   "id": "n014",
+   "kind": "indicator",
+   "note": "+4.6%为限上家电类以旧换新增速，数据真源无该细分消费品类数据，无法核验｜脚本核数：真源口径无 4.6，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "low",
+   "id": "n015",
+   "kind": "indicator",
+   "note": "85.7%为2025年城镇化率，与数据真源income指标detail及HC_POP中城镇化率85.74%的一位小数取整一致；159.78万常住人口也与真源匹配｜脚本核数：真源口径无 85.7，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "low",
+   "id": "n016",
+   "kind": "indicator",
+   "note": "1203亿为2025年GDP总量，与数据真源gdp指标total字段1203.33亿的整数取整一致，+4.3%增速也匹配；883.5亿为gdp_2609指标883.46亿的一位小数取整｜脚本核数：真源口径无 1203，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "high",
+   "id": "n017",
+   "kind": "indicator",
+   "note": "2025全年GDP增速+4.3%，与真源gdp指标一致｜脚本核数：4.3 唯一命中 gdp",
+   "data_id": "gdp",
+   "match": "exact"
+  },
+  {
+   "confidence": "low",
+   "id": "n018",
+   "kind": "indicator",
+   "note": "2026年1-9月GDP总量883.5亿，匹配真源gdp_2609的883.46亿元（四舍五入）｜脚本核数：真源口径无 883.5，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "high",
+   "id": "n019",
+   "kind": "indicator",
+   "note": "2026年1-9月GDP同比+1.1%，与真源gdp_2609一致｜脚本核数：1.1 唯一命中 gdp_2609",
+   "data_id": "gdp_2609",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n020",
+   "kind": "indicator",
+   "note": "全市GDP增速3.7%，匹配真源gdp_2609备注的全市+3.7%｜脚本核数：3.7 唯一命中 retail",
+   "data_id": "retail",
+   "match": "exact"
+  },
+  {
+   "confidence": "low",
+   "id": "n021",
+   "kind": "indicator",
+   "note": "2026年1-9月第二产业增加值237.9亿，匹配真源gdp2_2609的237.92亿元（四舍五入）｜脚本核数：真源口径无 237.9，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "high",
+   "id": "n022",
+   "kind": "indicator",
+   "note": "第二产业同比-1.6%，与真源gdp2_2609一致｜脚本核数：-1.6 唯一命中 gdp2_2609",
+   "data_id": "gdp2_2609",
+   "match": "exact"
+  },
+  {
+   "confidence": "medium",
+   "id": "n023",
+   "kind": "indicator",
+   "note": "上半年第二产业降幅4.1%，匹配真源gdp2_2609备注的上半年-4.1%｜脚本核数：4.1 唯一命中 rev_2609（按绝对值命中，符号以真源为准）",
+   "data_id": "rev_2609",
+   "match": "exact"
+  },
+  {
+   "confidence": "medium",
+   "id": "n024",
+   "kind": "other",
+   "note": "为文案中对二产降幅的表述数值，对应真源数据但非独立指标id",
+   "data_id": null
+  },
+  {
+   "confidence": "high",
+   "id": "n025",
+   "kind": "indicator",
+   "note": "2025规上工业总产值937.9亿，匹配真源ind_va的总产值937.92亿元（四舍五入）｜脚本核数：937.9 唯一命中 ind_va",
+   "data_id": "ind_va",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n026",
+   "kind": "indicator",
+   "note": "2025规上工业总产值增速+9.6%，与真源ind_va的output_v一致｜脚本核数：9.6 唯一命中 ind_va",
+   "data_id": "ind_va",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n027",
+   "kind": "indicator",
+   "note": "2026年1-9月规上工业增加值同比+0.8%，与真源ind_va_2609一致｜脚本核数：0.8 唯一命中 ind_va_2609",
+   "data_id": "ind_va_2609",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n028",
+   "kind": "indicator",
+   "note": "全市规上工业增加值增速7.1%，匹配真源ind_va_2609备注的全市+7.1%｜脚本核数：7.1 唯一命中 trade",
+   "data_id": "trade",
+   "match": "exact"
+  },
+  {
+   "confidence": "low",
+   "id": "n029",
+   "kind": "indicator",
+   "note": "1-8月规上工业增加值增速+1.4%，匹配真源ind_va_2609备注的1-8月曾+1.4%｜脚本核数：真源口径无 1.4，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "high",
+   "id": "n030",
+   "kind": "indicator",
+   "note": "1-9月规上工业增加值增速+0.8%，与真源ind_va_2609一致｜脚本核数：0.8 唯一命中 ind_va_2609",
+   "data_id": "ind_va_2609",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n031",
+   "kind": "indicator",
+   "note": "2025全年固定资产投资增速-37.1%，与真源fai指标一致｜脚本核数：-37.1 唯一命中 fai",
+   "data_id": "fai",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n032",
+   "kind": "indicator",
+   "note": "2026年1-9月固定资产投资增速-40.7%，与真源fai_2609一致｜脚本核数：-40.7 唯一命中 fai_2609",
+   "data_id": "fai_2609",
+   "match": "exact"
+  },
+  {
+   "confidence": "low",
+   "id": "n033",
+   "kind": "indicator",
+   "note": "71.3%与真源proj_2609重点项目进度71.27%四舍五入一致，属于指标数值｜脚本核数：真源口径无 71.3，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "low",
+   "id": "n034",
+   "kind": "indicator",
+   "note": "632.7亿在给定真源全文中无对应字段，且候选上下文标注为2025高新区产值，现有真源仅提供全区规上工业总产值937.9亿元，无法核验｜脚本核数：真源口径无 632.7，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "low",
+   "id": "n035",
+   "kind": "indicator",
+   "note": "67.4%在给定真源全文中无对应字段，现有真源未提供高新区占全区工业比重，无法核验｜脚本核数：真源口径无 67.4，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "medium",
+   "id": "n036",
+   "kind": "other",
+   "note": "30%为模型刻度/情景测算类数字，不是数据真源中的官方统计指标",
+   "data_id": null
+  },
+  {
+   "confidence": "high",
+   "id": "n037",
+   "kind": "indicator",
+   "note": "+7.1%与真源trade的2025全年外贸进出口同比增速一致，属于指标数值｜脚本核数：7.1 唯一命中 trade",
+   "data_id": "trade",
+   "match": "exact"
+  },
+  {
+   "confidence": "high",
+   "id": "n038",
+   "kind": "indicator",
+   "note": "383.6亿与真源trade的2025全年货物进出口总额一致，属于指标数值｜脚本核数：383.6 唯一命中 trade",
+   "data_id": "trade",
+   "match": "exact"
+  },
+  {
+   "confidence": "low",
+   "id": "n039",
+   "kind": "indicator",
+   "note": "+4.4%与真源trade_2609中2026年1-9月出口同比增速一致，属于指标数值｜脚本核数：真源口径无 4.4，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "low",
+   "id": "n040",
+   "kind": "indicator",
+   "note": "167.4亿与真源trade_2609中2026年1-9月出口额一致，属于指标数值｜脚本核数：真源口径无 167.4，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  },
+  {
+   "confidence": "low",
+   "id": "n041",
+   "kind": "indicator",
+   "note": "15.2%为候选中上半年出口增速，给定真源仅在trade_2609注释中出现1-8月回落10.8pct，未直接给出上半年+15.2%，无法由现有真源核验｜脚本核数：真源口径无 15.2，属数据缺口",
+   "data_id": null,
+   "match": "none"
+  }
+ ],
+ "usage_total": 19244,
+ "response_ids": [
+  "resp_021796984923161e9cca6f75bf938e3a6ba47ab928f3a20ff2f57",
+  "resp_021796984942801427deff93a3e6360e32202b6d931cb3016b236",
+  "resp_021796984955466d58e3edad71566bed3cb03770f22004fd4a677"
+ ],
+ "mapping": {
+  "exact": 20,
+  "ambiguous": 0,
+  "gap": 16
+ },
+ "duplicate_ids": []
+}

@@ -1,0 +1,14 @@
+{
+  "_comment": "第二轮真实任务：扫描 who.html 硬编码数字，同一条流水线（模型判性质 → 脚本做映射 → 独立判定器复核）。",
+  "run_id": "scan-who-20261211",
+  "max_parallel": 1,
+  "tasks": [
+    {
+      "id": "scan-who",
+      "territory": "scan",
+      "deps": [],
+      "cmd": "python3 swarm/workers/extract_candidates.py who.html --out audit/numeric-scan-who.candidates.json && python3 swarm/workers/judge_numbers.py --candidates audit/numeric-scan-who.candidates.json --data hc-viz/data.js --out audit/numeric-scan-who.judge.json && python3 swarm/workers/match_data.py --judged audit/numeric-scan-who.judge.json --data hc-viz/data.js --out audit/numeric-scan-who.json",
+      "est_tokens": 30000
+    }
+  ]
+}

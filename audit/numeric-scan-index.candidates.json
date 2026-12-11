@@ -1,0 +1,454 @@
+{
+ "file": "index.html",
+ "count": 56,
+ "candidates": [
+  {
+   "id": "n001",
+   "value": "1203.33亿",
+   "pos": 11868,
+   "line": 207,
+   "before": "=\"lab-tag\">信息流 · 20 条公开数据</div>       <div class=\"lane\">         <div class=\"chip c1\">GDP",
+   "after": "</div>         <div class=\"chip c2\">规上增加值 +10.8%</div>         <div class=\"chip c3\">利润 42."
+  },
+  {
+   "id": "n002",
+   "value": "+10.8%",
+   "pos": 11918,
+   "line": 208,
+   "before": "lane\">         <div class=\"chip c1\">GDP 1203.33亿</div>         <div class=\"chip c2\">规上增加值",
+   "after": "</div>         <div class=\"chip c3\">利润 42.51亿 +49.7%</div>         <div class=\"chip c4\">社零"
+  },
+  {
+   "id": "n003",
+   "value": "42.51亿",
+   "pos": 11963,
+   "line": 209,
+   "before": "33亿</div>         <div class=\"chip c2\">规上增加值 +10.8%</div>         <div class=\"chip c3\">利润",
+   "after": "+49.7%</div>         <div class=\"chip c4\">社零 805.68亿</div>         <div class=\"chip c5\">外"
+  },
+  {
+   "id": "n004",
+   "value": "+49.7%",
+   "pos": 11970,
+   "line": 209,
+   "before": "v>         <div class=\"chip c2\">规上增加值 +10.8%</div>         <div class=\"chip c3\">利润 42.51亿",
+   "after": "</div>         <div class=\"chip c4\">社零 805.68亿</div>         <div class=\"chip c5\">外贸 383.6"
+  },
+  {
+   "id": "n005",
+   "value": "805.68亿",
+   "pos": 12015,
+   "line": 210,
+   "before": "/div>         <div class=\"chip c3\">利润 42.51亿 +49.7%</div>         <div class=\"chip c4\">社零",
+   "after": "</div>         <div class=\"chip c5\">外贸 383.6亿</div>         <div class=\"chip c6\">出口 +17.6%"
+  },
+  {
+   "id": "n006",
+   "value": "383.6亿",
+   "pos": 12061,
+   "line": 211,
+   "before": "49.7%</div>         <div class=\"chip c4\">社零 805.68亿</div>         <div class=\"chip c5\">外贸",
+   "after": "</div>         <div class=\"chip c6\">出口 +17.6%</div>         <div class=\"chip c7\">收入 63776"
+  },
+  {
+   "id": "n007",
+   "value": "+17.6%",
+   "pos": 12106,
+   "line": 212,
+   "before": "05.68亿</div>         <div class=\"chip c5\">外贸 383.6亿</div>         <div class=\"chip c6\">出口",
+   "after": "</div>         <div class=\"chip c7\">收入 63776 +4.5%</div>       </div>       <div class=\"la"
+  },
+  {
+   "id": "n008",
+   "value": "+4.5%",
+   "pos": 12157,
+   "line": 213,
+   "before": "</div>         <div class=\"chip c6\">出口 +17.6%</div>         <div class=\"chip c7\">收入 63776",
+   "after": "</div>       </div>       <div class=\"lane\">         <div class=\"chip c1\">财政 64.60亿 +3.5%<"
+  },
+  {
+   "id": "n009",
+   "value": "64.60亿",
+   "pos": 12239,
+   "line": 216,
+   "before": "入 63776 +4.5%</div>       </div>       <div class=\"lane\">         <div class=\"chip c1\">财政",
+   "after": "+3.5%</div>         <div class=\"chip r c2\">固投 −37.1%</div>         <div class=\"chip r c3\""
+  },
+  {
+   "id": "n010",
+   "value": "+3.5%",
+   "pos": 12246,
+   "line": 216,
+   "before": "+4.5%</div>       </div>       <div class=\"lane\">         <div class=\"chip c1\">财政 64.60亿",
+   "after": "</div>         <div class=\"chip r c2\">固投 −37.1%</div>         <div class=\"chip r c3\">房地产 −"
+  },
+  {
+   "id": "n011",
+   "value": "37.1%",
+   "pos": 12293,
+   "line": 217,
+   "before": "e\">         <div class=\"chip c1\">财政 64.60亿 +3.5%</div>         <div class=\"chip r c2\">固投 −",
+   "after": "</div>         <div class=\"chip r c3\">房地产 −47.3%</div>         <div class=\"chip c4\">1-9月 G"
+  },
+  {
+   "id": "n012",
+   "value": "47.3%",
+   "pos": 12341,
+   "line": 218,
+   "before": "</div>         <div class=\"chip r c2\">固投 −37.1%</div>         <div class=\"chip r c3\">房地产 −",
+   "after": "</div>         <div class=\"chip c4\">1-9月 GDP 883.46亿</div>         <div class=\"chip c5\">1-"
+  },
+  {
+   "id": "n013",
+   "value": "883.46亿",
+   "pos": 12391,
+   "line": 219,
+   "before": "iv>         <div class=\"chip r c3\">房地产 −47.3%</div>         <div class=\"chip c4\">1-9月 GDP",
+   "after": "</div>         <div class=\"chip c5\">1-9月 增加值 +0.8%</div>         <div class=\"chip r c6\">1-"
+  },
+  {
+   "id": "n014",
+   "value": "+0.8%",
+   "pos": 12443,
+   "line": 220,
+   "before": "<div class=\"chip c4\">1-9月 GDP 883.46亿</div>         <div class=\"chip c5\">1-9月 增加值",
+   "after": "</div>         <div class=\"chip r c6\">1-9月 固投 −40.7%</div>       </div>       <div class=\""
+  },
+  {
+   "id": "n015",
+   "value": "40.7%",
+   "pos": 12495,
+   "line": 221,
+   "before": "<div class=\"chip c5\">1-9月 增加值 +0.8%</div>         <div class=\"chip r c6\">1-9月 固投 −",
+   "after": "</div>       </div>       <div class=\"lane\">         <div class=\"chip r c1\">工业投资 −46.1%</d"
+  },
+  {
+   "id": "n016",
+   "value": "46.1%",
+   "pos": 12582,
+   "line": 224,
+   "before": "投 −40.7%</div>       </div>       <div class=\"lane\">         <div class=\"chip r c1\">工业投资 −",
+   "after": "</div>         <div class=\"chip c2\">1-9月 社零 622.07</div>         <div class=\"chip c3\">1-9月"
+  },
+  {
+   "id": "n017",
+   "value": "159.78万",
+   "pos": 12727,
+   "line": 227,
+   "before": "</div>         <div class=\"chip c3\">1-9月 外贸 337.0</div>         <div class=\"chip c4\">常住人口",
+   "after": "</div>         <div class=\"chip c5\">城镇化 85.74%</div>         <div class=\"chip c6\">人均GDP 75"
+  },
+  {
+   "id": "n018",
+   "value": "85.74%",
+   "pos": 12774,
+   "line": 228,
+   "before": ".0</div>         <div class=\"chip c4\">常住人口 159.78万</div>         <div class=\"chip c5\">城镇化",
+   "after": "</div>         <div class=\"chip c6\">人均GDP 75309</div>         <div class=\"chip c7\">高新区 632"
+  },
+  {
+   "id": "n019",
+   "value": "632.69亿",
+   "pos": 12867,
+   "line": 230,
+   "before": "74%</div>         <div class=\"chip c6\">人均GDP 75309</div>         <div class=\"chip c7\">高新区",
+   "after": "</div>       </div>     </div>      <div class=\"canvas-box\">       <canvas id=\"gl\"></canva"
+  },
+  {
+   "id": "n020",
+   "value": "1203.33亿",
+   "pos": 13912,
+   "line": 251,
+   "before": "解 →</a></div>     </div>   </section>    <!-- 手机 -->   <div class=\"mchips\">     <span>GDP",
+   "after": "</span><span>规上 +10.8%</span><span>利润 42.51亿</span>     <span>社零 805.68亿</span><span>外贸 38"
+  },
+  {
+   "id": "n021",
+   "value": "+10.8%",
+   "pos": 13936,
+   "line": 251,
+   "before": "</section>    <!-- 手机 -->   <div class=\"mchips\">     <span>GDP 1203.33亿</span><span>规上",
+   "after": "</span><span>利润 42.51亿</span>     <span>社零 805.68亿</span><span>外贸 383.6亿</span><span>出口 +1"
+  },
+  {
+   "id": "n022",
+   "value": "42.51亿",
+   "pos": 13958,
+   "line": 251,
+   "before": "手机 -->   <div class=\"mchips\">     <span>GDP 1203.33亿</span><span>规上 +10.8%</span><span>利润",
+   "after": "</span>     <span>社零 805.68亿</span><span>外贸 383.6亿</span><span>出口 +17.6%</span>     <span>"
+  },
+  {
+   "id": "n023",
+   "value": "805.68亿",
+   "pos": 13985,
+   "line": 252,
+   "before": "\">     <span>GDP 1203.33亿</span><span>规上 +10.8%</span><span>利润 42.51亿</span>     <span>社零",
+   "after": "</span><span>外贸 383.6亿</span><span>出口 +17.6%</span>     <span>收入 63776</span><span>财政 64.6"
+  },
+  {
+   "id": "n024",
+   "value": "383.6亿",
+   "pos": 14008,
+   "line": 252,
+   "before": "3亿</span><span>规上 +10.8%</span><span>利润 42.51亿</span>     <span>社零 805.68亿</span><span>外贸",
+   "after": "</span><span>出口 +17.6%</span>     <span>收入 63776</span><span>财政 64.60亿</span><span class=\""
+  },
+  {
+   "id": "n025",
+   "value": "+17.6%",
+   "pos": 14030,
+   "line": 252,
+   "before": "8%</span><span>利润 42.51亿</span>     <span>社零 805.68亿</span><span>外贸 383.6亿</span><span>出口",
+   "after": "</span>     <span>收入 63776</span><span>财政 64.60亿</span><span class=\"r\">固投 −37.1%</span>"
+  },
+  {
+   "id": "n026",
+   "value": "64.60亿",
+   "pos": 14078,
+   "line": 253,
+   "before": ".68亿</span><span>外贸 383.6亿</span><span>出口 +17.6%</span>     <span>收入 63776</span><span>财政",
+   "after": "</span><span class=\"r\">固投 −37.1%</span>     <span class=\"r\">房地产 −47.3%</span><span>1-9 GDP"
+  },
+  {
+   "id": "n027",
+   "value": "37.1%",
+   "pos": 14111,
+   "line": 253,
+   "before": "<span>出口 +17.6%</span>     <span>收入 63776</span><span>财政 64.60亿</span><span class=\"r\">固投 −",
+   "after": "</span>     <span class=\"r\">房地产 −47.3%</span><span>1-9 GDP 883.46亿</span><span>增加值 +0.8%</"
+  },
+  {
+   "id": "n028",
+   "value": "47.3%",
+   "pos": 14149,
+   "line": 254,
+   "before": "776</span><span>财政 64.60亿</span><span class=\"r\">固投 −37.1%</span>     <span class=\"r\">房地产 −",
+   "after": "</span><span>1-9 GDP 883.46亿</span><span>增加值 +0.8%</span>     <span class=\"r\">固投 −40.7%</s"
+  },
+  {
+   "id": "n029",
+   "value": "883.46亿",
+   "pos": 14175,
+   "line": 254,
+   "before": "/span><span class=\"r\">固投 −37.1%</span>     <span class=\"r\">房地产 −47.3%</span><span>1-9 GDP",
+   "after": "</span><span>增加值 +0.8%</span>     <span class=\"r\">固投 −40.7%</span><span class=\"r\">工业投资 −46"
+  },
+  {
+   "id": "n030",
+   "value": "+0.8%",
+   "pos": 14199,
+   "line": 254,
+   "before": "−37.1%</span>     <span class=\"r\">房地产 −47.3%</span><span>1-9 GDP 883.46亿</span><span>增加值",
+   "after": "</span>     <span class=\"r\">固投 −40.7%</span><span class=\"r\">工业投资 −46.1%</span><span>社零 622"
+  },
+  {
+   "id": "n031",
+   "value": "40.7%",
+   "pos": 14236,
+   "line": 255,
+   "before": "产 −47.3%</span><span>1-9 GDP 883.46亿</span><span>增加值 +0.8%</span>     <span class=\"r\">固投 −",
+   "after": "</span><span class=\"r\">工业投资 −46.1%</span><span>社零 622.07</span>     <span>外贸 337.0</span><"
+  },
+  {
+   "id": "n032",
+   "value": "46.1%",
+   "pos": 14270,
+   "line": 255,
+   "before": "6亿</span><span>增加值 +0.8%</span>     <span class=\"r\">固投 −40.7%</span><span class=\"r\">工业投资 −",
+   "after": "</span><span>社零 622.07</span>     <span>外贸 337.0</span><span>人口 159.78万</span><span>城镇化 85"
+  },
+  {
+   "id": "n033",
+   "value": "159.78万",
+   "pos": 14339,
+   "line": 256,
+   "before": "span class=\"r\">工业投资 −46.1%</span><span>社零 622.07</span>     <span>外贸 337.0</span><span>人口",
+   "after": "</span><span>城镇化 85.74%</span>     <span>人均 75309</span><span>高新区 632.69亿</span>   </div>"
+  },
+  {
+   "id": "n034",
+   "value": "85.74%",
+   "pos": 14363,
+   "line": 256,
+   "before": "1%</span><span>社零 622.07</span>     <span>外贸 337.0</span><span>人口 159.78万</span><span>城镇化",
+   "after": "</span>     <span>人均 75309</span><span>高新区 632.69亿</span>   </div>   <section class=\"stage"
+  },
+  {
+   "id": "n035",
+   "value": "632.69亿",
+   "pos": 14412,
+   "line": 257,
+   "before": "0</span><span>人口 159.78万</span><span>城镇化 85.74%</span>     <span>人均 75309</span><span>高新区",
+   "after": "</span>   </div>   <section class=\"stage-v\">     <canvas id=\"gl-m\"></canvas>     <div clas"
+  },
+  {
+   "id": "n036",
+   "value": "1203.33 亿",
+   "pos": 17217,
+   "line": 318,
+   "before": "on>    <details>     <summary>数据来源（7 条，点击展开）</summary>     <div>     1）惠城区 2025 年统计公报：GDP",
+   "after": "、一般公共预算收入 64.60 亿、规上工业增加值 +10.8%、固定资产投资 −37.1%、房地产投资 −47.3%、居民收入 63776 元。<br>     2）惠城区 20"
+  },
+  {
+   "id": "n037",
+   "value": "64.60 亿",
+   "pos": 17236,
+   "line": 318,
+   "before": "<summary>数据来源（7 条，点击展开）</summary>     <div>     1）惠城区 2025 年统计公报：GDP 1203.33 亿、一般公共预算收入",
+   "after": "、规上工业增加值 +10.8%、固定资产投资 −37.1%、房地产投资 −47.3%、居民收入 63776 元。<br>     2）惠城区 2026 年 1—9 月经济运行简况："
+  },
+  {
+   "id": "n038",
+   "value": "+10.8%",
+   "pos": 17252,
+   "line": 318,
+   "before": "7 条，点击展开）</summary>     <div>     1）惠城区 2025 年统计公报：GDP 1203.33 亿、一般公共预算收入 64.60 亿、规上工业增加值",
+   "after": "、固定资产投资 −37.1%、房地产投资 −47.3%、居民收入 63776 元。<br>     2）惠城区 2026 年 1—9 月经济运行简况：GDP 883.46 亿、+1"
+  },
+  {
+   "id": "n039",
+   "value": "37.1%",
+   "pos": 17267,
+   "line": 318,
+   "before": "ary>     <div>     1）惠城区 2025 年统计公报：GDP 1203.33 亿、一般公共预算收入 64.60 亿、规上工业增加值 +10.8%、固定资产投资 −",
+   "after": "、房地产投资 −47.3%、居民收入 63776 元。<br>     2）惠城区 2026 年 1—9 月经济运行简况：GDP 883.46 亿、+1.1%、规上工业增加值 +0"
+  },
+  {
+   "id": "n040",
+   "value": "47.3%",
+   "pos": 17280,
+   "line": 318,
+   "before": ">     1）惠城区 2025 年统计公报：GDP 1203.33 亿、一般公共预算收入 64.60 亿、规上工业增加值 +10.8%、固定资产投资 −37.1%、房地产投资 −",
+   "after": "、居民收入 63776 元。<br>     2）惠城区 2026 年 1—9 月经济运行简况：GDP 883.46 亿、+1.1%、规上工业增加值 +0.8%、固投 −40.7%"
+  },
+  {
+   "id": "n041",
+   "value": "883.46 亿",
+   "pos": 17337,
+   "line": 319,
+   "before": "业增加值 +10.8%、固定资产投资 −37.1%、房地产投资 −47.3%、居民收入 63776 元。<br>     2）惠城区 2026 年 1—9 月经济运行简况：GDP",
+   "after": "、+1.1%、规上工业增加值 +0.8%、固投 −40.7%、工业投资 −46.1%、社零 622.07 亿、外贸 337.0 亿。<br>     3）惠城高新区管委会通稿（20"
+  },
+  {
+   "id": "n042",
+   "value": "+1.1%",
+   "pos": 17346,
+   "line": 319,
+   "before": "8%、固定资产投资 −37.1%、房地产投资 −47.3%、居民收入 63776 元。<br>     2）惠城区 2026 年 1—9 月经济运行简况：GDP 883.46 亿、",
+   "after": "、规上工业增加值 +0.8%、固投 −40.7%、工业投资 −46.1%、社零 622.07 亿、外贸 337.0 亿。<br>     3）惠城高新区管委会通稿（2026-06-"
+  },
+  {
+   "id": "n043",
+   "value": "+0.8%",
+   "pos": 17360,
+   "line": 319,
+   "before": "1%、房地产投资 −47.3%、居民收入 63776 元。<br>     2）惠城区 2026 年 1—9 月经济运行简况：GDP 883.46 亿、+1.1%、规上工业增加值",
+   "after": "、固投 −40.7%、工业投资 −46.1%、社零 622.07 亿、外贸 337.0 亿。<br>     3）惠城高新区管委会通稿（2026-06-11）：35.96 km²、"
+  },
+  {
+   "id": "n044",
+   "value": "40.7%",
+   "pos": 17370,
+   "line": 319,
+   "before": "47.3%、居民收入 63776 元。<br>     2）惠城区 2026 年 1—9 月经济运行简况：GDP 883.46 亿、+1.1%、规上工业增加值 +0.8%、固投 −",
+   "after": "、工业投资 −46.1%、社零 622.07 亿、外贸 337.0 亿。<br>     3）惠城高新区管委会通稿（2026-06-11）：35.96 km²、377 家规上、20"
+  },
+  {
+   "id": "n045",
+   "value": "46.1%",
+   "pos": 17382,
+   "line": 319,
+   "before": "3776 元。<br>     2）惠城区 2026 年 1—9 月经济运行简况：GDP 883.46 亿、+1.1%、规上工业增加值 +0.8%、固投 −40.7%、工业投资 −",
+   "after": "、社零 622.07 亿、外贸 337.0 亿。<br>     3）惠城高新区管委会通稿（2026-06-11）：35.96 km²、377 家规上、2025 年产值 632.6"
+  },
+  {
+   "id": "n046",
+   "value": "622.07 亿",
+   "pos": 17391,
+   "line": 319,
+   "before": "r>     2）惠城区 2026 年 1—9 月经济运行简况：GDP 883.46 亿、+1.1%、规上工业增加值 +0.8%、固投 −40.7%、工业投资 −46.1%、社零",
+   "after": "、外贸 337.0 亿。<br>     3）惠城高新区管委会通稿（2026-06-11）：35.96 km²、377 家规上、2025 年产值 632.69 亿。<br>"
+  },
+  {
+   "id": "n047",
+   "value": "337.0 亿",
+   "pos": 17403,
+   "line": 319,
+   "before": "2026 年 1—9 月经济运行简况：GDP 883.46 亿、+1.1%、规上工业增加值 +0.8%、固投 −40.7%、工业投资 −46.1%、社零 622.07 亿、外贸",
+   "after": "。<br>     3）惠城高新区管委会通稿（2026-06-11）：35.96 km²、377 家规上、2025 年产值 632.69 亿。<br>     4）三栋镇（2026"
+  },
+  {
+   "id": "n048",
+   "value": "632.69 亿",
+   "pos": 17472,
+   "line": 320,
+   "before": "46.1%、社零 622.07 亿、外贸 337.0 亿。<br>     3）惠城高新区管委会通稿（2026-06-11）：35.96 km²、377 家规上、2025 年产值",
+   "after": "。<br>     4）三栋镇（2026-04-02）：2025 年 GDP 76.5 亿、规上工业总产值 160 亿+。<br>     5）马安镇（2026-04-03）：20"
+  },
+  {
+   "id": "n049",
+   "value": "76.5 亿",
+   "pos": 17519,
+   "line": 321,
+   "before": "会通稿（2026-06-11）：35.96 km²、377 家规上、2025 年产值 632.69 亿。<br>     4）三栋镇（2026-04-02）：2025 年 GDP",
+   "after": "、规上工业总产值 160 亿+。<br>     5）马安镇（2026-04-03）：2025 年 GDP 70.46 亿、规上工业总产值 142.53 亿。<br>     6）"
+  },
+  {
+   "id": "n050",
+   "value": "160 亿",
+   "pos": 17534,
+   "line": 321,
+   "before": "：35.96 km²、377 家规上、2025 年产值 632.69 亿。<br>     4）三栋镇（2026-04-02）：2025 年 GDP 76.5 亿、规上工业总产值",
+   "after": "+。<br>     5）马安镇（2026-04-03）：2025 年 GDP 70.46 亿、规上工业总产值 142.53 亿。<br>     6）汝湖镇（2026-06）：2"
+  },
+  {
+   "id": "n051",
+   "value": "70.46 亿",
+   "pos": 17579,
+   "line": 322,
+   "before": "4）三栋镇（2026-04-02）：2025 年 GDP 76.5 亿、规上工业总产值 160 亿+。<br>     5）马安镇（2026-04-03）：2025 年 GDP",
+   "after": "、规上工业总产值 142.53 亿。<br>     6）汝湖镇（2026-06）：2025 年 GDP 40.12 亿、规上工业产值 36.86 亿。<br>     7）惠城区"
+  },
+  {
+   "id": "n052",
+   "value": "142.53 亿",
+   "pos": 17595,
+   "line": 322,
+   "before": "2）：2025 年 GDP 76.5 亿、规上工业总产值 160 亿+。<br>     5）马安镇（2026-04-03）：2025 年 GDP 70.46 亿、规上工业总产值",
+   "after": "。<br>     6）汝湖镇（2026-06）：2025 年 GDP 40.12 亿、规上工业产值 36.86 亿。<br>     7）惠城区人口数据：常住 159.78 万、"
+  },
+  {
+   "id": "n053",
+   "value": "40.12 亿",
+   "pos": 17639,
+   "line": 323,
+   "before": "5）马安镇（2026-04-03）：2025 年 GDP 70.46 亿、规上工业总产值 142.53 亿。<br>     6）汝湖镇（2026-06）：2025 年 GDP",
+   "after": "、规上工业产值 36.86 亿。<br>     7）惠城区人口数据：常住 159.78 万、城镇化率 85.74%、人均 GDP 75309 元。<br>     本页 3D 场"
+  },
+  {
+   "id": "n054",
+   "value": "36.86 亿",
+   "pos": 17654,
+   "line": 323,
+   "before": "03）：2025 年 GDP 70.46 亿、规上工业总产值 142.53 亿。<br>     6）汝湖镇（2026-06）：2025 年 GDP 40.12 亿、规上工业产值",
+   "after": "。<br>     7）惠城区人口数据：常住 159.78 万、城镇化率 85.74%、人均 GDP 75309 元。<br>     本页 3D 场景由 three.js 渲染，"
+  },
+  {
+   "id": "n055",
+   "value": "159.78 万",
+   "pos": 17684,
+   "line": 324,
+   "before": "142.53 亿。<br>     6）汝湖镇（2026-06）：2025 年 GDP 40.12 亿、规上工业产值 36.86 亿。<br>     7）惠城区人口数据：常住",
+   "after": "、城镇化率 85.74%、人均 GDP 75309 元。<br>     本页 3D 场景由 three.js 渲染，背景图为 AI 生成意象图，数据为公开信息整理，非官方统计平台"
+  },
+  {
+   "id": "n056",
+   "value": "85.74%",
+   "pos": 17698,
+   "line": 324,
+   "before": "6）汝湖镇（2026-06）：2025 年 GDP 40.12 亿、规上工业产值 36.86 亿。<br>     7）惠城区人口数据：常住 159.78 万、城镇化率",
+   "after": "、人均 GDP 75309 元。<br>     本页 3D 场景由 three.js 渲染，背景图为 AI 生成意象图，数据为公开信息整理，非官方统计平台。     </div>"
+  }
+ ]
+}

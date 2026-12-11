@@ -1,0 +1,28 @@
+{
+  "_comment": "三条线的真实任务模板。cmd 为空表示尚未接入方舟 worker；接入后填 arkcli 调用命令。",
+  "run_id": "daily-20261211",
+  "max_parallel": 3,
+  "tasks": [
+    {
+      "id": "intel-refresh",
+      "territory": "intel",
+      "deps": [],
+      "cmd": "",
+      "est_tokens": 20000
+    },
+    {
+      "id": "audit-check",
+      "territory": "audit",
+      "deps": [],
+      "cmd": "",
+      "est_tokens": 15000
+    },
+    {
+      "id": "relations-sync",
+      "territory": "relations",
+      "deps": ["audit-check"],
+      "cmd": "",
+      "est_tokens": 10000
+    }
+  ]
+}

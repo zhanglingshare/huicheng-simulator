@@ -684,7 +684,7 @@
     const affectedIndicators = Array.from(indicatorMap.values()).map(x => {
       const ds = sourceDataset;
       const name = ds
-        ? (ds.official.find(o => o.id === x.id) || ds.current.find(c => c.id === x.id) || {}).k
+        ? (ds.official.find(o => o.id === x.id) || ds.current.find(c => c.id === x.id || c.id === x.id + '_2609') || {}).k
         : x.id;
       return { id: x.id, name: name || x.id, level: x.level, via: x.via };
     });

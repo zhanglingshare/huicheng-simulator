@@ -1,0 +1,6 @@
+{
+  "_comment": "预算闸门。没有额度就没有蜂群，所以它排在并发之前。",
+  "daily_cap_tokens": 200000,
+  "daily_cap_calls": 80,
+  "per_task_cap_tokens": 40000
+}

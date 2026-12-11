@@ -47,13 +47,13 @@
    * 进度类指标（proj）不参与增速外推，仅在触发信号中读取。
    */
   const INDICATOR_REGISTRY = [
-    { id: 'gdp',        name: 'GDP 增速',               currentKey: 'gdp' },
-    { id: 'gdp2',       name: '第二产业增速',           currentKey: 'gdp2' },
-    { id: 'ind_va',     name: '规上工业增加值增速',    currentKey: 'ind_va' },
-    { id: 'fai',        name: '固定资产投资增速',      currentKey: 'fai' },
-    { id: 'retail',     name: '社会消费品零售增速',    currentKey: 'retail' },
-    { id: 'trade',      name: '外贸进出口增速',        currentKey: 'trade' },
-    { id: 'rev',        name: '区本级财政收入增速',    currentKey: 'rev' },
+    { id: 'gdp',        name: 'GDP 增速',               currentKey: 'gdp_2609' },
+    { id: 'gdp2',       name: '第二产业增速',           currentKey: 'gdp2_2609' },
+    { id: 'ind_va',     name: '规上工业增加值增速',    currentKey: 'ind_va_2609' },
+    { id: 'fai',        name: '固定资产投资增速',      currentKey: 'fai_2609' },
+    { id: 'retail',     name: '社会消费品零售增速',    currentKey: 'retail_2609' },
+    { id: 'trade',      name: '外贸进出口增速',        currentKey: 'trade_2609' },
+    { id: 'rev',        name: '区本级财政收入增速',    currentKey: 'rev_2609' },
     { id: 'ind_profit', name: '规上工业利润增速',      currentKey: null, officialKey: 'ind_profit' },
     { id: 'income',     name: '居民人均可支配收入增速', currentKey: null, officialKey: 'income' }
   ];

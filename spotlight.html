@@ -303,7 +303,7 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
 (function(){
   if(!window.HC_ASOF) return;
   function off(id){return HC_OFFICIAL.metrics.find(function(m){return m.id===id;})||{};}
-  function cur(id){return HC_CURRENT.metrics.find(function(m){return m.id===id;})||{};}
+  function cur(id){return HC_CURRENT.metrics.find(function(m){return m.id===id||m.id===id+'_2609';})||{};}
   function txt(id,s){var e=document.getElementById(id);if(e)e.textContent=s;}
 
   txt('barStamp',HC_ASOF.checked);
