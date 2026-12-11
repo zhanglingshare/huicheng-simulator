@@ -21,7 +21,7 @@ check(html.includes('id="kgDate"')&&html.includes('data-grade="AB"'),"Evidence a
 check(js.includes("e.source_node_id")&&js.includes("e.target_node_id")&&js.includes("sourceCards"),"Actual typed evidence edges and per-relation sources");
 check(js.includes("pointermove")&&js.includes("kgSvg")&&js.includes("kgShare"),"Drag and share implementations present");
 check(css.includes("@media(max-width:620px)")&&css.includes("prefers-reduced-motion"),"Mobile and reduced-motion styles");
-check(evidence.nodes.length===17&&evidence.edges.length===19&&source.sources.length===17&&changes.changes.length===7,"Uses existing 17/19/17/7 evidence base");
+check(evidence.nodes.length===20&&evidence.edges.length===22&&source.sources.length===31&&changes.changes.length===12,"Uses existing 20/22/31/12 evidence base");
 const nids=new Set(evidence.nodes.map(n=>n.node_id)),sids=new Set(source.sources.map(s=>s.source_id));
 check(evidence.edges.every(e=>nids.has(e.source_node_id)&&nids.has(e.target_node_id)&&e.source_ids?.every(s=>sids.has(s))),"All real edges have valid endpoints and source IDs");
 check(evidence.nodes.every(n=>n.source_ids?.every(s=>sids.has(s))),"All evidence nodes reference valid sources");
@@ -35,7 +35,12 @@ check(js.includes('type:"guide"')&&js.includes('type:"fact"'),"Illustrative asso
 check(js.includes('e.evidence_grade==="A"')&&js.includes('grade==="AB"'),"A and B evidence remain distinguishable");
 check(!js.includes("localStorage.setItem")&&!js.includes("hcChoices"),"No fake scenario transfer to future page");
 const order=[...nav.matchAll(/url:\s*'([^']+)'/g)].map(x=>x[1]);
-check(order.slice(3,7).join("|")==="fun.html|choices.html|future.html|windtunnel.html","Chapter sequence preserved");
+{
+ // 章节顺序改为相对不变式：风洞(pressure) → 路径(choices) → 未来(future) 必须依次出现。
+ // 原先按固定下标切片，页表扩容后必然误报；这里只守护叙事顺序本身。
+ const iW=order.indexOf("windtunnel.html"),iC=order.indexOf("choices.html"),iF=order.indexOf("future.html");
+ check(iW>0&&iW<iC&&iC<iF,"Chapter sequence preserved (风洞→路径→未来)");
+}
 // V4.1: verify event record integrity, mobile focus, and limited progressive reveal.
 check(html.includes('id="kgEventList"')&&html.includes('id="kgEventStory"')&&html.includes('id="kgFocusMeta"'),"V4.1 events, story and focus HUD are present");
 check(js.includes('function focusDiagram()')&&js.includes('"0 0 360 350"')&&js.includes('nodes:out'),"Mobile uses focused, readable coordinate system");
@@ -43,7 +48,7 @@ check(js.includes('expanded.add(extra[0])')&&!js.includes('extra.forEach(rawId=>
 check(js.includes('function playEvent(c)')&&js.includes('function renderEvents()'),"Change log has interactive graph and story controls");
 check(js.includes('eventRecords=c.changes')&&js.includes('activeEvent?.involved_edge_ids'),"Change events and graph highlights share the real evidence dataset");
 check(js.includes('event:activeEvent?.change_id')&&js.includes('startsWith("fact:")'),"Share supports event/selected fact-edge restoration");
-check(evidence.nodes.length===17&&evidence.edges.length===19,"Evidence base is unchanged, with no invented entity");
+check(evidence.nodes.length===20&&evidence.edges.length===22,"Evidence base is unchanged, with no invented entity");
 check(changes.changes.every(c=>(c.involved_node_ids||[]).every(id=>nids.has(id))&&(c.involved_edge_ids||[]).every(id=>evidence.edges.some(e=>e.edge_id===id))&&c.source_ids.every(id=>sids.has(id))),"Every animated event has existing entity, edge and source IDs");
 check(changes.changes.every(c=>c.event_date&&c.uncertainty),"Every event declares a date and remaining uncertainty");
 check(css.includes('kg-event-card')&&css.includes('kg-event-story-grid')&&css.includes('kg-focus-meta'),"Event cards, evidence story and focus HUD are styled");

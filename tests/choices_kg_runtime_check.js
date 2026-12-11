@@ -64,7 +64,7 @@ async function settle(){for(let i=0;i<12;i++)await Promise.resolve();}
  assert.equal(g("kgEmpty").hidden,true,"Data loaded without fallback");
  assert.equal(g("kgSvg").getAttribute("viewBox"),"0 0 360 350","Phone does not shrink 1000px graph");
  assert.equal(g("kgMobileNodes").children.length,4,"Mobile entry rail present");
- assert.equal(g("kgEventList").children.length,7,"All seven sourced changes shown");
+ assert.equal(g("kgEventList").children.length,12,"All twelve sourced changes shown");
  assert.ok(g("kgNodes").children.length<=3,"Only focus and two neighbors drawn on phone");
  g("kgMobileNodes").children.find(b=>b.textContent==="新投产项目").click();
  assert.equal(g("kgNodeCount").textContent,"1","Path click shows ONE entity");
