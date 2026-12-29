@@ -9,20 +9,17 @@
 <meta name="description" content="从工作、做生意、通勤等生活问题出发，一步步探索惠城规划路径、产业主体、关系与证据。">
 <link rel="stylesheet" href="choices-kg.css">
 <link rel="stylesheet" href="ui/ui.css">
-<link rel="stylesheet" href="ui/ui-pages.css">
-<!-- premium light ui -->
-<link rel="stylesheet" href="ui/premium-auto.css">
-<link rel="stylesheet" href="ui/premium/pages/choices-kg.css">
-<link rel="stylesheet" href="ui/premium.css">
-<!-- /premium light ui -->
+<link rel="stylesheet" href="ui/night-batch1.css">
 </head>
-<body>
+<body class="night-batch1 night-choices">
 <div class="kg-app">
 <header class="kg-top">
   <a class="kg-brand" href="index.html"><span class="kg-brandmark">◈</span><span>惠城产业风洞<small>KNOWLEDGE GRAPH / 规划探索</small></span></a>
   <div class="kg-headnav"><span class="kg-page">05 / 10</span><a href="fun.html">← 上一页</a><a href="future.html">未来 →</a></div>
 </header>
 <main class="kg-shell">
+ <div class="kg-main-grid">
+  <div class="kg-intro">
  <section class="kg-heading">
   <div><div class="kg-overline"><i></i> HUI CHENG 2030 · INTERACTIVE KNOWLEDGE GRAPH</div><h1>惠城这五条路，<em>与你有什么关系？</em></h1><p>先选你关心的事，再顺着发光的关系一步步探索。</p></div>
   <div class="kg-live"><span></span>公开信息关系探索<small>资料并不等于完整现实</small></div>
@@ -33,6 +30,7 @@
   <button type="button" data-persona="commute" aria-pressed="false"><span>↝</span> 每天要通勤</button>
   <button type="button" data-persona="city" aria-pressed="false"><span>◎</span> 关心城市未来</button>
  </nav>
+  </div>
  <section class="kg-layout" aria-label="惠城规划知识图谱探索工作区">
   <div class="kg-stage">
    <canvas id="kgCity" aria-hidden="true"></canvas>
@@ -77,6 +75,7 @@
     <div class="kg-aside-foot"><button id="kgExpand" class="kg-expand" type="button">发现下一条关系 <span>↗</span></button><div id="kgEvidenceNotice" class="kg-source-hint">实线为有来源的记录关系；虚线为解读性联系。点击线可查看关系依据。</div></div>
   </aside>
  </section>
+ </div>
  <section class="kg-controls" aria-label="证据与时间筛选">
    <div class="kg-controlgroup"><div class="kg-control-caption">你想看到哪些关系？</div><div class="kg-pills" role="group" aria-label="证据等级">
       <button type="button" data-grade="A" aria-pressed="true">只看已证实</button><button type="button" data-grade="AB" aria-pressed="false">包含证据推断</button>

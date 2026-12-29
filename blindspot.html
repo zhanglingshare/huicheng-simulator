@@ -43,18 +43,37 @@ body{overflow-x:hidden}
 </style>
 <link rel="stylesheet" href="ui/ui.css">
 <link rel="stylesheet" href="ui/ui-pages.css">
-<!-- premium light ui -->
-<link rel="stylesheet" href="ui/premium-auto.css">
-<link rel="stylesheet" href="ui/premium/pages/blindspot.css">
-<link rel="stylesheet" href="ui/premium.css">
-<!-- /premium light ui -->
-</head><body>
+<link rel="stylesheet" href="ui/night-batch1.css">
+</head><body class="night-batch1 night-blindspot">
 
 
 
 <div class="wrap">
-  <h1>我们可能忽略了什么</h1>
-  <p class="sub">老百姓的日子，和决策者的目标，其实是同一批东西。点任意一条线，看背后的数字和来源。</p>
+  <!-- 夜城主视觉：高度由地基决定 -->
+  <section class="bs-hero">
+    <div class="bs-bg"></div><div class="bs-grid"></div>
+    <div class="bs-copy">
+      <div class="kicker">08 / BLINDSPOT · 大目标，是小地基撑着的</div>
+      <h1>我们可能<em>忽略了什么</em></h1>
+      <p class="lead">老百姓的日子，和决策者的目标，其实是<b>同一批东西</b>。大项目能给一座城一个高度，但只有这些小地基，能决定它站不站得稳。</p>
+      <div class="links"><span>过江通勤 · 堵不堵</span><span>孩子学位 · 有没有学上</span><span>楼下小店 · 旺不旺</span><span>年轻人 · 留不留得下</span></div>
+      <div class="foot"><i></i>点任意一条线，看背后的数字和来源</div>
+    </div>
+    <div class="bs-diagram">
+      <div class="dh"><div class="t">大目标 / HEIGHT<b>高新区 2030 · 模型参考刻度</b></div><div class="target"><span>目标刻度</span><b>1500<small>亿</small></b></div></div>
+      <div class="bs-struct">
+        <div class="beam"></div><div class="target-tag">高度由地基决定</div>
+        <div class="bs-pillars">
+          <div class="bs-pillar"><div class="pk">FOUNDATION 01</div><h3>通勤路<br>过江通道</h3><div class="num">40<small>分钟</small></div><p>每天从家到单位的路，决定东江湾的招工半径，也决定江北的消费半径。</p><div class="bar"><i style="width:74%"></i></div></div>
+          <div class="bs-pillar"><div class="pk">FOUNDATION 02</div><h3>孩子学位<br>十五五</h3><div class="num">5<small>万学位</small></div><p>学位供给在追需求；留不留得下，先看孩子有没有学上。</p><div class="bar"><i style="width:58%"></i></div></div>
+          <div class="bs-pillar"><div class="pk">FOUNDATION 03</div><h3>小店与消费<br>烟火气</h3><div class="num">805<small>亿</small></div><p>消费内循环不是数字，是楼下小店的灯还亮不亮。</p><div class="bar"><i style="width:64%"></i></div></div>
+          <div class="bs-pillar"><div class="pk">FOUNDATION 04</div><h3>年轻人<br>城市的奔头</h3><div class="num">159.78<small>万人</small></div><p>人口目标是结果；年轻人愿不愿意把下一个五年留在这里，才是底盘。</p><div class="bar"><i style="width:81%"></i></div></div>
+        </div>
+        <div class="caption"><span><b>抽掉任意一块</b>，上面的大目标就会晃。</span><span>城市 · 产业 · 日子 · 同一张结构图</span></div>
+      </div>
+    </div>
+    <div class="bs-bottom"><span>数字来自惠城区统计公报、政府工作报告、民生实事等公开渠道；只说“关联”，不说“导致”。</span><span><b>大数字会被记住一时，人愿意留下才有未来。</b></span></div>
+  </section>
 
   <!-- 打通连线图 -->
   <div class="card">
@@ -135,41 +154,6 @@ body{overflow-x:hidden}
     </div>
   </div>
 
-  <!-- 地基支撑图 -->
-  <div class="card">
-    <h2>大目标，是小地基撑着的</h2>
-    <svg viewBox="0 0 700 250">
-      <!-- 大目标 -->
-      <rect x="250" y="15" width="200" height="44" fill="#1d4ed8" opacity="0.85" rx="6"/>
-      <text x="350" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">高新区2030年1500亿（模型参考刻度）</text>
-
-      <!-- 四块地基 -->
-      <rect x="60" y="150" width="130" height="70" fill="#0a0f1a" stroke="#f97316" stroke-width="1.5" rx="6"/>
-      <text x="125" y="180" text-anchor="middle" font-size="12" fill="#f97316">通勤路</text>
-      <text x="125" y="198" text-anchor="middle" font-size="9" fill="#8fa3bf">过江通道</text>
-
-      <rect x="210" y="150" width="130" height="70" fill="#0a0f1a" stroke="#f97316" stroke-width="1.5" rx="6"/>
-      <text x="275" y="180" text-anchor="middle" font-size="12" fill="#f97316">学位</text>
-      <text x="275" y="198" text-anchor="middle" font-size="9" fill="#8fa3bf">十五五5万</text>
-
-      <rect x="360" y="150" width="130" height="70" fill="#0a0f1a" stroke="#f97316" stroke-width="1.5" rx="6"/>
-      <text x="425" y="180" text-anchor="middle" font-size="12" fill="#f97316">小店/消费</text>
-      <text x="425" y="198" text-anchor="middle" font-size="9" fill="#8fa3bf">805亿烟火气</text>
-
-      <rect x="510" y="150" width="130" height="70" fill="#0a0f1a" stroke="#f97316" stroke-width="1.5" rx="6"/>
-      <text x="575" y="180" text-anchor="middle" font-size="12" fill="#f97316">年轻人</text>
-      <text x="575" y="198" text-anchor="middle" font-size="9" fill="#8fa3bf">城市的奔头</text>
-
-      <!-- 支撑线 -->
-      <line x1="125" y1="150" x2="280" y2="59" stroke="#334155" stroke-width="1.5"/>
-      <line x1="275" y1="150" x2="330" y2="59" stroke="#334155" stroke-width="1.5"/>
-      <line x1="425" y1="150" x2="380" y2="59" stroke="#334155" stroke-width="1.5"/>
-      <line x1="575" y1="150" x2="420" y2="59" stroke="#334155" stroke-width="1.5"/>
-
-      <text x="350" y="240" text-anchor="middle" font-size="11" fill="#8fa3bf">抽掉任意一块，上面的大目标就会晃。</text>
-    </svg>
-  </div>
-
   <!-- 佐证小图 -->
   <div class="chart-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
     <div class="card" style="margin-bottom:0">
@@ -184,7 +168,7 @@ body{overflow-x:hidden}
 
   <!-- 体感投票 -->
   <div class="card" style="margin-top:12px">
-    <div style="font-size:15px;font-weight:800;color:#12161c;margin-bottom:4px">️ 惠城人体感小调查</div>
+    <div style="font-size:15px;font-weight:800;color:#f2f8ff;margin-bottom:4px">️ 惠城人体感小调查</div>
     <div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px">你早上从家到单位，路上大概要多久？（本地累计，非全网统计）</div>
     <div id="voteOpts" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     <div id="voteResult" style="margin-top:12px;font-size:12.5px;color:#cbd5e1"></div>
@@ -192,7 +176,7 @@ body{overflow-x:hidden}
 
   <!-- 众包：最希望先办什么 -->
   <div class="card" style="margin-top:12px">
-    <div style="font-size:15px;font-weight:800;color:#12161c;margin-bottom:4px"> 惠城人最希望先把哪件事办好？</div>
+    <div style="font-size:15px;font-weight:800;color:#f2f8ff;margin-bottom:4px"> 惠城人最希望先把哪件事办好？</div>
     <div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px">这不是随便选——你选的，就是这座城最该先补的那块短板。（本地累计）</div>
     <div id="wantOpts" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     <div id="wantResult" style="margin-top:12px;font-size:12.5px;color:#cbd5e1"></div>
@@ -300,7 +284,7 @@ new Chart(document.getElementById('eduChart').getContext('2d'),{
     {label:'需求',data:[105,112],backgroundColor:'#f87171',borderRadius:3}
   ]},
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#93a4bd',font:{size:9}}}},
-    scales:{x:{ticks:{color:'#6b7280',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#6b7280',font:{size:9},display:false},grid:{color:'#1c2739'}}}}
+    scales:{x:{ticks:{color:'#93a6bd',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#93a6bd',font:{size:9},display:false},grid:{color:'rgba(255,255,255,.07)'}}}}
 });
 
 // 通勤压力图
@@ -308,8 +292,8 @@ new Chart(document.getElementById('commChart').getContext('2d'),{
   type:'line',
   data:{labels:['2025','2026','2027','2028','2030'],
     datasets:[{label:'通勤压力',data:[40,48,55,62,72],borderColor:'#f97316',backgroundColor:'rgba(249,115,22,.15)',fill:true,tension:.3,pointRadius:2}]},
-  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:true,text:'园区扩能，通勤人数跟着涨',color:'#6b7280',font:{size:10}}},
-    scales:{x:{ticks:{color:'#6b7280',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#6b7280',font:{size:9}},grid:{color:'#1c2739'}}}}
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:true,text:'园区扩能，通勤人数跟着涨',color:'#93a6bd',font:{size:10}}},
+    scales:{x:{ticks:{color:'#93a6bd',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#93a6bd',font:{size:9}},grid:{color:'rgba(255,255,255,.07)'}}}}
 });
 </script>
 
@@ -350,7 +334,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
     m.id="shareModal";
     m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px";
     m.onclick=function(){m.remove();};
-    m.innerHTML='<div style="background:#ffffff;border:1px solid #e6ebf2;padding:20px;border-radius:14px;text-align:center;box-shadow:0 18px 50px -28px rgba(16,24,40,.5)" onclick="event.stopPropagation()"><div style="color:#12161c;font-size:14px;margin-bottom:12px">截图二维码，发给朋友/群</div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(location.href)+'" style="width:200px;height:200px;background:#fff;padding:8px;border-radius:8px"><div style="color:#94a3b8;font-size:12px;margin-top:12px">扫码打开</div></div>';
+    m.innerHTML='<div style="background:#ffffff;border:1px solid #e6ebf2;padding:20px;border-radius:14px;text-align:center;box-shadow:0 18px 50px -28px rgba(16,24,40,.5)" onclick="event.stopPropagation()"><div style="color:#f2f8ff;font-size:14px;margin-bottom:12px">截图二维码，发给朋友/群</div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(location.href)+'" style="width:200px;height:200px;background:#fff;padding:8px;border-radius:8px"><div style="color:#94a3b8;font-size:12px;margin-top:12px">扫码打开</div></div>';
     document.body.appendChild(m);
   }
   navigator.clipboard && navigator.clipboard.writeText(location.href);
