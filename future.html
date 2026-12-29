@@ -253,7 +253,8 @@ input[type=range]:disabled{opacity:.4}
 @media(max-width:760px){.rich-sec{padding:38px 18px 42px}.lever{grid-template-columns:1fr 78px;gap:8px}.lever .lbar{grid-column:1/-1}.lever .lhit{grid-column:1/-1;text-align:left}.str{grid-template-columns:1fr 72px;gap:6px}.str.hd{display:none}.str .hbar{grid-column:1/-1}.str .qv{display:none}}
 
 </style>
-</head><body>
+<link rel="stylesheet" href="ui/motion.css">
+</head><body class="hc-future">
 
 <div class="bg"><div class="gridline"></div><div class="stars" id="stars"></div></div>
 
@@ -587,7 +588,7 @@ function buildOption(run, animate, baseRun){
       return {value:[c,bs.dens[i]],itemStyle:{color:col}};
     });
     var series=[{type:'bar',name:'模拟结果分布',data:barData,barWidth:'88%',
-      animationDelay:animate?function(idx){return idx*8;}:0,animationDuration:animate?520:320}];
+      animationDelay:animate?function(idx){return idx*16;}:0,animationDuration:animate?760:320}];
     var lines=percentileLines(run);
     series[0].markArea=lines.markArea;series[0].markLine=lines.markLine;
     if(state.showBase&&baseRun){
@@ -1110,5 +1111,6 @@ window.addEventListener('load',function(){
 window.addEventListener('resize',function(){
   Object.keys(charts).forEach(function(k){if(charts[k])charts[k].resize();});
 });</script>
+<script src="ui/motion.js"></script>
 <script src="ui/site-nav.js"></script>
 </body></html>

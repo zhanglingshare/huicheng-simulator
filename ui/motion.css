@@ -1,0 +1,91 @@
+/* 惠城产业风洞 · 动态增强层（2026-12-29）
+   只加氛围、节奏与反馈动效，不改任何数据口径或布局。 */
+#hc-prog{position:fixed;left:0;top:0;height:2px;width:0;z-index:99999;background:linear-gradient(90deg,#58d3ff,#ff7a3d);box-shadow:0 0 12px rgba(88,211,255,.65);transition:width .08s linear;pointer-events:none}
+#hc-fx{position:fixed;inset:0;z-index:28;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+@media(max-width:700px){#hc-fx{opacity:.34}}
+.hc-reveal{opacity:0;transform:translateY(26px);transition:opacity .82s cubic-bezier(.16,1,.3,1),transform .82s cubic-bezier(.16,1,.3,1);transition-delay:var(--hc-d,0ms)}
+.hc-reveal.hc-in{opacity:1;transform:none}
+
+/* 主视觉：电影缓慢推近 + 斜向光扫 + 底边流光 */
+.hero .bg,.side .photo{animation:hcKen 30s ease-in-out infinite alternate;will-change:transform}
+@keyframes hcKen{0%{transform:scale(1.03) translate3d(0,0,0)}100%{transform:scale(1.12) translate3d(-1.3%,-1.2%,0)}}
+body.hc-index .hero:before{content:"";position:absolute;inset:-42%;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 41%,rgba(88,211,255,.13) 50%,rgba(255,184,92,.055) 54%,transparent 59%);animation:hcSweep 8.6s ease-in-out infinite}
+@keyframes hcSweep{0%{transform:translateX(-56%)}58%,100%{transform:translateX(56%)}}
+.hero-ticker{overflow:hidden}
+.hero-ticker:before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#58d3ff,#ff7a3d,transparent);background-size:200% 100%;animation:hcBorderFlow 4.2s linear infinite}
+@keyframes hcBorderFlow{to{background-position:-200% 0}}
+.dot,.hero-ticker i{animation:hcDot 1.8s ease-in-out infinite}
+@keyframes hcDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.45}}
+.hero h1 em:after{transform-origin:left;animation:hcLine 1.3s .55s both cubic-bezier(.16,1,.3,1)}
+@keyframes hcLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary:after{content:"";position:absolute;top:0;bottom:0;width:55%;left:-80%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);animation:hcBtnShine 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes hcBtnShine{0%,62%{left:-80%}100%{left:140%}}
+
+/* 场景卡：慢推近、悬浮、跟随光斑 */
+.life{transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .4s,box-shadow .45s}
+.life.hc-in:hover{transform:translateY(-5px);border-color:rgba(88,211,255,.42);box-shadow:0 30px 80px -34px rgba(88,211,255,.36)}
+.life img{animation:hcImg 22s ease-in-out infinite alternate}
+@keyframes hcImg{from{scale:1.02}to{scale:1.075}}
+.hc-hover{position:relative}
+.hc-hover:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(88,211,255,.14),transparent 62%)}
+.hc-hover:hover:before{opacity:1}
+.read-panel,.pcard,.dcard,.scale,.play,.lever,.str,.signal{transition:border-color .35s,background .35s,box-shadow .4s,transform .35s cubic-bezier(.16,1,.3,1)}
+.read-panel:hover,.pcard:hover,.dcard:hover,.scale:hover,.play:hover{border-color:rgba(88,211,255,.34);box-shadow:0 22px 60px -36px rgba(88,211,255,.4)}
+.lever:hover,.str:hover{background:rgba(88,211,255,.045)}
+.read-panel,.pcard,.dcard,.scale,.play,.lever,.str,.step{position:relative}
+
+/* 首页自动轮播进度 */
+.hc-auto-bar{margin-top:10px;height:2px;background:rgba(255,255,255,.09);overflow:hidden}
+.hc-auto-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#58d3ff,#ff7a3d);transform-origin:left;animation:hcAuto 5.4s linear infinite}
+@keyframes hcAuto{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.voice:hover .hc-auto-bar i{animation-play-state:paused}
+
+/* 简报：侧栏扫描、信号呼吸、切换与面板进入 */
+.side:after{content:"";position:absolute;left:0;right:0;height:130px;top:-130px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(88,211,255,.16),transparent);animation:hcScan 6.5s linear infinite}
+@keyframes hcScan{to{top:105%}}
+.signal{position:relative}
+.signal .pill{animation:hcPulseBorder 2.4s ease-in-out infinite}
+@keyframes hcPulseBorder{0%,100%{box-shadow:0 0 0 0 rgba(88,211,255,.0)}50%{box-shadow:0 0 0 4px rgba(88,211,255,.09)}}
+.signal .then b{animation:hcTagGlow 2.2s ease-in-out infinite}
+.signal:nth-of-type(2) .pill,.signal:nth-of-type(2) .then b{animation-delay:.5s}
+.signal:nth-of-type(3) .pill,.signal:nth-of-type(3) .then b{animation-delay:1s}
+@keyframes hcTagGlow{0%,100%{box-shadow:0 0 0 rgba(255,122,61,0)}50%{box-shadow:0 0 14px rgba(255,122,61,.35)}}
+.panel.on{animation:hcPanelIn .55s cubic-bezier(.16,1,.3,1) both}
+.panel.on .pcard,.panel.on .dcard{animation:hcCardIn .65s cubic-bezier(.16,1,.3,1) both}
+.panel.on .pcard:nth-child(2),.panel.on .dcard:nth-child(2){animation-delay:.09s}
+.panel.on .pcard:nth-child(3),.panel.on .dcard:nth-child(3){animation-delay:.18s}
+@keyframes hcPanelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes hcCardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.switch button{transition:background .3s,color .3s,box-shadow .3s}
+.switch button.on{animation:hcSwitchOn .45s ease}
+@keyframes hcSwitchOn{0%{box-shadow:inset 0 -2px 0 transparent}100%{box-shadow:inset 0 -2px 0 #58d3ff}}
+.scale.hc-in .range{animation:hcRange 1.15s cubic-bezier(.16,1,.3,1) both;transform-origin:left}
+@keyframes hcRange{from{transform:scaleX(0);opacity:.2}to{transform:scaleX(1);opacity:1}}
+.scale.hc-in .cmark{animation:hcMarkDrop .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes hcMarkDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.gaps-sec .gpanel.hc-in .brow .bfil{animation:hcBarGlow 2.6s ease-in-out infinite alternate}
+@keyframes hcBarGlow{from{filter:brightness(.92)}to{filter:brightness(1.18)}}
+.diff-foot{position:relative;overflow:hidden}
+.diff-foot:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#58d3ff;box-shadow:0 0 14px rgba(88,211,255,.7);animation:hcLinePulse 2.4s ease-in-out infinite}
+@keyframes hcLinePulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* 未来页：打法切换、自动推演、条形生长、图表扫描 */
+.hc-auto-btn{border-color:rgba(255,184,92,.55)!important;color:#ffd9a8!important}
+.hc-auto-btn:hover{border-color:#ffb85c!important;background:rgba(255,184,92,.12)!important}
+.hc-auto-btn.on{border-color:#ffb85c!important;background:rgba(255,184,92,.18)!important;color:#fff2df!important;box-shadow:0 0 22px rgba(255,184,92,.22)}
+.hc-auto-btn.on:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ffb85c;margin-right:6px;animation:hcDot 1s ease-in-out infinite}
+.lever.hc-in .lbar i,.str.hc-in .hbar i{animation:hcBarGrow 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--bd,0ms);transform-origin:left}
+@keyframes hcBarGrow{from{transform:scaleX(0);opacity:.35}to{transform:scaleX(1);opacity:1}}
+.chart-wrap{position:relative}
+.chart-wrap:after{content:"";position:absolute;top:0;bottom:22px;width:130px;left:-140px;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(88,211,255,.08),rgba(255,255,255,.12),rgba(88,211,255,.08),transparent);animation:hcChartScan 7.5s linear infinite}
+@keyframes hcChartScan{0%{left:-140px}70%,100%{left:105%}}
+.hitbox .big{transition:transform .35s cubic-bezier(.16,1,.3,1),text-shadow .35s}
+.hitbox .big.hc-bump{animation:hcBump .55s cubic-bezier(.16,1,.3,1)}
+@keyframes hcBump{0%{transform:scale(1)}45%{transform:scale(1.045);text-shadow:0 0 38px rgba(88,211,255,.5)}100%{transform:scale(1)}}
+.quart .q.hc-bump{animation:hcBump .5s cubic-bezier(.16,1,.3,1)}
+@media(prefers-reduced-motion:reduce){
+  #hc-fx{display:none}
+  .hero .bg,.side .photo,.hero:before,.hero-ticker:before,.dot,.hero-ticker i,.hero h1 em:after,.btn.primary:after,.life img,.side:after,.signal .pill,.signal .then b,.diff-foot:before,.chart-wrap:after,.hits .big{animation:none!important}
+  .hc-reveal{opacity:1;transform:none;transition:none}
+}

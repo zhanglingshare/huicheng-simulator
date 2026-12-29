@@ -204,8 +204,9 @@ details.src div{margin-top:9px;line-height:1.9}
 @media(max-width:880px){#gl{display:none}#gl-m{display:block}.o-spots{grid-template-columns:1fr 1fr}.gap-row{grid-template-columns:1.3fr 1fr 1fr 1fr;font-size:10.5px}}
 
 </style>
+<link rel="stylesheet" href="ui/motion.css">
 </head>
-<body>
+<body class="hc-index">
 <header class="hdr">
   <a class="brand" href="index.html"><span class="mark">惠</span><span><b>惠城产业风洞</b><span>HUI CHENG INDUSTRIAL WIND TUNNEL</span></span></a>
   <nav class="nav"><a href="#lives">三个日常</a><a href="#readings">三种读法</a><a href="briefing.html">一页看清</a><a href="windtunnel.html">自己跑一遍</a><a href="future.html">未来</a></nav>
@@ -630,6 +631,7 @@ document.getElementById('oFill').addEventListener('click',function(){
 document.getElementById('obsLogout').addEventListener('click',logout);
 try{if(sessionStorage.getItem(KEY)==='1'){login();}}catch(e){}
 })();</script>
+<script src="ui/motion.js"></script>
 <script src="ui/site-nav.js"></script>
 
 </body>

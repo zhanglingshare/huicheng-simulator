@@ -188,8 +188,9 @@ footer{padding:20px 54px 32px;color:#5f7388;font-size:10px;line-height:1.7;borde
 @media(max-width:640px){.gaps-sec,.compare-sec{padding-left:18px;padding-right:18px}.hero-meta{font-size:10px}.hdr .stamp{display:none}}
 
 </style>
+<link rel="stylesheet" href="ui/motion.css">
 </head>
-<body>
+<body class="hc-briefing">
 <header class="hdr">
   <a class="brand" href="index.html"><span class="bmark">惠</span><span><b>惠城产业风洞</b><span>HUI CHENG INDUSTRIAL WIND TUNNEL</span></span></a>
   <nav class="nav"><a href="index.html">开篇</a><a href="windtunnel.html">自己跑一遍</a><a href="choices.html">五条路</a><a href="future.html">未来</a></nav>
@@ -463,6 +464,7 @@ document.querySelectorAll('#switch button').forEach(b=>b.addEventListener('click
     document.querySelectorAll('.gaps-sec .brow').forEach(function(el){io.observe(el);});
   }
 })();</script>
+<script src="ui/motion.js"></script>
 <script src="ui/site-nav.js"></script>
 </body>
 </html>
