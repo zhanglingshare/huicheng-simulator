@@ -198,6 +198,60 @@ input[type=range]:disabled{opacity:.4}
   #ctrlBox .body{display:block!important}
   #ctrlBox>header{cursor:default}
 }
+
+/* ===== 富内容升级：打法 / 单路杠杆 / 三种2030 ===== */
+.preset-row{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.presets button{height:32px;padding:0 10px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#a8bbcf;font-size:11px;font-weight:700;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:rgba(88,211,255,.45);color:#eaf7ff}
+.presets button.on{border-color:rgba(88,211,255,.75);background:rgba(88,211,255,.12);color:#f2fbff}
+.rich-sec{max-width:1580px;margin:0 auto;padding:52px 48px 56px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(4,9,17,.55),rgba(2,5,11,.2))}
+.rich-sec .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:34px;margin-bottom:24px}
+.rich-sec .lbl{color:var(--orange);font:700 10px/1 var(--num);letter-spacing:.22em}
+.rich-sec h2{margin:10px 0 0;font-size:clamp(28px,2.7vw,42px);line-height:1.2;letter-spacing:-.035em}
+.rich-sec .sec-head p{margin:0;max-width:470px;color:var(--muted);font-size:12px;line-height:1.75;text-align:right}
+.levers{display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
+.lever-list{border-top:1px solid rgba(255,255,255,.16)}
+.lever{display:grid;grid-template-columns:160px 1fr 92px 98px;gap:14px;align-items:center;width:100%;padding:15px 0;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:transparent;text-align:left;cursor:pointer;color:inherit}
+.lever:hover .lname,.lever.on .lname{color:var(--cyan)}
+.lever .lname{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.lever .lsub{display:block;margin-top:5px;color:#70849a;font:600 9.5px/1.5 var(--num);letter-spacing:.04em}
+.lever .lbar{height:15px;background:rgba(255,255,255,.055);position:relative;overflow:hidden}
+.lever .lbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(88,211,255,.3),var(--cyan))}
+.lever.p1 .lbar i{background:linear-gradient(90deg,rgba(255,122,61,.35),var(--orange))}
+.lever .ldelta{font:700 21px/1 var(--num);text-align:right;color:var(--cyan)}
+.lever.p1 .ldelta{color:var(--orange)}
+.lever .lhit{font:600 9.5px/1.5 var(--num);color:#8fa3b8;text-align:right;letter-spacing:.03em}
+.lever .lhit b{display:block;color:#d6e3ef;font-size:13px}
+.lever-note{color:#6f8398;font-size:10.5px;line-height:1.75;margin-top:14px}
+.play{border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,rgba(10,20,34,.85),rgba(5,10,18,.8));padding:23px 21px}
+.play .pk{font:700 10px/1 var(--num);color:var(--gold);letter-spacing:.18em}
+.play h3{margin:12px 0 0;font-size:21px;line-height:1.4;letter-spacing:-.02em}
+.play p{margin:10px 0 0;color:#96a9bd;font-size:11.5px;line-height:1.75}
+.gbtns{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.gbtns button{padding:8px 10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.02);color:#b9c8d8;font-size:10.5px;font-weight:700;cursor:pointer}
+.gbtns button:hover{border-color:rgba(255,184,92,.6);color:#ffe3bd}
+.gout{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);color:#c2d1e0;font-size:11.5px;line-height:1.8;min-height:76px}
+.gout b{color:var(--gold)}
+.scen-table{border-top:1px solid rgba(255,255,255,.16)}
+.str{display:grid;grid-template-columns:190px 1fr 110px 120px 120px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer}
+.str:hover .nm{color:var(--cyan)}
+.str.hd{color:#6f8398;font:700 9px/1 var(--num);letter-spacing:.14em;padding:11px 0;cursor:default}
+.str .nm{font-size:14px;font-weight:700}
+.str .nm span{display:block;margin-top:4px;color:#6f8398;font:600 9px/1.5 var(--num);letter-spacing:.04em}
+.str .hbar{height:12px;background:rgba(255,255,255,.055);position:relative}
+.str .hbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(88,211,255,.32),var(--cyan))}
+.str.base .hbar i{background:linear-gradient(90deg,rgba(88,211,255,.25),rgba(88,211,255,.75))}
+.str.hi .hbar i{background:linear-gradient(90deg,rgba(52,211,153,.3),var(--green))}
+.str.low .hbar i{background:linear-gradient(90deg,rgba(251,113,133,.3),var(--red))}
+.str .hv{font:700 20px/1 var(--num);text-align:right}
+.str .qv{font:600 10.5px/1.5 var(--num);color:#9cb0c6;text-align:right}
+.str .qv b{display:block;color:#dce8f3;font-size:13px}
+.str.active{background:rgba(88,211,255,.045)}
+.str.active .nm{color:var(--cyan)}
+@media(max-width:1180px){.levers{grid-template-columns:1fr}.rich-sec{padding-left:24px;padding-right:24px}.rich-sec .sec-head{display:block}.rich-sec .sec-head p{text-align:left;margin-top:10px}}
+@media(max-width:760px){.rich-sec{padding:38px 18px 42px}.lever{grid-template-columns:1fr 78px;gap:8px}.lever .lbar{grid-column:1/-1}.lever .lhit{grid-column:1/-1;text-align:left}.str{grid-template-columns:1fr 72px;gap:6px}.str.hd{display:none}.str .hbar{grid-column:1/-1}.str .qv{display:none}}
+
 </style>
 </head><body>
 
@@ -213,7 +267,19 @@ input[type=range]:disabled{opacity:.4}
   <aside class="left">
     <div class="kicker" id="runKicker">Future simulator · 20,000 runs</div>
     <h1>把未来，<br><em>反复扔。</em></h1>
-    <div class="desc">不是预测一个数，<br>是看它<b>落在哪个区间</b>。</div>
+    <div class="desc">不是预测一个数，<br>是看它<b>落在哪个区间</b>，以及<b>哪一步先动，能把概率推过去</b>。</div>
+
+    <div class="preset-row">
+      <div class="ct"><span>选一套打法 / STRATEGY</span><span>同一颗种子，可复跑</span></div>
+      <div class="presets" id="presets">
+        <button data-preset="base" class="on">均衡</button>
+        <button data-preset="invest">投产优先</button>
+        <button data-preset="service">服务 + AI</button>
+        <button data-preset="all">五路并进</button>
+        <button data-preset="bet">单押投产</button>
+        <button data-preset="low">保守</button>
+      </div>
+    </div>
 
     <div class="run-row">
       <div class="ct"><span>模拟次数 / RUNS</span><b id="runCountLabel">20,000 次</b></div>
@@ -296,6 +362,38 @@ input[type=range]:disabled{opacity:.4}
   </section>
 </main>
 
+
+<section class="rich-sec" id="levers">
+  <div class="sec-head">
+    <div><div class="lbl">MARGINAL LEVERAGE</div><h2>只动一条路，概率挪多少？</h2></div>
+    <p>从均衡起点出发，把每条路单独往上推 20%，其余保持现状。<br>点一条路，直接让主模拟按这套打法重算。这是模型敏感度，不是现实因果。</p>
+  </div>
+  <div class="levers">
+    <div>
+      <div class="lever-list" id="leverList"></div>
+      <div class="lever-note">读法：均衡基准 66.4% 出发，只动一条路。投产 +16.4 个百分点；集群 +7.4；AI 与服务业各 +3.7；融深融湾 +1.9。杠杆最大不等于一定成功，而是最该先盯。</div>
+    </div>
+    <div class="play">
+      <div class="pk">PLAY THE MAYOR</div>
+      <h3>如果你是区长，<br>只能先押一条路，你押哪？</h3>
+      <p>在你心里先选一条。点上面的路，或直接按下面按钮——看同一个模型怎么回答。</p>
+      <div class="gbtns" id="guessPaths">
+        <button data-g="0">押投产</button><button data-g="1">押集群</button><button data-g="2">押 AI</button><button data-g="3">押服务</button><button data-g="4">押融深</button>
+      </div>
+      <div class="gout" id="gout">还没选。先凭直觉押一条，再看数字。</div>
+    </div>
+  </div>
+</section>
+
+<section class="rich-sec" id="scenarios">
+  <div class="sec-head">
+    <div><div class="lbl">THREE 2030s</div><h2>同样是 2030，差别有多大？</h2></div>
+    <p>同一套模型、同一颗种子、同一组 2 万次模拟。<br>点任意一行，把它套进左侧主模拟。</p>
+  </div>
+  <div class="scen-table" id="scenTable"></div>
+  <div class="lever-note">注：表中 P10 / P50 来自模型输出，覆盖“保守—典型”区间；概率是达标概率，不是承诺。五路并进需要五条路同时 +20%，现实约束更高。</div>
+</section>
+
 <div class="modal" id="shareModal"><div class="box"><span class="close" onclick="closeModal('shareModal')">关闭</span><h3>分享本次模拟结果</h3><img id="shareImg" alt="模拟结果分享图"><div style="font-size:11px;color:#8fa1b5;margin-top:10px">长按图片可保存；基于公开数据与设定情景进行模拟，结果不代表现实预测。</div><a class="btn primary full" id="downloadShare" style="margin-top:12px" download="惠城未来模拟.png">下载图片</a></div></div>
 <div class="modal" id="savedModal"><div class="box"><span class="close" onclick="closeModal('savedModal')">关闭</span><h3>已保存的实验</h3><div id="savedList"></div></div></div>
 
@@ -315,6 +413,21 @@ var PATHS_META=[
 var SEED=42, BIN_MIN=950, BIN_MAX=2400, BINS=48;
 var PATH_CONF=[80,70,60,60,50];
 var state={N:20000, view:'dist', showBase:false, scenarioMode:'current', userVals:null, current:null, base:null, lastVals:null};
+
+/* ===== 富内容：打法预设 / 单路杠杆 / 三种 2030 ===== */
+var RICH_PRESETS={
+  base:{name:'均衡',vals:[500,200,100,100,50],note:'五条路按现有节奏走'},
+  invest:{name:'投产优先',vals:[600,200,100,100,50],note:'把新投产项目拉高 20%'},
+  service:{name:'服务 + AI',vals:[500,200,120,120,60],note:'把 AI 与生产性服务业各拉高 20%'},
+  all:{name:'五路并进',vals:[600,240,120,120,60],note:'五条路同时拉高 20%'},
+  bet:{name:'单押投产',vals:[600,100,50,50,25],note:'只押新投产项目，其余减半'},
+  low:{name:'保守',vals:[400,160,80,80,40],note:'五条路同步收缩 20%'}
+};
+var RICH_MAX_N=20000, richCache={};
+function richPaths(vals){return PATHS_META.map(function(m,i){return {mu:vals[i],sd:HT.DEFAULT_PATHS[i].sd,name:m.name,color:m.color};});}
+function richRun(vals){var k=vals.join('/');if(!richCache[k])richCache[k]=HT.run(SEED,RICH_MAX_N,richPaths(vals));return richCache[k];}
+function richFmt(n){return Math.round(n).toLocaleString('en-US');}
+
 var charts={};
 
 /* ===== 工具 ===== */
@@ -832,6 +945,7 @@ function guess(n){
 function runSim(animate){
   updatePathDisplay();
   var vals=getVals();
+  if(typeof syncRichPreset==='function')syncRichPreset(vals);
   state.current=HT.run(SEED,state.N,pathsFromVals(vals));
   if(!state.base||state.baseN!==state.N){
     state.base=HT.run(SEED,state.N,HT.DEFAULT_PATHS);state.baseN=state.N;
@@ -845,6 +959,74 @@ function runSim(animate){
     :state.view==='cdf'?'累计概率：从低到高，多少结果落在某产值以下'
     :'对比当前情景与基准情景的分布差异';
 }
+
+/* ===== 富内容交互 ===== */
+function syncRichPreset(vals){
+  var key=null;
+  Object.keys(RICH_PRESETS).forEach(function(k){if(RICH_PRESETS[k].vals.join('/')===vals.join('/'))key=k;});
+  document.querySelectorAll('#presets button').forEach(function(b){b.classList.toggle('on',b.dataset.preset===key);});
+  document.querySelectorAll('#scenTable .str[data-key]').forEach(function(r){r.classList.toggle('active',r.dataset.key===key);});
+}
+function applyVals(vals,opts){
+  opts=opts||{};
+  // 强制回 2 万次，保证与表内数字一致
+  state.N=RICH_MAX_N; state.lastVals=null; state.scenarioMode='current'; state.userVals=null;
+  if($('nSeg'))$('nSeg').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',+x.dataset.n===state.N);});
+  if($('scenSeg'))$('scenSeg').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.s==='current');});
+  PATHS_META.forEach(function(m,i){var inp=$(m.id);if(inp){inp.disabled=false;inp.value=vals[i];}});
+  document.querySelectorAll('.path').forEach(function(p){p.classList.remove('disabled');});
+  state.base=HT.run(SEED,state.N,HT.DEFAULT_PATHS);state.baseN=state.N;
+  runSim(true);
+  if(opts.toast)toast(opts.toast);
+}
+function renderLevers(){
+  var def=RICH_PRESETS.base.vals, base=richRun(def), rows=[];
+  for(var i=0;i<PATHS_META.length;i++){
+    var v=def.slice(); v[i]=Math.round(def[i]*1.2); var r=richRun(v);
+    rows.push({i:i,v:v,delta:r.hit-base.hit,r:r});
+  }
+  var maxD=Math.max.apply(null,rows.map(function(x){return x.delta;}));
+  $('leverList').innerHTML=rows.map(function(x){
+    return '<button class="lever '+(x.i===0?'p1':'')+'" data-i="'+x.i+'">'+
+      '<div><span class="lname">'+PATHS_META[x.i].name+'</span><span class="lsub">'+def[x.i]+' → +'+x.v[x.i]+' 亿 · 仅这条路 +20%</span></div>'+
+      '<div class="lbar"><i style="width:'+(x.delta/maxD*100).toFixed(1)+'%"></i></div>'+
+      '<div class="ldelta">+'+x.delta.toFixed(1)+'<span style="font-size:10px">pp</span></div>'+
+      '<div class="lhit"><b>'+x.r.hit.toFixed(1)+'%</b>达标 / 中位 '+richFmt(x.r.p50)+'</div></button>';
+  }).join('');
+  document.querySelectorAll('#leverList .lever').forEach(function(b){b.addEventListener('click',function(){playLever(+b.dataset.i);});});
+  window.__richLevers=rows; window.__richBase=base;
+}
+function playLever(i){
+  var rows=window.__richLevers||[]; if(!rows[i])return;
+  var x=rows[i], base=window.__richBase;
+  $('gout').innerHTML='你押了 <b>'+PATHS_META[i].name+'</b>：把这一条路从 '+RICH_PRESETS.base.vals[i]+' 调到 '+x.v[i]+' 亿，达标概率 <b>'+base.hit.toFixed(1)+'% → '+x.r.hit.toFixed(1)+'%</b>（'+(x.delta>=0?'+':'')+x.delta.toFixed(1)+' 个百分点），中位 <b>'+richFmt(base.p50)+' → '+richFmt(x.r.p50)+' 亿</b>。<br>但记住：这是模型敏感度，不是现实承诺。';
+  document.querySelectorAll('#leverList .lever').forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});
+  applyVals(x.v,{toast:'已按「'+PATHS_META[i].name+' +20%」重算主模拟'});
+}
+function renderScenTable(){
+  var order=[
+    {key:'low',cls:'low'},{key:'base',cls:'base'},{key:'invest',cls:'hi'},
+    {key:'service',cls:''},{key:'all',cls:'hi'},{key:'bet',cls:'low'}
+  ];
+  var html='<div class="str hd"><div>打法</div><div>达标概率 · 条形</div><div>达标概率</div><div>P50 · 典型</div><div>P10 · 保守</div></div>';
+  order.forEach(function(o){
+    var p=RICH_PRESETS[o.key], r=richRun(p.vals), col=o.cls==='hi'?'var(--green)':o.cls==='low'?'var(--red)':'var(--cyan)';
+    html+='<div class="str '+o.cls+'" data-key="'+o.key+'">'+
+      '<div class="nm">'+p.name+'<span>'+p.note+'</span></div>'+
+      '<div class="hbar"><i style="width:'+r.hit+'%"></i></div>'+
+      '<div class="hv" style="color:'+col+'">'+r.hit.toFixed(1)+'%</div>'+
+      '<div class="qv"><b>'+richFmt(r.p50)+' 亿</b>中位</div>'+
+      '<div class="qv"><b>'+richFmt(r.p10)+' 亿</b>P10</div></div>';
+  });
+  $('scenTable').innerHTML=html;
+  document.querySelectorAll('#scenTable .str[data-key]').forEach(function(row){
+    row.addEventListener('click',function(){
+      var key=row.dataset.key, p=RICH_PRESETS[key];
+      applyVals(p.vals,{toast:'已套用「'+p.name+'」打法'});
+    });
+  });
+}
+
 function resetDefaults(){
   PATHS_META.forEach(function(m){$(m.id).value=m.def;});
   state.lastVals=null;
@@ -878,11 +1060,15 @@ window.addEventListener('load',function(){
   if(typeof echarts==='undefined'){toast('图表库未加载，请刷新');return;}
   initStars();
   renderPaths();
+  renderLevers();
+  renderScenTable();
   charts.main=echarts.init($('mainChart'));
   state.base=HT.run(SEED,state.N,HT.DEFAULT_PATHS);state.baseN=state.N;
   runSim(true);
   /* 控件事件 */
   $('runBtn').addEventListener('click',function(){state.lastVals=null;runSim(true);});
+  document.querySelectorAll('#presets button').forEach(function(b){b.addEventListener('click',function(){var p=RICH_PRESETS[b.dataset.preset];if(p)applyVals(p.vals,{toast:'已套用「'+p.name+'」打法'});});});
+  document.querySelectorAll('#guessPaths button').forEach(function(b){b.addEventListener('click',function(){playLever(+b.dataset.g);});});
   $('resetBtn').addEventListener('click',resetDefaults);
   $('saveBtn').addEventListener('click',saveCurrent);
   $('shareBtn').addEventListener('click',makeShare);
