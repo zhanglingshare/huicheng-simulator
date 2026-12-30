@@ -1,5 +1,5 @@
 /* 惠城产业风洞 · 电影级 3D 数据主视觉层
-   由 HCY02 Blender Cycles 实拍渲染，assets/cine/*.jpg
+   由本地 Blender Cycles 实拍渲染，assets/cine/*.jpg
    只负责舞台/主视觉，不改模型与业务数据。 */
 :root{--cine-ink:#f4f1ea;--cine-gold:#e3bd7f;--cine-dim:#93a2b0;--cine-line:rgba(227,189,127,.34)}
 
