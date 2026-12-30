@@ -161,6 +161,13 @@ tr.sel{background:rgba(90,200,250,.08)}
 <link rel="stylesheet" href="ui/premium-auto.css">
 <link rel="stylesheet" href="ui/premium/pages/commute.css">
 <link rel="stylesheet" href="ui/premium.css">
+<style id="commute-scen-css">
+.scen-chart{width:100%;max-width:640px;display:block;margin:14px 0 8px}
+.scen-chart text{font-family:var(--num),"PingFang SC",sans-serif}
+.scen-chart .sb{transform-box:fill-box;transform-origin:left center;animation:scenBar .95s cubic-bezier(.16,1,.3,1) both}
+@keyframes scenBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.scen-chart .sb{animation:none}}
+</style>
 <!-- /premium light ui -->
 </head><body>
 <nav class="nav">
@@ -522,11 +529,35 @@ tr.sel{background:rgba(90,200,250,.08)}
   <div class="section-title">回到风洞，这意味着什么？</div>
   <div class="card">
     <h2><span class="num">17</span>通勤和整个项目，说的是同一件事</h2>
-    <p style="font-size:13px;color:#c8d2e4;line-height:1.9">
-      <b style="color:var(--ink)">风洞测试：</b>通勤压力一档（通勤+20%）单独施加，达标把握从 66.4% 掉到 <b>50.8%</b>；和投产延期一档叠加，掉到 <b style="color:var(--red)">42.1%</b>（口径：huicheng_model.v0.2）。<br><br>
-      <b style="color:var(--ink)">盲点页：</b>"一条每天要走的路"和孩子的学位、楼下的小店一样，是城市的小地基。<br><br>
-      <b style="color:var(--ink)">本页测算（当前参数）：</b>每年约 <b id="echoTotal" style="color:var(--amber)">6.0亿</b>隐性损失，<b id="echoPeople" style="color:var(--ink)">9.6万人</b>每天在桥上消耗生命。<br><br>
-      通勤不是"要不要再建桥"的问题。是 <b style="color:var(--ink)">几万个家庭的晚饭、几百小时的等待、校门口的孩子</b>——这些数字加在一起，才是真实的城市。
+    <svg class="scen-chart" viewBox="0 0 640 156" role="img" aria-label="达标把握对比：无冲击基准66.4%，通勤压力一档50.8%，叠加投产延期42.1%">
+      <text x="0" y="13" fill="#5f6773" font-size="10.5" font-weight="700">2030 年产值 ≥1500 亿的达标把握 · 情景对照</text>
+      <text x="640" y="13" text-anchor="end" fill="#7b8794" font-size="9.5">口径：huicheng_model.v0.2</text>
+      <g font-size="12" font-weight="700" fill="#12161c">
+        <text x="0" y="45">无冲击基准</text>
+        <rect x="150" y="34" width="360" height="18" rx="4" fill="#e7eef5"/>
+        <rect class="sb" style="animation-delay:0s" x="150" y="34" width="239" height="18" rx="4" fill="#2563eb"/>
+        <text x="399" y="48" fill="#1d4ed8" font-weight="800">66.4%</text>
+        <text x="640" y="45" text-anchor="end" fill="#7b8794" font-size="10">基准</text>
+
+        <text x="0" y="82">再叠：通勤压力一档</text>
+        <rect x="150" y="71" width="360" height="18" rx="4" fill="#e7eef5"/>
+        <rect class="sb" style="animation-delay:.1s" x="150" y="71" width="183" height="18" rx="4" fill="#d9822b"/>
+        <text x="343" y="85" fill="#b25b00" font-weight="800">50.8%</text>
+        <text x="640" y="82" text-anchor="end" fill="#b25b00" font-size="10" font-weight="700">−15.6 个百分点</text>
+
+        <text x="0" y="119">叠加：投产延期</text>
+        <rect x="150" y="108" width="360" height="18" rx="4" fill="#e7eef5"/>
+        <rect class="sb" style="animation-delay:.2s" x="150" y="108" width="152" height="18" rx="4" fill="#d9483f"/>
+        <text x="312" y="122" fill="#c93b3b" font-weight="800">42.1%</text>
+        <text x="640" y="119" text-anchor="end" fill="#c93b3b" font-size="10" font-weight="700">−24.3 个百分点</text>
+      </g>
+      <text x="0" y="148" fill="#7b8794" font-size="9.5">概率只用于比较情景间相对变化，不是对现实的精确预测。</text>
+    </svg>
+    <p style="font-size:13px;color:#4c6074;line-height:1.9">
+      <b style="color:#12161c">风洞测试：</b>通勤压力一档（通勤+20%）单独施加，达标把握从 66.4% 掉到 <b>50.8%</b>；和投产延期一档叠加，掉到 <b style="color:var(--red)">42.1%</b>（口径：huicheng_model.v0.2）。<br><br>
+      <b style="color:#12161c">盲点页：</b>"一条每天要走的路"和孩子的学位、楼下的小店一样，是城市的小地基。<br><br>
+      <b style="color:#12161c">本页测算（当前参数）：</b>每年约 <b id="echoTotal" style="color:var(--amber)">6.0亿</b>隐性损失，<b id="echoPeople" style="color:#12161c">9.6万人</b>每天在桥上消耗生命。<br><br>
+      通勤不是"要不要再建桥"的问题。是 <b style="color:#12161c">几万个家庭的晚饭、几百小时的等待、校门口的孩子</b>——这些数字加在一起，才是真实的城市。
     </p>
   </div>
 

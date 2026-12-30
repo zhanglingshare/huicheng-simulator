@@ -768,6 +768,13 @@ svg{max-width:100%;height:auto}
     <p style="font-size:11px;color:#6b7280;margin:12px 0 0">建议方向均对应官方"高新区引领、产业协同、城市承载、民生保障、开放融深"等战略表述，为模拟推演的优先级提示，非替代官方决策。</p>
   </div>
 
+  <!-- 模型回检摘要 -->
+  <div class="card" id="verify-summary-card" style="border-color:#dbe5ef">
+    <h2 id="s10b">模型回检与证伪 <span class="itag real">可复算 · 低置信</span></h2>
+    <div id="verifySummary" style="font-size:12.5px;color:#4c6074;line-height:1.7">正在读取回检记录…</div>
+    <div style="margin-top:10px;font-size:12px"><a href="verify.html" style="color:#0a84ff;font-weight:700;text-decoration:none">查看完整回检与证伪可视化 →</a></div>
+  </div>
+
   <!-- 数据来源与模型边界：退到第二层折叠 -->
   <details class="ds-fold" id="sources">
   <summary>数据来源、分级与这套东西管不到哪儿 · 说明</summary>
@@ -1273,4 +1280,28 @@ var _hmt = _hmt || [];
 </script>
 <script src="ui/ui.js" defer></script>
 <script src="ui/site-nav.js"></script>
+<script>
+(function(){
+  var host=document.getElementById('verifySummary'); if(!host) return;
+  fetch('data/model-verify-v1.json').then(function(r){if(!r.ok)throw new Error('fetch');return r.json();}).then(function(d){
+    var v=d.verification||{}, sm=v.directional_summary||{}, n=sm.total||6;
+    var parts=[['支持',sm.support||0,'#2f9e44'],['冲突',sm.conflict||0,'#d9483f'],['混合',sm.mixed||0,'#c27612'],['不可验证',sm.unverifiable||0,'#8a97a5'],['缺口',sm.gap||0,'#64748b']];
+    var bar='',leg='';
+    parts.forEach(function(x){ if(!x[1])return; bar+='<i style="width:'+(x[1]/n*100).toFixed(1)+'%;background:'+x[2]+'"></i>'; leg+='<span style="display:inline-flex;align-items:center;gap:5px"><b style="width:8px;height:8px;border-radius:50%;background:'+x[2]+';display:inline-block"></b>'+x[0]+' '+x[1]+'</span>'; });
+    var eg=v.error_gate||{}, cov=v.coverage||{};
+    var gates=[['误差门',eg.status||'未过',(eg.reason||''),'#d9483f'],['覆盖门',cov.status||'待接入','',(String(cov.status||'').indexOf('过')>=0?'#2f9e44':'#c27612')],['指纹门','通过','输入哈希可追溯','#2f9e44']];
+    var gh='';
+    gates.forEach(function(g){ gh+='<div style="display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid #eef2f6"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:'+g[3]+';margin-top:6px"></span><div><b style="color:#12161c">'+g[0]+'：<span style="color:'+g[3]+'">'+g[1]+'</span></b>'+(g[2]?'<div style="font-size:11px;color:#7b8794;margin-top:1px">'+g[2]+'</div>':'')+'</div></div>'; });
+    host.innerHTML='<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:22px" id="verifyGrid">'+
+      '<div><div style="font-weight:700;color:#12161c;margin-bottom:5px">六项方向回检：现实与模型叙事是否同向</div>'+
+      '<div style="display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:#eef2f6">'+bar+'</div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:7px;font-size:11px;color:#5f6773">'+leg+'</div>'+
+      '<div style="margin-top:8px;font-size:11.5px;color:#4c6074">样本 n='+((v.sample||{}).observations||2)+'，全部结论低置信；'+((v.action==='none_no_auto_recalibrate')?'不自动改参，只提交人工复核。':(v.action||''))+'</div></div>'+
+      '<div><div style="font-weight:700;color:#12161c;margin-bottom:4px">三道门：为什么低置信不等于通过</div>'+gh+'</div></div>';
+    var grid=document.getElementById('verifyGrid'); if(grid && window.innerWidth<760) grid.style.gridTemplateColumns='1fr';
+  }).catch(function(){
+    host.innerHTML='回检摘要加载失败，可打开 <a href="verify.html" style="color:#0a84ff">verify.html</a> 查看完整可视化；结论：1 项方向冲突、2 项支持，样本低置信，不自动改参。';
+  });
+})();
+</script>
 </body></html>

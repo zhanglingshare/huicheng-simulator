@@ -105,6 +105,22 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
 .vsc.now .fill{background:linear-gradient(90deg,rgba(240,179,94,.5),var(--amber))}
 .vsc.now .fill.r{background:linear-gradient(90deg,rgba(255,107,96,.5),var(--red))}
 .vsc.in .fill{width:var(--w)}
+.ans-chart{margin-top:4px;border:1px solid #dbe5ef;border-radius:12px;padding:9px 10px 7px;background:#f4f8fc}
+.ans-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.ans-chart text,.vs-dumb text{font-family:var(--mono),"PingFang SC",monospace}
+.vs-dumb{margin-top:12px;border:1px solid #dbe5ef;border-radius:18px;padding:14px 12px 10px;background:#f8fbfd}
+.vs-dumb .h{font-size:11px;font-weight:800;letter-spacing:.06em;color:#5f6773;margin:0 4px 8px}
+.vs-dumb svg{width:100%;height:auto;display:block;overflow:visible}
+@keyframes spBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes spHBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes spLine{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+@keyframes spDot{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.sp-bar{transform-box:fill-box;transform-origin:top center;animation:spBar .85s cubic-bezier(.16,1,.3,1) both}
+.sp-hbar{transform-box:fill-box;transform-origin:left center;animation:spHBar .9s cubic-bezier(.16,1,.3,1) both}
+.sp-hbar.neg{transform-origin:right center}
+.sp-dline{stroke-dasharray:600;animation:spLine .95s cubic-bezier(.16,1,.3,1) both}
+.sp-dot{transform-box:fill-box;transform-origin:center;animation:spDot .55s cubic-bezier(.16,1,.3,1) both}
+@media(prefers-reduced-motion:reduce){.sp-bar,.sp-hbar,.sp-dline,.sp-dot{animation:none}}
 .vs-note{margin-top:10px;font-size:10.5px;color:var(--ink3);text-align:center}
 
 /* ===== 希望弧线 ===== */
@@ -191,6 +207,7 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
     <button class="btn" type="button">点我揭晓</button>
     <div class="ans">
       <span class="big r" id="g1">—</span>
+      <div class="ans-chart" id="ch1"></div>
       <div class="explain">1-9 月固定资产投资同比<b>深度下滑</b>，其中工业投资 <b id="g1b">—</b>。这意味着后续新开工、新投产的节奏在放缓——不是钱没了，是钱变慢了。</div>
       <div class="mini">
         <div class="minib"><span class="k">整体固投</span><span class="v r" id="g1c">—</span></div>
@@ -208,6 +225,7 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
     <button class="btn" type="button">点我揭晓</button>
     <div class="ans">
       <span class="big a"><span class="from">+10.8%</span><span class="arrow">→</span><span id="g2">—</span></span>
+      <div class="ans-chart" id="ch2"></div>
       <div class="explain">1-9 月规上工业增加值回落到 <b id="g2b">—</b>，第二产业 <b id="g2c">—</b>，为全市唯一负增长。厂子的产出还在，只是势头比去年缓了。</div>
       <div class="src">2026 年 1-9 月快报 · 全市对照</div>
     </div>
@@ -221,6 +239,7 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
     <button class="btn" type="button">点我揭晓</button>
     <div class="ans">
       <span class="big g" id="g3">60.83%</span>
+      <div class="ans-chart" id="ch3"></div>
       <div class="explain">产业类项目完成率只有 <b>60.83%</b>，低于整体进度。项目落地，才是后面就业和产值的来源——这也是最可以被动作改变的一个。</div>
       <div class="mini">
         <div class="minib"><span class="k">整体进度</span><span class="v a">71.27%</span></div>
@@ -247,6 +266,10 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
         <div class="track"><div class="fill r" style="--w:10%"></div></div></div>
     </div>
   </section>
+  <div class="vs-dumb">
+    <div class="h">2025 全年 → 2026 1-9：同一批指标，读数变冷</div>
+    <svg id="vsDumb" viewBox="0 0 640 246" role="img" aria-label="2025年全年与2026年1-9月五项指标对比哑铃图"></svg>
+  </div>
   <div class="vs-note">同一个人，同一批厂子，节奏从两位数回到了个位数</div>
 
   <!-- 希望 -->
@@ -318,6 +341,102 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
   txt('nowVa',cur('ind_va').yoy);
   txt('nowGdp2',cur('gdp2').yoy);
   txt('calmTrade',cur('trade').yoy);
+
+  drawSpotCharts();
+  function drawSpotCharts(){
+    var fai25=parseFloat(off('fai').v)||-37.1, fai26=parseFloat(cur('fai').yoy)||-40.7;
+    var indF=(cur('fai').note||'').match(/-?\d+\.?\d*%/g);
+    var indFai=parseFloat(indF?indF[indF.length-1]:'-46.1%')||-46.1;
+    var va25=parseFloat(off('ind_va').v)||10.8, va26=parseFloat(cur('ind_va').yoy)||0.8, gdp2=parseFloat(cur('gdp2').yoy)||-1.6;
+    var proj=parseFloat((cur('proj').yoy||'71.27').match(/[0-9.]+/)?.[0]||71.27), indProj=60.83;
+
+    // 图1：固投跌幅三柱（向下）
+    (function(){
+      var el=document.getElementById('ch1'); if(!el) return;
+      var d=[{n:'2025 全年',s:'固投',v:Math.abs(fai25),c:'#7b8794'},{n:'2026 1-9',s:'固投',v:Math.abs(fai26),c:'#e5483f'},{n:'2026 1-9',s:'工业投资',v:Math.abs(indFai),c:'#e08a00'}];
+      var W=560, base=45, maxH=80, bw=118, gap=(W-3*bw)/4, maxV=50;
+      var g='<text x="0" y="11" fill="#5f6773" font-size="10">同比跌幅 · 0 至 -50%</text><line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="rgba(18,22,28,.18)"/>';
+      d.forEach(function(x,i){
+        var px=gap+i*(bw+gap), h=Math.max(10,x.v/maxV*maxH);
+        g+='<text x="'+(px+bw/2)+'" y="26" text-anchor="middle" fill="#12161c" font-size="11" font-weight="700">'+x.n+'</text>';
+        g+='<text x="'+(px+bw/2)+'" y="39" text-anchor="middle" fill="#5f6773" font-size="10">'+x.s+'</text>';
+        g+='<rect class="sp-bar" style="animation-delay:'+(i*.1)+'s" x="'+px+'" y="'+base+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="4" fill="'+x.c+'"/>';
+        g+='<text x="'+(px+bw/2)+'" y="'+(base+21)+'" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">-'+x.v.toFixed(1)+'%</text>';
+      });
+      el.innerHTML='<svg viewBox="0 0 560 148">'+g+'</svg>';
+    })();
+
+    // 图2：规上工业 / GDP / 第二产业 正负横条
+    (function(){
+      var el=document.getElementById('ch2'); if(!el) return;
+      var d=[{n:'2025 全年 规上工业',v:va25},{n:'2026 1-9 规上工业',v:va26},{n:'2026 1-9 第二产业',v:gdp2}];
+      var W=560, x0=160, x1=520, dMin=-6, dMax=12, top=34, step=38;
+      function X(v){return x0+(Math.max(dMin,Math.min(dMax,v))-dMin)/(dMax-dMin)*(x1-x0);}
+      var g='<line x1="'+X(0)+'" y1="20" x2="'+X(0)+'" y2="'+(top+d.length*step-10)+'" stroke="rgba(18,22,28,.28)" stroke-dasharray="3 3"/>';
+      g+='<text x="'+X(0)+'" y="14" text-anchor="middle" fill="#5f6773" font-size="10">0%</text>';
+      d.forEach(function(x,i){
+        var y=top+i*step, xz=X(0), xv=X(x.v), left=Math.min(xz,xv), w=Math.abs(xv-xz);
+        var col=x.v<0?'#d9483f':(i===0?'#2f9e44':'#c27612');
+        g+='<text x="0" y="'+(y+4)+'" fill="#12161c" font-size="11" font-weight="600">'+x.n+'</text>';
+        g+='<rect class="sp-hbar'+(x.v<0?' neg':'')+'" style="animation-delay:'+(i*.12)+'s" x="'+left+'" y="'+(y-7)+'" width="'+Math.max(2,w)+'" height="14" rx="3" fill="'+col+'"/>';
+        g+='<text x="'+(x.v<0?xv-8:xv+8)+'" y="'+(y+5)+'" text-anchor="'+(x.v<0?'end':'start')+'" fill="'+col+'" font-size="13" font-weight="800">'+(x.v>0?'+':'')+x.v.toFixed(1)+'%</text>';
+      });
+      el.innerHTML='<svg viewBox="0 0 560 150">'+g+'</svg>';
+    })();
+
+    // 图3：重点项目进度与75%时间金线
+    (function(){
+      var el=document.getElementById('ch3'); if(!el) return;
+      var d=[{n:'整体进度',v:proj,c:'#d9822b'},{n:'产业类',v:indProj,c:'#2f9e44'}];
+      var W=560, x0=112, x1=520, top=34, step=34;
+      function X(v){return x0+v/100*(x1-x0);}
+      var g='<line x1="'+X(75)+'" y1="18" x2="'+X(75)+'" y2="'+(top+d.length*step-4)+'" stroke="#b25b00" stroke-opacity=".65" stroke-dasharray="4 3"/>';
+      g+='<text x="'+X(75)+'" y="13" text-anchor="middle" fill="#b25b00" font-size="10" font-weight="700">75% 时间金线</text>';
+      d.forEach(function(x,i){
+        var y=top+i*step, w=X(x.v)-x0;
+        g+='<text x="0" y="'+(y+15)+'" fill="#12161c" font-size="11.5" font-weight="700">'+x.n+'</text>';
+        g+='<rect x="'+x0+'" y="'+y+'" width="'+(x1-x0)+'" height="20" rx="4" fill="#e5eef6"/>';
+        g+='<rect class="sp-hbar" style="animation-delay:'+(i*.12)+'s" x="'+x0+'" y="'+y+'" width="'+w+'" height="20" rx="4" fill="'+x.c+'" fill-opacity=".85"/>';
+        g+='<text x="'+(x0+w+8)+'" y="'+(y+15)+'" fill="'+x.c+'" font-size="13" font-weight="800">'+x.v.toFixed(2)+'%</text>';
+      });
+      el.innerHTML='<svg viewBox="0 0 560 116">'+g+'</svg>';
+    })();
+
+    // 反差区：五项官方指标哑铃图
+    (function(){
+      var el=document.getElementById('vsDumb'); if(!el) return;
+      var pTr=parseFloat((cur('trade').yoy||'11.4').match(/[+-]?[0-9.]+/)?.[0]||11.4);
+      var rows=[
+        {k:'规上工业增加值',a:va25,b:va26},
+        {k:'GDP 增速',a:parseFloat(off('gdp').v)||4.3,b:parseFloat(cur('gdp').yoy)||1.1},
+        {k:'固定资产投资',a:fai25,b:fai26},
+        {k:'外贸进出口',a:parseFloat(off('trade').v)||7.1,b:pTr},
+        {k:'区本级财政收入',a:parseFloat(off('rev').v)||3.5,b:parseFloat(cur('rev').yoy)||-4.1}
+      ];
+      var W=640, x0=132, x1=520, dMin=-50, dMax=20, top=60, step=35;
+      function X(v){return x0+(Math.max(dMin,Math.min(dMax,v))-dMin)/(dMax-dMin)*(x1-x0);}
+      function fm(v){return (v>0?'+':'')+v.toFixed(1)+'%';}
+      var g='<g>';
+      g+='<circle cx="10" cy="12" r="4" fill="#7b8794"/><text x="20" y="15" fill="#5f6773" font-size="10">2025 全年</text>';
+      g+='<circle cx="100" cy="12" r="4" fill="#d9483f"/><text x="110" y="15" fill="#d9483f" font-size="10">2026 1-9</text>';
+      [-50,-40,-30,-20,-10,0,10].forEach(function(t){
+        var x=X(t), z=t===0;
+        g+='<line x1="'+x+'" y1="48" x2="'+x+'" y2="'+(top+rows.length*step-16)+'" stroke="'+(z?'rgba(18,22,28,.28)':'rgba(18,22,28,.08)')+'"'+(z?' stroke-dasharray="3 3"':'')+'/>';
+        g+='<text x="'+x+'" y="42" text-anchor="middle" fill="'+(z?'#4c6074':'#8a97a5')+'" font-size="9">'+(t>0?'+':'')+t+'%</text>';
+      });
+      rows.forEach(function(r,i){
+        var y=top+i*step, xa=X(r.a), xb=X(r.b);
+        var col=r.b<0?'#d9483f':(r.b<3?'#b25b00':'#2f9e44');
+        g+='<text x="0" y="'+(y+4)+'" fill="#12161c" font-size="11" font-weight="600">'+r.k+'</text>';
+        g+='<line class="sp-dline" style="animation-delay:'+(i*.08)+'s" x1="'+xa+'" y1="'+y+'" x2="'+xb+'" y2="'+y+'" stroke="rgba(18,22,28,.22)" stroke-width="2"/>';
+        g+='<circle class="sp-dot" style="animation-delay:'+(i*.08)+'s" cx="'+xa+'" cy="'+y+'" r="4" fill="#7b8794"/>';
+        g+='<circle class="sp-dot" style="animation-delay:'+(i*.08+.15)+'s" cx="'+xb+'" cy="'+y+'" r="5.5" fill="'+col+'" stroke="#ffffff" stroke-width="2"/>';
+        g+='<text x="'+(W-4)+'" y="'+(y+4)+'" text-anchor="end" fill="'+col+'" font-size="10.5" font-weight="800">'+fm(r.a)+' → '+fm(r.b)+'</text>';
+      });
+      g+='</g>';
+      el.innerHTML=g;
+    })();
+  }
 
   /* 数字滚动：从起点滚到目标，负数落地时震屏 */
   function roll(el, from, to, suffix, dur, colorClass){

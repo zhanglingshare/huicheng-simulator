@@ -74,6 +74,14 @@
   .filter button .swatch{width:14px;height:14px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
   .legend .row{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:11px;color:#64748b;font-weight:600}
   .legend .ln{width:26px;height:0}
+  .relmix{margin-top:12px;padding-top:11px;border-top:1px solid rgba(15,23,42,.10)}
+  .relmix .rm-h{font-size:10px;font-weight:800;color:#64748b;letter-spacing:.08em;margin:0 0 5px}
+  .relmix .rm-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:rgba(15,23,42,.08);gap:1px}
+  .relmix .rm-bar i{display:block;height:100%;transition:width .6s cubic-bezier(.16,1,.3,1)}
+  .relmix .rm-l{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:6px;font-size:9.5px;color:#64748b;line-height:1.45}
+  .relmix .rm-l span{display:inline-flex;align-items:center;gap:3px}
+  .relmix .rm-l b{width:6px;height:6px;border-radius:50%;display:inline-block}
+
   .toggle-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#64748b;font-weight:700;margin-top:11px}
   .switch{width:36px;height:20px;border-radius:999px;background:var(--blue);position:relative;cursor:pointer;flex-shrink:0;transition:.2s}
   .switch i{position:absolute;right:2px;top:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
@@ -244,6 +252,14 @@
       <div class="row"><span class="ln" style="border-top:2.5px dotted #94a3b8"></span>C 待验证</div>
       <div class="toggle-row"><span>显示连线标签</span><span class="switch" id="swLab"><i></i></span></div>
       <div class="toggle-row"><span>只看近期变化</span><span class="switch off" id="swChg"><i></i></span></div>
+      <div class="relmix">
+        <div class="rm-h">证据分级 · 当前关系网</div>
+        <div class="rm-bar" id="gradeBar"></div>
+        <div class="rm-l" id="gradeLegend"></div>
+        <div class="rm-h" style="margin-top:9px">关系类型构成</div>
+        <div class="rm-bar" id="relBar"></div>
+        <div class="rm-l" id="relLegend"></div>
+      </div>
     </div>
   </div>
 
@@ -870,12 +886,42 @@ document.getElementById("intelBody").addEventListener("click",e=>{
 });
 
 /* ================= 启动 ================= */
+function renderRelMix(){
+  if(!edges||!edges.length) return;
+  var g={A:0,B:0,C:0}, r={};
+  edges.forEach(function(e){
+    var grade=e.evidence_grade||"C"; g[grade]=(g[grade]||0)+1;
+    var t=e.relation_type||"other"; r[t]=(r[t]||0)+1;
+  });
+  var gc={A:"#16a34a",B:"#d97706",C:"#94a3b8"}, total=edges.length;
+  var bar="", leg="";
+  ["A","B","C"].forEach(function(k){
+    var n=g[k]||0; if(!n) return;
+    var w=(n/total*100).toFixed(1);
+    bar+='<i style="width:'+w+'%;background:'+gc[k]+'" title="'+k+' 级 '+n+' 条"></i>';
+    leg+='<span><b style="background:'+gc[k]+'"></b>'+k+' 级 '+n+' 条</span>';
+  });
+  document.getElementById("gradeBar").innerHTML=bar;
+  document.getElementById("gradeLegend").innerHTML=leg+'<span style="color:#94a3b8">共 '+total+' 条</span>';
+  var rc={supply_chain:"#2563eb",investment:"#0891b2",regional:"#7c3aed",transport:"#dc2626",tourism_consumption:"#d97706"};
+  var keys=Object.keys(rc).filter(function(k){return r[k];});
+  if(r.other) keys.push("other");
+  var rbar="", rleg="";
+  keys.forEach(function(k){
+    var n=r[k], w=(n/total*100).toFixed(1), c=rc[k]||"#64748b", lab=REL_LABEL[k]||"其他";
+    rbar+='<i style="width:'+w+'%;background:'+c+'" title="'+lab+' '+n+' 条"></i>';
+    rleg+='<span><b style="background:'+c+'"></b>'+lab+' '+n+'</span>';
+  });
+  document.getElementById("relBar").innerHTML=rbar;
+  document.getElementById("relLegend").innerHTML=rleg;
+}
 function applyData(data){
   // 兼容：fetch 三件套合并
   nodes = data.nodes.map(n=>({...n, color:n.color||typeColor(n)}));
   edges = data.edges;
   changes = data.changes||[];
   sourcesMap = data.sources||{};
+  renderRelMix();
   resize();
   initPositions();
   buildIntel();

@@ -45,19 +45,25 @@ body{font-family:var(--font);color:var(--ink);line-height:1.5;-webkit-font-smoot
 h1{margin-top:8px;font-size:34px;font-weight:800;line-height:1.14;letter-spacing:-.015em}
 h1 .r{color:var(--red);text-shadow:0 0 34px rgba(255,107,96,.45)}
 
-.bignum{display:flex;align-items:baseline;gap:14px;margin-top:4px}
+.bignum{display:flex;align-items:baseline;gap:10px;margin-top:4px}
 .bignum .n{font-family:var(--mono);font-size:100px;font-weight:800;line-height:.95;letter-spacing:-.04em;
   color:var(--red);text-shadow:0 0 60px rgba(255,107,96,.55),0 8px 40px rgba(0,0,0,.5)}
 .bignum .n::before{content:"−"}
-.bignum .u{font-size:14px;color:var(--ink2);font-weight:700}
+.bignum .u{font-size:13px;color:#5f6773;font-weight:700;white-space:nowrap;flex:none}
+.bignum .n{font-size:92px}
 
 .sub{margin-top:10px;font-size:12.5px;color:var(--ink2);line-height:1.6}
 .sub b{color:var(--red);font-weight:800}
 .sub .mono{font-family:var(--mono)}
 
 /* 断崖图 */
-.cliff{margin-top:12px;position:relative;height:100px}
+.cliff{margin-top:6px;position:relative;height:84px}
+.bignum{margin-top:0}
+.cliff .tagline{display:none}
 .cliff svg{width:100%;height:100%;display:block;overflow:visible}
+.cliff text{font-family:var(--mono),"PingFang SC",monospace}
+.pbar-anim{transform-box:fill-box;transform-origin:top center;animation:posterBar .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes posterBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .cliff .tagline{position:absolute;right:4px;top:-6px;font-size:10px;color:var(--ink3);font-family:var(--mono)}
 
 /* 没塌反转 */
@@ -106,21 +112,8 @@ h1 .r{color:var(--red);text-shadow:0 0 34px rgba(255,107,96,.45)}
     <div class="sub">其中工业投资 <b class="mono" id="pIndFai">—</b> · 后续新开工、新投产的节奏在放缓。<b>钱变少了，不是没了。</b></div>
 
     <div class="cliff">
-      <div class="tagline">2025 → 2026 · 1-9 月</div>
-      <svg viewBox="0 0 464 118" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FF6B60" stop-opacity=".5"/>
-            <stop offset="1" stop-color="#FF6B60" stop-opacity=".04"/>
-          </linearGradient>
-          <filter id="glow"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        </defs>
-        <path d="M8 34 L96 30 L150 33 L208 28 L262 30 L300 88 L346 96 L392 102 L456 106 L456 118 L8 118 Z" fill="url(#lg)"/>
-        <path d="M8 34 L96 30 L150 33 L208 28 L262 30 L300 88 L346 96 L392 102 L456 106" fill="none" stroke="#FF6B60" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
-        <circle cx="300" cy="88" r="6" fill="#FF6B60" filter="url(#glow)"/>
-        <circle cx="300" cy="88" r="12" fill="none" stroke="#FF6B60" stroke-opacity=".35" stroke-width="2"/>
-        <text x="308" y="82" font-size="12" font-family="Menlo,monospace" fill="#FF6B60" font-weight="800">−40.7%</text>
-      </svg>
+      <div class="tagline">同比跌幅 · 0 至 -50%</div>
+      <svg id="posterChart" viewBox="0 0 464 88" role="img" aria-label="固投与工业投资同比跌幅对比"></svg>
     </div>
 
     <div class="flip">
@@ -157,6 +150,25 @@ h1 .r{color:var(--red);text-shadow:0 0 34px rgba(255,107,96,.45)}
   txt('pIndFai','−'+(indM?indM[indM.length-1].replace(/^[+\-]/,''):'46.1%'));
   txt('pTrade',cur('trade').yoy);
   txt('pProfit',off('ind_profit').v);
+  renderChart();
+  function renderChart(){
+    var el=document.getElementById('posterChart'); if(!el) return;
+    var fai25=Math.abs(parseFloat(off('fai').v))||37.1;
+    var fai26=Math.abs(parseFloat(cur('fai').yoy))||40.7;
+    var indM=(cur('fai').note||'').match(/-?\d+\.?\d*%/g);
+    var indFai=Math.abs(parseFloat(indM?indM[indM.length-1]:'-46.1%'))||46.1;
+    var data=[{n:'2025 固投',v:fai25,c:'#7b8794'},{n:'2026 固投',v:fai26,c:'#e5483f'},{n:'2026 工业投资',v:indFai,c:'#e08a00'}];
+    var base=24, maxV=50, maxH=52, W=464, bw=100, gap=(W-3*bw)/4;
+    var svg='';
+    svg+='<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="rgba(18,22,28,.22)" stroke-width="1"/>';
+    data.forEach(function(d,i){
+      var x=gap+i*(bw+gap), h=Math.max(10,d.v/maxV*maxH);
+      svg+='<text x="'+(x+bw/2)+'" y="'+(base-4)+'" text-anchor="middle" fill="#12161c" font-size="10" font-weight="800">'+d.n+'</text>';
+      svg+='<rect class="pbar-anim" style="animation-delay:'+(i*0.12)+'s" x="'+x+'" y="'+base+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="4" fill="'+d.c+'"/>';
+      svg+='<text x="'+(x+bw/2)+'" y="'+(base+16)+'" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">-'+d.v.toFixed(1)+'%</text>';
+    });
+    el.innerHTML=svg;
+  }
 })();
 </script>
 </body>

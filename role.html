@@ -32,6 +32,15 @@ svg{width:100%;height:auto;background:radial-gradient(ellipse at 50% 45%,#0a1626
 <link rel="stylesheet" href="ui/premium-auto.css">
 <link rel="stylesheet" href="ui/premium/pages/role.css">
 <link rel="stylesheet" href="ui/premium.css">
+<style id="role-viz-css">
+.deg-chart{width:100%;height:auto;display:block;background:transparent!important;margin-top:8px}
+.deg-cap{display:flex;justify-content:space-between;font-size:11px;color:#5f6773;margin-top:4px;gap:10px;flex-wrap:wrap}
+.ego-svg{background:#ffffff!important;border:1px solid #dbe3ec}
+.grid2{align-items:start}
+.degbar{transform-box:fill-box;transform-origin:left;animation:degBar .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes degBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.degbar{animation:none}}
+</style>
 <!-- /premium light ui -->
 </head><body>
 <div class="nav"><b>惠城产业风洞</b>
@@ -46,7 +55,12 @@ svg{width:100%;height:auto;background:radial-gradient(ellipse at 50% 45%,#0a1626
 <div class="grid2">
 <div class="card"><b>你的局部网络</b> <span class="mut" id="egoTip">先选一种活法</span><svg id="svg" viewBox="0 0 900 600"></svg></div>
 <div>
-<div class="card"><b>我的处境</b><div id="posBox"></div></div>
+<div class="card"><b>我的处境</b><div id="posBox"></div>
+<div class="card" style="margin:12px 0 0;padding:12px 12px 10px;border-color:#dbe3ec"><b>连接度对比 · 你在这张网的位置</b>
+<div class="mut">所选角色相关主体的平均连接数，对照全网平均</div>
+<svg id="degSvg" class="deg-chart" viewBox="0 0 360 118" role="img" aria-label="所选角色网络连接度与全网均值对比"></svg>
+<div class="deg-cap"><span>数据：21 个主体、20 条公开关系</span><span id="degMulti">—</span></div></div>
+</div>
 <div class="card"><b>我可能在担心什么</b><div id="worBox"></div></div>
 <div class="card"><b>可能存在哪些机会</b><div id="chBox"></div></div>
 <div class="card"><b>结构指标 · 前→后</b><div id="metBox"></div></div>
@@ -97,16 +111,50 @@ let picked={};
 function nIdx(rk){return ROLES.find(r=>r.k===rk).nodes.map(n=>NM[n]).filter(i=>i!=null)}
 function ego(i){const rs=ROLES[i];const idx=new Set(nIdx(rs.k));
   const hotE=new Set(EI.map((e,k)=>k).filter(k=>idx.has(EI[k][0])||idx.has(EI[k][1])));
-  let h="";EI.forEach((e,k)=>{const a=NODES[e[0]],b=NODES[e[1]];const hot=hotE.has(k);
-    h+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${hot?COLORS[rs.k==='engineer'?'ind':rs.k==='white'?'space':rs.k==='family'?'space':'people']:'#1e2b40'}" stroke-width="${hot?1.8:.7}" opacity="${hot?.9:.3}"/>`;});
-  NODES.forEach((n,j)=>{const on=idx.has(j);const r=on?10:5;
-    h+=`<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${on?COLORS[n.t]:'#2a3a52'}" opacity="${on?1:.35}"/>`;
-    if(on)h+=`<text x="${n.x}" y="${n.y+r+12}" text-anchor="middle" font-size="10" fill="#cbd5e1">${n.n}</text>`;});
-  document.getElementById("svg").innerHTML=h;
+  const roleColor=COLORS[rs.k==='engineer'?'ind':rs.k==='white'?'space':rs.k==='family'?'space':'people'];
+  let h=`<defs><radialGradient id="egoGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${roleColor}" stop-opacity=".18"/><stop offset="1" stop-color="${roleColor}" stop-opacity="0"/></radialGradient></defs>`;
+  h+='<rect x="0" y="0" width="900" height="600" fill="#ffffff"/>';
+  // 淡淡的参考网格，让网络位置可读
+  let grid='';for(let gx=75;gx<900;gx+=75)grid+=`<line x1="${gx}" y1="30" x2="${gx}" y2="570" stroke="#eef2f6" stroke-width="1"/>`;
+  for(let gy=60;gy<600;gy+=60)grid+=`<line x1="30" y1="${gy}" x2="870" y2="${gy}" stroke="#eef2f6" stroke-width="1"/>`;
+  h+=grid;
+  // 选中主体的势力范围底晕
+  const onNodes=NODES.filter((n,j)=>idx.has(j));
+  if(onNodes.length){
+    const cx=onNodes.reduce((a,n)=>a+n.x,0)/onNodes.length, cy=onNodes.reduce((a,n)=>a+n.y,0)/onNodes.length;
+    h+=`<ellipse cx="${cx}" cy="${cy}" rx="250" ry="205" fill="url(#egoGlow)"/>`;
+  }
+  EI.forEach((e,k)=>{const a=NODES[e[0]],b=NODES[e[1]];const hot=hotE.has(k);
+    if(hot)h+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${roleColor}" stroke-width="4" opacity=".16" stroke-linecap="round"/>`;
+    h+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${hot?roleColor:'#cfd8e3'}" stroke-width="${hot?2.2:1}" opacity="${hot?.75:.8}" stroke-linecap="round"/>`;});
+  NODES.forEach((n,j)=>{const on=idx.has(j);const r=on?11:5;
+    if(on){
+      h+=`<circle cx="${n.x}" cy="${n.y}" r="21" fill="${COLORS[n.t]}" opacity=".12"/>`;
+      h+=`<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${COLORS[n.t]}" stroke="#ffffff" stroke-width="2.5"/>`;
+      h+=`<text x="${n.x}" y="${n.y+r+15}" text-anchor="middle" font-size="12" font-weight="800" fill="#12161c" stroke="#ffffff" stroke-width="4" paint-order="stroke">${n.n}</text>`;
+    }else{
+      h+=`<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="#b6c2d1" opacity=".8"/>`;
+      h+=`<text x="${n.x}" y="${n.y+r+11}" text-anchor="middle" font-size="9" fill="#98a1ad">${n.n}</text>`;
+    }
+  });
+  const svg=document.getElementById("svg");svg.innerHTML=h;svg.classList.add("ego-svg");
   document.getElementById("egoTip").textContent=rs.t+" · "+idx.size+" 个主体，"+hotE.size+" 条关系";}
-function pos(i){const idx=nIdx(ROLES[i].k);const deg=idx.map(j=>EI.filter(e=>e[0]===j||e[1]===j).length);
+function pos(i){const rs=ROLES[i];const idx=nIdx(rs.k);const deg=idx.map(j=>EI.filter(e=>e[0]===j||e[1]===j).length);
   const avg=deg.reduce((a,b)=>a+b,0)/Math.max(deg.length,1);const allAvg=(2*EI.length)/NODES.length;
-  document.getElementById("posBox").innerHTML=[["主体数",idx.length],["平均连接",avg.toFixed(1)],["全网均值",allAvg.toFixed(1)],["倍数",(avg/allAvg).toFixed(1)]].map(r=>`<div class="cmp"><span class="l">${r[0]}</span><span class="r cy">${r[1]}</span></div>`).join("");}
+  document.getElementById("posBox").innerHTML=[["主体数",idx.length],["平均连接",avg.toFixed(1)],["全网均值",allAvg.toFixed(1)],["倍数",(avg/allAvg).toFixed(1)]].map(r=>`<div class="cmp"><span class="l">${r[0]}</span><span class="r cy">${r[1]}</span></div>`).join("");
+  const svg=document.getElementById("degSvg");if(!svg)return;
+  const maxV=Math.max(avg,allAvg)*1.35||1, bx=92, bw=238, rows=[{n:'你选择的角色',v:avg,c:'#2563eb'},{n:'全网平均',v:allAvg,c:'#94a3b8'}];
+  let out='';
+  rows.forEach((r,ri)=>{const y=24+ri*42, w=Math.max(3,r.v/maxV*bw);
+    out+=`<text x="0" y="${y+12}" fill="#12161c" font-size="11" font-weight="700">${r.n}</text>`;
+    out+=`<rect x="${bx}" y="${y}" width="${bw}" height="18" rx="4" fill="#eef2f6"/>`;
+    out+=`<rect class="degbar" style="animation-delay:${ri*.12}s" x="${bx}" y="${y}" width="${w.toFixed(1)}" height="18" rx="4" fill="${r.c}"/>`;
+    out+=`<text x="${(bx+w+7).toFixed(1)}" y="${y+13}" fill="${r.c}" font-size="12.5" font-weight="800">${r.v.toFixed(1)}</text>`;
+  });
+  out+=`<line x1="${bx}" y1="88" x2="${bx+bw}" y2="88" stroke="#dbe3ec"/><text x="0" y="105" fill="#78818f" font-size="10">连接数 = 与该主体直接相连的关系条数</text>`;
+  svg.innerHTML=out;
+  const multi=document.getElementById("degMulti");if(multi)multi.textContent='你是全网均值的 '+(avg/allAvg).toFixed(1)+' 倍 · '+(avg>=allAvg?'处在更密集的交叉口':'处在较外围的节点');
+}
 function worry(i){document.getElementById("worBox").innerHTML=ROLES[i].worry.map(w=>`<div class="worry">${w}</div>`).join("");}
 function opp(i){const b=document.getElementById("chBox");b.innerHTML="";
   ROLES[i].opp.forEach((o,oi)=>{const d=document.createElement("div");d.className="chk"+(picked[i+"_"+oi]?" on":"");
