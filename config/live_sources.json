@@ -1,0 +1,14 @@
+{
+  "schema_version": "live-sources-v1",
+  "sources": [
+    {
+      "id": "hc_econ_brief",
+      "name": "惠城区经济运行简况（区统计局）",
+      "adapter": "hc_econ_brief",
+      "enabled": true,
+      "list_url": "https://www.hcq.gov.cn/zwgk/sjfb/tjfx/index.html",
+      "title_pattern": "经济运行简况",
+      "trust": "official_public"
+    }
+  ]
+}

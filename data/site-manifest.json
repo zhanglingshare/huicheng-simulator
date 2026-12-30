@@ -1,0 +1,41 @@
+{
+  "schema_version": "site-manifest-v1",
+  "version": "20261231-021032",
+  "updated_at": "2026-12-31T02:10:32+08:00",
+  "headline": "2026年1-11月惠城区经济运行简况已发布：规上工业增加值 -1.4%、固投 -46.8%、社消零 -0.1%、进出口 +16.9%、区本级财政收入 -5.6%",
+  "changed_datasets": [
+    "live-current"
+  ],
+  "affected_pages": [
+    "index.html",
+    "briefing.html",
+    "ending.html",
+    "windtunnel.html",
+    "choices.html",
+    "future.html",
+    "future-lab.html",
+    "blindspot.html",
+    "spotlight.html",
+    "fun.html",
+    "commute.html",
+    "today.html",
+    "role.html",
+    "poster.html",
+    "holo.html",
+    "network.html",
+    "report.html",
+    "who.html",
+    "decision-lab.html",
+    "holo-workspace.html",
+    "evolution.html",
+    "home.html",
+    "money.html",
+    "verify.html",
+    "start.html"
+  ],
+  "source_url": "http://www.hcq.gov.cn/zwgk/sjfb/tjfx/content/post_5924845.html",
+  "period": "2026年1-11月",
+  "source_title": "2026年1-11月惠城区经济运行简况",
+  "diff_summary": [],
+  "data_js_synced": true
+}

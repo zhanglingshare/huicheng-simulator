@@ -58,4 +58,5 @@ document.querySelectorAll('button[data-id]').forEach(x=>x.addEventListener('clic
 document.querySelectorAll('.node[data-node]').forEach(x=>{x.addEventListener('click',()=>select(x.dataset.node));x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(x.dataset.node)}})});
 select('local');
 </script><script src="ui/site-nav.js"></script>
+<script src="ui/live-update.js"></script>
 </body></html>

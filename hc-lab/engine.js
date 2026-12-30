@@ -109,7 +109,7 @@
   }
 
   function findRow(rows, id) {
-    return rows.find(r => String(r.id) === id) || null;
+    return rows.find(r => String(r.id) === id || String(r.id || '').indexOf(id + '_') === 0) || null;
   }
 
   function normalizeDataset(ds) {

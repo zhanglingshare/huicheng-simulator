@@ -236,7 +236,7 @@ details.src div{margin-top:9px;line-height:1.9}
         <div class="stat"><div class="num">1500<em>亿</em></div><div class="lab">2030 参考目标 · 非刚性指标</div></div>
         <div class="stat cyan"><div class="num">66.4<em>%</em></div><div class="lab">无冲击基准 · 达标概率</div></div>
         <div class="stat hot"><div class="num">16.4<em>%</em></div><div class="lab">六类压力叠加后</div></div>
-        <div class="stat"><div class="num" style="color:var(--orange)">-37.1<em>%</em></div><div class="lab">2026 1—9 月固投</div></div>
+        <div class="stat"><div class="num" style="color:var(--orange)">-46.8<em>%</em></div><div class="lab">2026 1-11 月固投</div></div>
       </div>
     </div>
 
@@ -279,8 +279,8 @@ details.src div{margin-top:9px;line-height:1.9}
       <div class="body">
         <div class="big gold">+49.7%</div>
         <h3>厂里的灯亮到几点，明年的订单就有多稳。</h3>
-        <p>2025 年规上工业利润与出口是亮点；但 2026 年 1—9 月规上工业增加值只增 0.8%——存量还稳，增量已急。</p>
-        <div class="foot">公开数据 · 2025 规上工业利润 / 2026 1—9 月规上工业增加值 · AI 情景图为示意</div>
+        <p>2025 年规上工业利润与出口是亮点；但 2026 年 1-11 月规上工业增加值下降 1.4%——存量还稳，增量已急。</p>
+        <div class="foot">公开数据 · 2025 规上工业利润 / 2026 1-11 月规上工业增加值 · AI 情景图为示意</div>
       </div>
     </article>
     <article class="life">
@@ -374,7 +374,7 @@ details.src div{margin-top:9px;line-height:1.9}
     </div>
     <div class="obs-welcome" id="obsWelcome"><span class="ok">已登录 · 观察者模式</span><span class="ck" id="obsChecked"></span><button type="button" id="obsLogout">退出登录</button></div>
     <div class="obs-panels" id="obsPanels">
-      <div class="op-card"><h4>当期目标差距 <span>2026 年 1-9 月快报</span></h4><div class="gap-row hh"><span>指标</span><span>年初目标</span><span>实际</span><span>差距</span></div><div id="oGapRows"></div></div>
+      <div class="op-card"><h4>当期目标差距 <span>2026 年 1-11 月快报</span></h4><div class="gap-row hh"><span>指标</span><span>年初目标</span><span>实际</span><span>差距</span></div><div id="oGapRows"></div></div>
       <div class="op-card"><h4>今日话题 <span id="oTopicTag">来源公开可溯</span></h4><div id="oTopicList"></div></div>
       <div class="op-card"><h4>生活脉搏 <span id="oLifeTag">去处人气分档</span></h4><div class="o-pulse" id="oPulse"></div><div class="o-spots" id="oSpots"></div></div>
       <div class="obs-foot">去处人气为按公开打卡热度的分档，非平台真实统计。以上数字均可在 hc-viz/data.js、hot.json、life.json 及公开原文核对；登录仅为前端体验，无真实后台。</div>
@@ -641,5 +641,6 @@ try{if(sessionStorage.getItem(KEY)==='1'){login();}}catch(e){}
 <script src="ui/motion.js"></script>
 <script src="ui/site-nav.js"></script>
 
+<script src="ui/live-update.js"></script>
 </body>
 </html>

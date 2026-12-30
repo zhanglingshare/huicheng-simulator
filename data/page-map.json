@@ -1,0 +1,14 @@
+{
+  "schema_version": "page-map-v1",
+  "datasets": {
+    "live-current": {
+      "desc": "官方当期经济运行快报（区统计局）",
+      "pages": [
+        "index.html","briefing.html","ending.html","windtunnel.html","choices.html","future.html",
+        "future-lab.html","blindspot.html","spotlight.html","fun.html","commute.html","today.html",
+        "role.html","poster.html","holo.html","network.html","report.html","who.html",
+        "decision-lab.html","holo-workspace.html","evolution.html","home.html","money.html","verify.html","start.html"
+      ]
+    }
+  }
+}

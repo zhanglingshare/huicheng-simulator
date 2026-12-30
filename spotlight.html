@@ -218,12 +218,12 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
     <div class="ans">
       <span class="big r" id="g1">—</span>
       <div class="ans-chart" id="ch1"></div>
-      <div class="explain">1-9 月固定资产投资同比<b>深度下滑</b>，其中工业投资 <b id="g1b">—</b>。这意味着后续新开工、新投产的节奏在放缓——不是钱没了，是钱变慢了。</div>
+      <div class="explain">1-11 月固定资产投资同比<b>深度下滑</b>，其中工业投资 <b id="g1b">—</b>。这意味着后续新开工、新投产的节奏在放缓——不是钱没了，是钱变慢了。</div>
       <div class="mini">
         <div class="minib"><span class="k">整体固投</span><span class="v r" id="g1c">—</span></div>
         <div class="minib"><span class="k">工业投资</span><span class="v r" id="g1d">—</span></div>
       </div>
-      <div class="src">2026 年 1-9 月快报 · 官方口径</div>
+      <div class="src">2026 年 1-11 月快报 · 官方口径</div>
     </div>
   </div>
 
@@ -236,8 +236,8 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
     <div class="ans">
       <span class="big a"><span class="from">+10.8%</span><span class="arrow">→</span><span id="g2">—</span></span>
       <div class="ans-chart" id="ch2"></div>
-      <div class="explain">1-9 月规上工业增加值回落到 <b id="g2b">—</b>，第二产业 <b id="g2c">—</b>，为全市唯一负增长。厂子的产出还在，只是势头比去年缓了。</div>
-      <div class="src">2026 年 1-9 月快报 · 全市对照</div>
+      <div class="explain">1-11 月规上工业增加值回落到 <b id="g2b">—</b>，第二产业 <b id="g2c">—</b>，为全市唯一负增长。厂子的产出还在，只是势头比去年缓了。</div>
+      <div class="src">2026 年 1-11 月快报 · 全市对照</div>
     </div>
   </div>
 
@@ -269,25 +269,25 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
         <div class="track"><div class="fill" style="--w:100%"></div></div></div>
     </div>
     <div class="vsc now">
-      <div class="h">2026 年 1-9 月</div>
+      <div class="h">2026 年 1-11 月</div>
       <div class="baritem"><span class="k">规上工业增加值</span><span class="v" id="nowVa">—</span>
         <div class="track"><div class="fill" style="--w:8%"></div></div></div>
-      <div class="baritem"><span class="k">第二产业</span><span class="v r" id="nowGdp2">—</span>
+      <div class="baritem"><span class="k">第二产业（1-9月）</span><span class="v r" id="nowGdp2">—</span>
         <div class="track"><div class="fill r" style="--w:10%"></div></div></div>
     </div>
   </section>
   <div class="vs-dumb">
-    <div class="h">2025 全年 → 2026 1-9：同一批指标，读数变冷</div>
-    <svg id="vsDumb" viewBox="0 0 640 246" role="img" aria-label="2025年全年与2026年1-9月五项指标对比哑铃图"></svg>
+    <div class="h">2025 全年 → 2026 当期：同一批指标，读数变冷</div>
+    <svg id="vsDumb" viewBox="0 0 640 246" role="img" aria-label="2025年全年与2026年当期快报五项指标对比哑铃图"></svg>
   </div>
   <div class="vs-note">同一个人，同一批厂子，节奏从两位数回到了个位数</div>
 
   <!-- 希望 -->
   <section class="hope reveal">
     <div class="t">但也别只看焦虑</div>
-    <div class="lead">1-9 月外贸进出口同比 <b id="calmTrade">—</b>，外需还在拉；去年打下的工业利润底子还在。基本盘没有塌，问题集中在“增量”和“投资”——<b>这是可以靠动作扭转的</b>。</div>
+    <div class="lead">1-11 月外贸进出口同比 <b id="calmTrade">—</b>，外需还在拉；去年打下的工业利润底子还在。基本盘没有塌，问题集中在“增量”和“投资”——<b>这是可以靠动作扭转的</b>。</div>
     <div class="acts">
-      <div class="act"><span class="k">信号 1</span><div class="d">1-10 月简况</div><span class="s">盯规上是否回升</span></div>
+      <div class="act"><span class="k">信号 1</span><div class="d">1-12 月简况</div><span class="s">盯规上是否回升</span></div>
       <div class="act"><span class="k">信号 2</span><div class="d">重点项目进度</div><span class="s">产业类仅 60.83%</span></div>
       <div class="act"><span class="k">信号 3</span><div class="d">金澜动工</div><span class="s">10.5 亿项目落地</span></div>
     </div>
@@ -336,7 +336,7 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
 (function(){
   if(!window.HC_ASOF) return;
   function off(id){return HC_OFFICIAL.metrics.find(function(m){return m.id===id;})||{};}
-  function cur(id){return HC_CURRENT.metrics.find(function(m){return m.id===id||m.id===id+'_2609';})||{};}
+  function cur(id){return HC_CURRENT.metrics.find(function(m){return m.id===id||String(m.id||'').indexOf(id+'_')===0;})||{};}
   function txt(id,s){var e=document.getElementById(id);if(e)e.textContent=s;}
 
   txt('barStamp',HC_ASOF.checked);
@@ -363,7 +363,7 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
     // 图1：固投跌幅三柱（向下）
     (function(){
       var el=document.getElementById('ch1'); if(!el) return;
-      var d=[{n:'2025 全年',s:'固投',v:Math.abs(fai25),c:'#7b8794'},{n:'2026 1-9',s:'固投',v:Math.abs(fai26),c:'#e5483f'},{n:'2026 1-9',s:'工业投资',v:Math.abs(indFai),c:'#e08a00'}];
+      var d=[{n:'2025 全年',s:'固投',v:Math.abs(fai25),c:'#7b8794'},{n:'2026 1-11',s:'固投',v:Math.abs(fai26),c:'#e5483f'},{n:'2026 1-11',s:'工业投资',v:Math.abs(indFai),c:'#e08a00'}];
       var W=560, base=45, maxH=80, bw=118, gap=(W-3*bw)/4, maxV=50;
       var g='<text x="0" y="11" fill="#93a2b0" font-size="10">同比跌幅 · 0 至 -50%</text><line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="rgba(255,255,255,.16)"/>';
       d.forEach(function(x,i){
@@ -379,7 +379,7 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
     // 图2：规上工业 / GDP / 第二产业 正负横条
     (function(){
       var el=document.getElementById('ch2'); if(!el) return;
-      var d=[{n:'2025 全年 规上工业',v:va25},{n:'2026 1-9 规上工业',v:va26},{n:'2026 1-9 第二产业',v:gdp2}];
+      var d=[{n:'2025 全年 规上工业',v:va25},{n:'2026 1-11 规上工业',v:va26},{n:'2026 1-9 第二产业',v:gdp2}];
       var W=560, x0=160, x1=520, dMin=-6, dMax=12, top=34, step=38;
       function X(v){return x0+(Math.max(dMin,Math.min(dMax,v))-dMin)/(dMax-dMin)*(x1-x0);}
       var g='<line x1="'+X(0)+'" y1="20" x2="'+X(0)+'" y2="'+(top+d.length*step-10)+'" stroke="rgba(18,22,28,.28)" stroke-dasharray="3 3"/>';
@@ -415,7 +415,7 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
     // 反差区：五项官方指标哑铃图
     (function(){
       var el=document.getElementById('vsDumb'); if(!el) return;
-      var pTr=parseFloat((cur('trade').yoy||'11.4').match(/[+-]?[0-9.]+/)?.[0]||11.4);
+      var pTr=parseFloat((cur('trade').yoy||'16.9').match(/[+-]?[0-9.]+/)?.[0]||11.4);
       var rows=[
         {k:'规上工业增加值',a:va25,b:va26},
         {k:'GDP 增速',a:parseFloat(off('gdp').v)||4.3,b:parseFloat(cur('gdp').yoy)||1.1},
@@ -428,7 +428,7 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
       function fm(v){return (v>0?'+':'')+v.toFixed(1)+'%';}
       var g='<g>';
       g+='<circle cx="10" cy="12" r="4" fill="#7b8794"/><text x="20" y="15" fill="#93a2b0" font-size="10">2025 全年</text>';
-      g+='<circle cx="100" cy="12" r="4" fill="#d9483f"/><text x="110" y="15" fill="#d9483f" font-size="10">2026 1-9</text>';
+      g+='<circle cx="100" cy="12" r="4" fill="#d9483f"/><text x="110" y="15" fill="#d9483f" font-size="10">2026 当期</text>';
       [-50,-40,-30,-20,-10,0,10].forEach(function(t){
         var x=X(t), z=t===0;
         g+='<line x1="'+x+'" y1="48" x2="'+x+'" y2="'+(top+rows.length*step-16)+'" stroke="'+(z?'rgba(18,22,28,.28)':'rgba(18,22,28,.08)')+'"'+(z?' stroke-dasharray="3 3"':'')+'/>';
@@ -522,5 +522,6 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
 })();
 </script>
 <script src="ui/site-nav.js"></script>
+<script src="ui/live-update.js"></script>
 </body>
 </html>
