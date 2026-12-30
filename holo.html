@@ -191,14 +191,10 @@
   .sitenav .sngrid a:hover{background:#f1f5f9}
   .sitenav .sngrid a[aria-current]{background:#e0f2fe;color:#0369a1}
 </style>
-<!-- premium light ui -->
-<link rel="stylesheet" href="ui/premium-auto.css">
-<link rel="stylesheet" href="ui/premium/pages/holo.css">
-<link rel="stylesheet" href="ui/premium.css">
-<!-- /premium light ui -->
 <link rel="stylesheet" href="ui/cine.css">
+<link rel="stylesheet" href="ui/cine-unify.css">
 </head>
-<body data-sn-theme="light">
+<body class="cu-page cu-holo" data-sn-theme="dark">
 
 <section class="cine-banner" aria-label="HOLOGRAM · 全息关系版">
   <div class="cb-bg" style="background-image:url('assets/cine/cine-network.jpg');background-position:64% center"></div>
@@ -216,7 +212,7 @@
   <div class="overlay" id="overlay"></div>
 
   <header>
-    <button class="burger" id="burger" aria-label="菜单"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e2b3a" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="burger" id="burger" aria-label="菜单"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8edf3" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="brand">
       <svg class="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1e2b3a"/><circle cx="20" cy="11" r="3" fill="#38bdf8"/><circle cx="12" cy="25" r="2.4" fill="#7dd3fc"/><circle cx="28" cy="25" r="2.4" fill="#7dd3fc"/><line x1="20" y1="11" x2="12" y2="25" stroke="#bae6fd" stroke-width="1"/><line x1="20" y1="11" x2="28" y2="25" stroke="#bae6fd" stroke-width="1"/><line x1="12" y1="25" x2="28" y2="25" stroke="#bae6fd" stroke-width="1"/></svg>
       <div><h1>惠城 · 全息关系版</h1><div class="tag">用关系看世界 · 让变化被看见</div></div>
@@ -252,7 +248,7 @@
   <div class="side left">
     <div class="card filter" id="filter">
       <h3><span class="dot"></span>关系图层</h3>
-      <button data-f="all" class="active"><span class="swatch" style="background:#1e2b3a"></span>全部关系</button>
+      <button data-f="all" class="active"><span class="swatch" style="background:#e3bd7f"></span>全部关系</button>
       <button data-f="supply_chain"><span class="swatch" style="background:#2563eb"></span>供应链配套</button>
       <button data-f="investment"><span class="swatch" style="background:#0891b2"></span>投资建设</button>
       <button data-f="regional"><span class="swatch" style="background:#7c3aed"></span>区域协作</button>
@@ -261,7 +257,7 @@
     </div>
     <div class="card legend">
       <h3><span class="dot" style="background:#16a34a"></span>来源分级</h3>
-      <div class="row"><span class="ln" style="border-top:2.5px solid #1e2b3a"></span>A 已证实</div>
+      <div class="row"><span class="ln" style="border-top:2.5px solid #e3bd7f"></span>A 已证实</div>
       <div class="row"><span class="ln" style="border-top:2.5px dashed #64748b"></span>B 证据推断</div>
       <div class="row"><span class="ln" style="border-top:2.5px dotted #94a3b8"></span>C 待验证</div>
       <div class="toggle-row"><span>显示连线标签</span><span class="switch" id="swLab"><i></i></span></div>
@@ -323,7 +319,7 @@ let GRAPH = null;
 /* ---- 内嵌 fallback（与 data/relationship-*.json 同源，保证 file:// 可看）---- */
 const FALLBACK = {
   nodes:[
-    {node_id:"hc",name:"惠城",node_type:"core",layer:"城市核心",town:"主城区",description:"惠州市中心城区，行政/商务/服务核心",stat:"GDP 1203.33亿/+4.3%·常住159.78万",node_status:"active",change_status:"无显著变化",evidence_grade:"A",color:"#1e2b3a",source_ids:["S001"]},
+    {node_id:"hc",name:"惠城",node_type:"core",layer:"城市核心",town:"主城区",description:"惠州市中心城区，行政/商务/服务核心",stat:"GDP 1203.33亿/+4.3%·常住159.78万",node_status:"active",change_status:"无显著变化",evidence_grade:"A",color:"#e3bd7f",source_ids:["S001"]},
     {node_id:"gxq",name:"惠城高新区",node_type:"anchor",layer:"产业引擎",town:"水口/马安/三栋",description:"省级高新区·1核4组团",stat:"2025产值632.7亿→2026目标800亿",node_status:"active",change_status:"增强",evidence_grade:"A",color:"#2563eb",source_ids:["S001","S004"]},
     {node_id:"dz",name:"电子信息集群",node_type:"cluster",layer:"三大集群",town:"水口/马安",description:"规上工业总产值主体",stat:"胜宏/润众/沃尔核材集聚",node_status:"active",change_status:"增强",evidence_grade:"A",color:"#2563eb",source_ids:["S001","S010"]},
     {node_id:"xcl",name:"新材料集群",node_type:"cluster",layer:"三大集群",town:"水口/小金口",description:"新材料产业集聚区",stat:"金澜/天濠落子",node_status:"active",change_status:"增强",evidence_grade:"A",color:"#0891b2",source_ids:["S006","S007"]},
@@ -574,10 +570,10 @@ function draw(){
         ctx.font="600 10.5px sans-serif";
         const tw=ctx.measureText(lab).width;
         ctx.globalAlpha=dim?0.1:0.95;
-        ctx.fillStyle="rgba(255,255,255,.92)";
+        ctx.fillStyle="rgba(7,14,26,.88)";
         ctx.beginPath();
         ctx.roundRect(mx-tw/2-5,my-8,tw+10,16,8); ctx.fill();
-        ctx.fillStyle = e.change_status==="断裂"?"#dc2626":"#334155";
+        ctx.fillStyle = e.change_status==="断裂"?"#ff8a80":"#dbe6f2";
         ctx.textAlign="center"; ctx.textBaseline="middle";
         ctx.fillText(lab,mx,my+0.5);
         ctx.globalAlpha=1;
@@ -603,7 +599,7 @@ function draw(){
     ctx.globalAlpha=dim?0.18:1;
     // 主体
     ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2);
-    ctx.fillStyle="#fff"; ctx.fill();
+    ctx.fillStyle="#0c1828"; ctx.fill();
     ctx.lineWidth = n.node_type==="core"?3:2.2;
     ctx.strokeStyle=n.color; ctx.stroke();
     // 内部小圆点（类型标识）
@@ -622,7 +618,7 @@ function draw(){
     ctx.globalAlpha=dim?0.15:1;
     ctx.font=(n.node_type==="enterprise"?"600 10.5px":"700 11.5px")+" sans-serif";
     ctx.textAlign="center"; ctx.textBaseline="top";
-    ctx.fillStyle="#1e2b3a";
+    ctx.fillStyle="#f4f1ea";
     ctx.fillText(n.name,n.x,n.y+r+4);
     // 新增/退出小标
     if(n.change_status==="新增"&&!dim){
@@ -943,7 +939,7 @@ function applyData(data){
   loop();
 }
 function typeColor(n){
-  const m={core:"#1e2b3a",anchor:"#2563eb",cluster:"#2563eb",enterprise:"#2563eb",infrastructure:"#dc2626",external:"#64748b"};
+  const m={core:"#e3bd7f",anchor:"#2563eb",cluster:"#2563eb",enterprise:"#2563eb",infrastructure:"#dc2626",external:"#64748b"};
   return m[n.node_type]||"#64748b";
 }
 const REL_LABEL={supply_chain:"供应链配套",investment:"投资建设",regional:"区域协作",transport:"交通物流",tourism_consumption:"消费文旅"};
@@ -956,7 +952,7 @@ async function boot(){
       fetch(DATA_BASE+"relationship-changes-v1.json").then(r=>{if(!r.ok)throw 0;return r.json();})
     ]);
     // evidence 节点没有 color，按 layer 补
-    const layerColor={"城市核心":"#1e2b3a","产业引擎":"#2563eb","三大集群":"#2563eb","新兴产业":"#7c3aed","城市功能":"#0d9488","外部":"#64748b"};
+    const layerColor={"城市核心":"#e3bd7f","产业引擎":"#2563eb","三大集群":"#2563eb","新兴产业":"#7c3aed","城市功能":"#0d9488","外部":"#64748b"};
     ev.nodes.forEach(n=>{
       if(n.layer==="卫星·新材料") n.color="#0891b2";
       else if(n.layer==="卫星·电子信息") n.color="#2563eb";
