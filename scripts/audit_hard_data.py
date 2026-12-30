@@ -134,6 +134,8 @@ add("活跃文件无旧 1-9 快报数值", not any(x["type"] == "旧快报 1-9 �
 outs = {o["id"]: o["value"] for o in mv.get("outputs", [])}
 idx = (ROOT / "index.html").read_text(encoding="utf-8")
 add("首页 66.4% 与模型一致", abs(outs.get("base_hit_2030", -1) - 66.4) < 0.05 and "66.4" in idx, f"model={outs.get('base_hit_2030')} / 页=66.4")
+who_text = (ROOT / "who.html").read_text(encoding="utf-8")
+add("who.html 已升级到1-11月", ("2026上半年" not in who_text) and ("2026 1-11" in who_text) and ("883.46" in who_text), "无 2026上半年旧卡片；含 1-11 月新卡片与 1-9 GDP")
 add("首页 16.4% 与模型一致", abs(outs.get("six1_hit_2030", -1) - 16.4) < 0.05 and "16.4" in idx, f"model={outs.get('six1_hit_2030')} / 页=16.4")
 
 passed = sum(1 for c in checks if c["ok"])
@@ -175,6 +177,7 @@ lines.append("| 实验室 hc-lab | 文案与指纹写死“2026 1-9 月、2026-1
 lines.append("| 回检 verify / 历史序列 | n=2，仅 1-9；D6 为缺口 | 补入 1-11 快报（S6、5 条序列），n=3，D1-D6 按 1-11 更新，D6 关闭 | 1-11 月官方简况 + 市政府报道 |")
 lines.append("| 首页/简报/聚光页/风洞页 | 旧 1-9 文案、脚本兜底值（-40.7/-46.1/+0.8/11.4/-4.1） | 全部改为 1-11 数值与“GDP 1-9 月”显式标注 | 1-11 月官方简况 |")
 lines.append("| 关系证据库 / 全息页 | 2026 目标 820 亿；反证仍写 1-9 月固投 -40.7%、工业投资 -46.1% | 800 亿；反证改为 1-11 月固投 -46.8%、工业投资 -49.0% | 市政府公开报道 + 1-11 月官方简况 |")
+lines.append("| who.html 卡片 | 产业五张卡片停在“2026 上半年”（GDP 564 亿、工业 +0.2%、出口 +15.2% 等） | 全部换成 1-11 月快报；GDP/二产/重点项目标为 1-9 月；市民消费卡改 1-11 社消零 743.94 亿/-0.1% | 1-11 月官方简况 + 1-9 项目进展 |")
 lines.append("\n附带清理（非硬数字）：report/ending/blindspot 三页移除了指向 `hm.baidu.com/hm.js?YOUR_ID` 的失效占位统计脚本（原导致证书错误）；透镜能力底盘的负值条形标签由白字改为红/绿字并留足左侧空间，避免 -49% 等负号被裁切。")
 lines.append("\n## 三、必须保留的口径分层（不是错误）\n")
 lines.append("- **2025 全年**为统计公报初步核算数（全区口径）；**2026 1-11 月**为区统计局月度累计快报；两者不可直接相加或比较。")
@@ -192,7 +195,7 @@ else:
     lines.append("- 仅 `models/changelog.md` 的更正记录中保留了“非官方目标/模型外延”旧表述用于说明，不计为残留。")
     lines.append("- `data/relationship-sources-v1.json` 为历史来源目录，其中 2026-11-03 的 1-9 月简况标题与摘要保留原样（历史存档，不参与当前数值展示）。")
 lines.append("\n## 五、仍需人工注意\n")
-lines.append("- who.html 的部分卡片仍保留“2026 上半年”口径（已明确写期次），不是当前值；若要全部统一到 1-11 月，需要另行补该页 1-11 月叙事卡。")
+lines.append("- who.html 的卡片与口径说明已统一到 1-11 月（GDP/二产/重点项目标注 1-9 月）；若后续官方发布 1-12 月或全年数据，由实时更新脚本统一替换。")
 lines.append("- 2027 年官方目标原话是“进入千亿级产业园区行列”，页面图表用 1000 亿作刻度，仅为等价展示，不应当作精确目标值。")
 lines.append("- 所有页面数值自动更新依赖 `scripts/realtime_update.py`（每月新简况发布后同步 data.js 与静态标签）；本次清查是一次性基线校正。")
 (out_md := ROOT / "audit/硬数据清查报告-2026-12-31.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

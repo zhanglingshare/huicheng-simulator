@@ -1,11 +1,11 @@
 {
   "schema_version": "hard-data-audit-v1",
-  "generated_at": "2026-12-31T02:38:06+08:00",
+  "generated_at": "2026-12-31T02:42:22+08:00",
   "period": "2026年1-11月",
   "source_url": "http://www.hcq.gov.cn/zwgk/sjfb/tjfx/content/post_5924845.html",
   "summary": {
-    "passed": 28,
-    "total": 28,
+    "passed": 29,
+    "total": 29,
     "findings": 0,
     "allowed_mentions": 1
   },
@@ -144,6 +144,11 @@
       "check": "首页 66.4% 与模型一致",
       "ok": true,
       "detail": "model=66.43 / 页=66.4"
+    },
+    {
+      "check": "who.html 已升级到1-11月",
+      "ok": true,
+      "detail": "无 2026上半年旧卡片；含 1-11 月新卡片与 1-9 GDP"
     },
     {
       "check": "首页 16.4% 与模型一致",
