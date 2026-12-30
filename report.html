@@ -1115,7 +1115,7 @@ new Chart(document.getElementById('shockP').getContext('2d'),{
     const gapTxt=p>=HT.TARGET?'<span class="pos">典型产值比参考线高 '+gapP+' 亿</span>':'<span class="neg">典型产值比参考线低 '+(-gapP)+' 亿</span>';
     const miss=100-hit;let warn='';
     if(i>0){warn=(miss>=50?'<span class="neg">️ 每两次推演就有一次以上不达标。</span>':'约每 '+Math.max(2,Math.round(100/miss))+' 次推演有 1 次不达标。');}
-    document.getElementById('conclBody').innerHTML='<b>当前情景：</b>'+s.name+'；2030 达标把握 <b>'+hit+'%</b>'+(i>0?' <span class="'+(dHit<0?'neg':'pos')+'">（基准 '+baseHit+'%，'+(dHit>0?'+':'−')+Math.abs(dHit)+' 个百分点）</span>':'')+'，典型产值 <b>'+p+' 亿</b>，八成情形落在 '+fmt(r.p10)+'–'+fmt(r.p90)+' 亿这一段。'+gapTxt+(warn?'<br>'+warn:'')+'<br><span style="font-size:11px;color:#6b7280">模型版本：固定随机数 '+_SIM.SEED+' · '+_SIM.N.toLocaleString()+' 遍；起点 632.7 亿（2025 惠城高新区规上工业产值实测，不是全区 GDP）、参考线 1500 亿（外延参考刻度，不是硬指标）；几种压力叠在一起时按累计算（与风洞页一致）。此为压力测试叙事，非预测，不构成投资建议。</span>';
+    document.getElementById('conclBody').innerHTML='<b>当前情景：</b>'+s.name+'；2030 达标把握 <b>'+hit+'%</b>'+(i>0?' <span class="'+(dHit<0?'neg':'pos')+'">（基准 '+baseHit+'%，'+(dHit>0?'+':'−')+Math.abs(dHit)+' 个百分点）</span>':'')+'，典型产值 <b>'+p+' 亿</b>，八成情形落在 '+fmt(r.p10)+'–'+fmt(r.p90)+' 亿这一段。'+gapTxt+(warn?'<br>'+warn:'')+'<br><span style="font-size:11px;color:#6b7280">模型口径：内核 v1 · 参数版本 huicheng_model.v0.2（本页只注入延期/通勤两压，其扣减额度与风洞页一致）· 固定随机数 '+_SIM.SEED+' · '+_SIM.N.toLocaleString()+' 遍；起点 632.7 亿（2025 惠城高新区规上工业产值实测，不是全区 GDP）、参考线 1500 亿（外延参考刻度，不是硬指标）；几种压力叠在一起时按累计算（与风洞页一致）。此为压力测试叙事，非预测，不构成投资建议。</span>';
     history.replaceState(null,'','#d='+s.delay+'&c='+s.commute);
     try{localStorage.setItem('huicheng_experiment',JSON.stringify({v:'1.0',seed:_SIM.SEED,N:_SIM.N,delay:s.delay,commute:s.commute}));}catch(e){}
   }
