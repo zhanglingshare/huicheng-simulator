@@ -9,7 +9,7 @@ const ok = m => console.log('  ✓ ' + m);
 const bad = m => { fails++; console.log('  ✗ ' + m); };
 
 console.log('── 1) HTML 内联 script 语法 ──');
-const htmlFiles = ['index.html','future.html','windtunnel.html','fun.html','choices.html','network.html','report.html','blindspot.html','ending.html','who.html'];
+const htmlFiles = ['index.html','future.html','windtunnel.html','fun.html','choices.html','network.html','report.html','blindspot.html','ending.html','who.html','verify.html'];
 for (const f of htmlFiles) {
   const fp = path.join(root, f);
   if (!fs.existsSync(fp)) { bad('缺少页面文件 ' + f); continue; }

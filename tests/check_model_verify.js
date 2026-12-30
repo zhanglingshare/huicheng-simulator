@@ -60,6 +60,13 @@ if (!(hist.gaps || []).some(g => g.id === 'G1' && /632\.7/.test(g.item))) bad('�
 if (!fs.existsSync(path.join(ROOT, 'docs/模型回检与证伪报告-2026-12-30.md'))) bad('缺回检报告文档'); else ok('回检报告文档存在');
 const wt = fs.readFileSync(path.join(ROOT, 'windtunnel.html'), 'utf8');
 if (!/方向回检/.test(wt) || !/data\/model-verify-v1\.json/.test(wt)) bad('风洞页未接入回检摘要'); else ok('风洞页边界区已接入回检摘要与指纹显示');
+if (!/href="verify.html"/.test(wt)) bad('风洞页缺少 verify.html 可视化回检入口'); else ok('风洞页已挂载回检可视化入口 verify.html');
+const vp = path.join(ROOT, 'verify.html');
+if (!fs.existsSync(vp)) bad('缺少 verify.html 可视化回检页'); else {
+  const vh = fs.readFileSync(vp, 'utf8');
+  if (!/data\/model-verify-v1\.json/.test(vh) || !/id="donut"/.test(vh) || !/id="slopeChart"/.test(vh) || !/id="checkGrid"/.test(vh)) bad('verify.html 缺少回检数据绑定或核心图表容器');
+  else ok('verify.html 存在：绑定 model-verify-v1.json，含判定圆环/方向回检卡/官方数字哑铃图');
+}
 
 console.log(fails ? '\n✗ check_model_verify 失败 ' + fails + ' 项' : '\n✓ check_model_verify 全部通过');
 process.exit(fails ? 1 : 0);

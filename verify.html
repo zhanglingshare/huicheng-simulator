@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>惠城产业风洞 · 模型回检与证伪</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="惠城产业风洞模型外部回检：官方实际值 vs 模型假设，方向冲突、证据缺口与三道门状态。">
+<style>
+:root{
+  --bg:#04070d;--bg2:#08111f;--panel:rgba(10,19,33,.78);--panel2:rgba(12,22,38,.58);
+  --line:rgba(142,183,228,.2);--hair:rgba(142,183,228,.1);
+  --ink:#eaf3ff;--ink2:rgba(214,229,246,.82);--mut:rgba(160,186,216,.62);--dim:rgba(160,186,216,.42);
+  --cyan:#62f3ff;--orange:#ff8a2a;--gold:#ffd45a;--green:#4be08a;--red:#ff5a4d;--purple:#b99aff;
+  --num:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1100px 620px at 82% -8%,rgba(255,138,42,.11),transparent 58%),
+    radial-gradient(900px 620px at 8% 12%,rgba(98,243,255,.09),transparent 55%),
+    linear-gradient(180deg,#04070d 0%,#07101d 42%,#050a12 100%);
+  min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;
+  background-image:linear-gradient(rgba(142,183,228,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(142,183,228,.045) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 78%);
+}
+a{color:inherit}
+.topbar{position:relative;z-index:3;max-width:1360px;margin:0 auto;padding:22px 36px 0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.mark{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#041018;background:linear-gradient(135deg,var(--cyan),#1ea8ff);flex:none;box-shadow:0 0 22px rgba(98,243,255,.3)}
+.brand-title{font-size:13px;font-weight:750;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:8.5px;letter-spacing:.24em;color:var(--dim)}
+.top-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.top-right a{font-size:11px;color:var(--mut);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.top-right a:hover{color:var(--cyan);border-color:var(--cyan)}
+.top-tag{font-size:9px;letter-spacing:.16em;border:1px solid var(--line);border-radius:3px;padding:6px 10px;color:var(--mut);white-space:nowrap}
+.top-tag b{color:var(--ink)}
+
+.wrap{position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:0 36px}
+.hero{padding:66px 0 40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,.7fr);gap:54px;align-items:center}
+.kicker{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.24em;color:var(--cyan);font-weight:650}
+.kicker::before{content:"";width:30px;height:1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{margin:20px 0 0;font-size:clamp(44px,5.2vw,76px);line-height:1.08;letter-spacing:-.035em;font-weight:850}
+h1 span{color:var(--cyan);text-shadow:0 0 34px rgba(98,243,255,.2)}
+.lead{margin:24px 0 0;max-width:740px;font-size:14px;line-height:1.95;color:var(--ink2)}
+.lead b{color:var(--ink)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:28px 44px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.hs b{display:block;font:800 30px/1.1 var(--num);letter-spacing:-.03em;color:var(--ink)}
+.hs b.ok{color:var(--green)}.hs b.bad{color:var(--red)}
+#hashShort{font-size:17px;letter-spacing:0;color:var(--cyan);padding-top:7px}
+.hs span{display:block;margin-top:6px;font-size:10px;letter-spacing:.06em;color:var(--mut)}
+.stamp{margin-top:20px;font:10px/1.7 var(--num);color:var(--dim);letter-spacing:.02em}
+
+.donut-card{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,rgba(15,28,47,.82),rgba(6,12,22,.78));border-radius:16px;padding:22px 22px 18px;box-shadow:0 24px 70px rgba(0,0,0,.42);overflow:hidden}
+.donut-card::after{content:"";position:absolute;inset:0;background:radial-gradient(320px 200px at 50% 12%,rgba(98,243,255,.09),transparent 70%);pointer-events:none}
+.dc-title{position:relative;z-index:1;font-size:11px;color:var(--mut);letter-spacing:.12em;display:flex;justify-content:space-between;align-items:center}
+.dc-title em{font-style:normal;color:var(--gold);font-size:10px}
+#donut{display:block;width:100%;max-width:260px;margin:6px auto 4px;position:relative;z-index:1;overflow:visible}
+.donut-center{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#donutLegend{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-top:2px}
+.dl{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--ink2)}
+.dl i{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.dl b{margin-left:auto;font-family:var(--num);color:var(--ink)}
+
+.section{padding:54px 0 8px;border-top:1px solid var(--hair);margin-top:54px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:38px;margin-bottom:28px}
+.sec-kicker{font-size:9px;letter-spacing:.22em;color:var(--cyan);font-weight:650}
+.sec-head h2{margin:8px 0 0;font-size:clamp(26px,3vw,40px);line-height:1.2;letter-spacing:-.02em;font-weight:820}
+.sec-head h2 span{color:var(--cyan)}
+.sec-head p{margin:0;max-width:520px;font-size:12px;line-height:1.85;color:var(--mut)}
+
+/* 方向回检卡片 */
+.check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chk{position:relative;border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;background:linear-gradient(155deg,rgba(12,23,39,.82),rgba(6,12,21,.7));overflow:hidden;min-width:0;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+.in .chk{opacity:1;transform:none}
+.chk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--vc,var(--line));box-shadow:0 0 18px var(--vc,transparent)}
+.chk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.chk-id{font:700 10px/1 var(--num);letter-spacing:.12em;color:var(--mut)}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:750;letter-spacing:.08em;border-radius:999px;padding:4px 9px;border:1px solid;white-space:nowrap}
+.verdict::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.v-conflict{--vc:var(--red);color:#ff8f88;border-color:rgba(255,90,77,.42);background:rgba(255,90,77,.1)}
+.v-support{--vc:var(--green);color:#8ef0b0;border-color:rgba(75,224,138,.4);background:rgba(75,224,138,.08)}
+.v-mixed{--vc:var(--gold);color:#ffd88a;border-color:rgba(255,212,90,.4);background:rgba(255,212,90,.08)}
+.v-unverifiable{--vc:#9fb8d4;color:#b8cde6;border-color:rgba(160,186,216,.36);background:rgba(160,186,216,.07)}
+.v-gap{--vc:var(--purple);color:#d3c2ff;border-color:rgba(185,154,255,.4);background:rgba(185,154,255,.08)}
+.chk h3{margin:0;font-size:14.5px;line-height:1.5;letter-spacing:-.01em;font-weight:750;color:var(--ink)}
+.chk .claim{margin:8px 0 0;font-size:11px;line-height:1.75;color:var(--mut)}
+.chk .obs{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.035);border:1px solid var(--hair);font-size:11.5px;line-height:1.75;color:var(--ink2)}
+.chk .note{margin:10px 0 0;font-size:10.5px;line-height:1.7;color:var(--dim)}
+.conf-tag{font-size:9px;color:var(--mut);border:1px solid var(--hair);border-radius:3px;padding:2px 6px;white-space:nowrap}
+.chk.wide{grid-column:span 3;background:linear-gradient(120deg,rgba(185,154,255,.07),rgba(8,14,24,.7) 55%)}
+.wide-cols{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;gap:18px;align-items:start;margin-top:8px}
+.wide-cols .claim{margin:0}.wide-cols .obs{margin:0}.wide-cols .note{margin:0;padding-top:2px}
+.chk.conflict{grid-column:span 2;border-color:rgba(255,90,77,.32);background:linear-gradient(150deg,rgba(46,15,20,.55),rgba(8,14,25,.84) 58%)}
+.chk.conflict h3{font-size:19px}
+.conflict-body{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;margin-top:12px}
+.mini-compare{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.mc-row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:10px;color:var(--mut)}
+.mc-row b{font-family:var(--num);font-size:11px;color:var(--ink);white-space:nowrap}
+.mc-track{height:7px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;position:relative}
+.mc-track i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,rgba(98,243,255,.35),var(--cyan));transition:width 1.1s cubic-bezier(.16,1,.3,1)}
+.mc-track.neg i{background:linear-gradient(90deg,rgba(255,90,77,.4),var(--red))}
+.in .mc-track i{width:var(--w)}
+
+/* 官方数字 · 哑铃图 */
+.reality-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:18px;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(155deg,rgba(12,23,39,.78),rgba(6,12,21,.7));padding:22px 24px;min-width:0;position:relative;overflow:hidden}
+.card-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-bottom:14px}
+.card-head h3{margin:0;font-size:15px;font-weight:750;letter-spacing:-.01em}
+.card-head small{font-size:9.5px;color:var(--dim);letter-spacing:.04em}
+.chart-hint{display:none;font-size:9.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.chart-scroll{overflow-x:auto;scrollbar-width:thin}
+#slopeChart{display:block;min-width:680px;width:100%;height:auto}
+.axis-lab{font:9px var(--num);fill:rgba(160,186,216,.45)}
+.row-lab{font-size:11px;fill:#dce9f8;font-weight:650}
+.val25{font:600 10px var(--num);fill:rgba(170,196,224,.66)}
+.val26{font:700 11px var(--num);fill:#eaf3ff}
+.delta-lab{font:700 10px var(--num)}
+.baseline{stroke:rgba(255,255,255,.12);stroke-width:1;stroke-dasharray:3 4}
+.grid-line{stroke:rgba(142,183,228,.09);stroke-width:1}
+.row-sep{stroke:rgba(142,183,228,.08);stroke-width:1}
+.dumb-line{fill:none;stroke-width:2;stroke-linecap:round;transition:stroke-dashoffset 1.05s cubic-bezier(.16,1,.3,1)}
+.dot25{fill:#7f95b0;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:opacity .3s ease,transform .45s cubic-bezier(.2,1.4,.3,1)}
+.dot26{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.4,.3,1)}
+.in .dot25,.in .dot26{opacity:1;transform:scale(1)}
+.legend-inline{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:10px;color:var(--mut)}
+.legend-inline i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+.note-line{margin-top:12px;font-size:10px;color:var(--dim);line-height:1.75}
+
+.side-col{display:flex;flex-direction:column;gap:18px}
+.progress-row{margin-top:14px}
+.pr-top{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-bottom:6px}
+.pr-top b{font-family:var(--num);font-size:13px;color:var(--ink)}
+.pr-track{height:13px;background:rgba(255,255,255,.06);border-radius:3px;position:relative;overflow:hidden}
+.pr-track i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,rgba(98,243,255,.3),var(--cyan));transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.pr-track.lag i{background:linear-gradient(90deg,rgba(255,138,42,.35),var(--orange))}
+.in .pr-track i{width:var(--w)}
+.pr-track::after{content:"";position:absolute;left:75%;top:-4px;bottom:-4px;width:1px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.pr-note{font-size:10px;color:var(--dim);margin-top:8px;line-height:1.6}
+.pr-note b{color:var(--gold);font-weight:600}
+.timeline{position:relative;padding-left:4px;margin-top:4px}
+.tl-item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;padding:8px 0;position:relative}
+.tl-item:not(:last-child)::before{content:"";position:absolute;left:6px;top:20px;bottom:-10px;width:1px;background:var(--line)}
+.tl-dot{width:11px;height:11px;border-radius:50%;margin-top:4px;border:2px solid var(--cyan);background:rgba(98,243,255,.15);box-shadow:0 0 10px rgba(98,243,255,.35)}
+.tl-item.done .tl-dot{border-color:var(--green);background:rgba(75,224,138,.25);box-shadow:0 0 10px rgba(75,224,138,.35)}
+.tl-item.pending .tl-dot{border-color:var(--gold);background:transparent;border-style:dashed}
+.tl-k{font-size:11.5px;color:var(--ink2);line-height:1.55}
+.tl-k b{color:var(--ink)}
+.tl-st{font-size:9px;letter-spacing:.06em;color:var(--dim);white-space:nowrap;padding-top:2px}
+.tl-item.done .tl-st{color:var(--green)}.tl-item.pending .tl-st{color:var(--gold)}
+
+/* 三道门 */
+.gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gate{padding:24px 26px;border-left:1px solid var(--hair);min-width:0}
+.gate:first-child{border-left:0;padding-left:0}
+.gate .gno{font:9px var(--num);letter-spacing:.2em;color:var(--dim)}
+.gate .gnm{font-size:18px;font-weight:780;margin-top:4px;display:flex;align-items:center;gap:10px}
+.gate .gst{font-size:9px;padding:2px 8px;border-radius:999px;border:1px solid;letter-spacing:.04em;font-weight:650}
+.gate .grd{font-size:27px;font-weight:830;margin-top:12px;letter-spacing:-.03em}
+.gate .grd i{font-style:normal;font-size:11px;font-weight:500;color:var(--mut);margin-left:7px}
+.gate .gds{font-size:11px;color:var(--mut);line-height:1.75;margin-top:8px}
+.gate .gds b{color:var(--ink)}
+.gate.red .gst{color:#ff8f88;border-color:rgba(255,90,77,.45);background:rgba(255,90,77,.1)}
+.gate.red .grd{color:var(--red)}
+.gate.amber .gst{color:#ffc07a;border-color:rgba(255,138,42,.45);background:rgba(255,138,42,.1)}
+.gate.amber .grd{color:var(--orange)}
+.gate.green .gst{color:#8ef0b0;border-color:rgba(75,224,138,.45);background:rgba(75,224,138,.1)}
+.gate.green .grd{color:var(--green)}
+.action-band{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px;border:1px solid rgba(255,212,90,.28);border-radius:14px;padding:20px 24px;background:linear-gradient(120deg,rgba(255,212,90,.07),rgba(8,14,24,.65) 60%)}
+.action-band .ab-k{font-size:9px;letter-spacing:.2em;color:var(--gold)}
+.action-band .ab-code{font:800 18px/1.4 var(--num);color:var(--gold);letter-spacing:.01em;margin-top:4px;word-break:break-word}
+.action-band p{margin:8px 0 0;font-size:11.5px;color:var(--mut);line-height:1.8}
+.action-band p b{color:var(--ink2)}
+
+.sources{padding:36px 0 70px}
+.src-card{border-top:1px solid var(--line);padding-top:20px}
+.src-card h4{margin:0 0 12px;font-size:11px;letter-spacing:.12em;color:var(--mut);font-weight:600}
+.src-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px}
+.src{font-size:10.5px;line-height:1.7;color:var(--mut);display:flex;gap:10px}
+.src .sid{font:700 9px var(--num);color:var(--cyan);flex:none;padding-top:3px}
+.src a{color:var(--ink2);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14)}
+.src a:hover{color:var(--cyan);border-color:var(--cyan)}
+.src small{display:block;color:var(--dim);font-size:9.5px;margin-top:2px}
+.foot{max-width:1360px;margin:0 auto;padding:24px 36px 44px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:10.5px;color:var(--dim)}
+.foot a{color:var(--mut);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14)}
+.foot a:hover{color:var(--cyan);border-color:var(--cyan)}
+
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .donut-card{max-width:420px}
+  .check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chk.conflict{grid-column:span 2}
+  .chk.wide{grid-column:span 2}
+  .wide-cols{grid-template-columns:1fr 1fr}
+  .reality-grid{grid-template-columns:1fr}
+  .gate-grid{grid-template-columns:1fr}
+  .gate{border-left:0;border-top:1px solid var(--hair);padding:20px 0}
+  .gate:first-child{border-top:0}
+  .action-band{grid-template-columns:1fr}
+  .src-list{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .topbar{padding:16px 18px 0}
+  .top-right a{display:none}
+  .wrap{padding:0 18px}
+  .hero{padding:40px 0 26px}
+  h1{font-size:42px}
+  .lead{font-size:12.5px}
+  .hero-stats{gap:18px 26px}
+  .hs b{font-size:25px}
+  .sec-head{display:block}
+  .sec-head p{margin-top:12px;max-width:none}
+  .check-grid{grid-template-columns:1fr}
+  .chk.conflict{grid-column:span 1}
+  .chk.wide{grid-column:span 1}
+  .wide-cols{grid-template-columns:1fr}
+  .conflict-body{grid-template-columns:1fr}
+  .chk.conflict h3{font-size:16px}
+  .card{padding:18px 16px}
+  .chart-hint{display:block}
+  .foot{padding:20px 18px 34px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <div class="mark">惠</div>
+    <div>
+      <div class="brand-title">惠城产业风洞 · 模型回检与证伪</div>
+      <div class="brand-sub">MODEL VERIFY · REALITY TEST</div>
+    </div>
+  </a>
+  <div class="top-right">
+    <a href="windtunnel.html">07 风洞主战场</a>
+    <a href="briefing.html">决策简报</a>
+    <a href="index.html">回到首页</a>
+    <div class="top-tag"><b>08 / VERIFY</b></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">08 / MODEL VERIFY · 外部回检与证伪</div>
+        <h1>模型不是预言机，<br><span>要被现实证伪。</span></h1>
+        <p class="lead">大模型只当“传感器 + 假设容器”，裁判是官方实际值与可复算的统计规则。本轮用 <b>2025 全年</b> 与 <b>2026 年 1-9 月</b> 两组官方公开数据做方向回检——<b>样本 n=2，全部低置信，不改任何参数</b>。</p>
+        <div class="hero-stats">
+          <div class="hs"><b class="count" data-target="2" data-dec="0">0</b><span>官方观测样本 n（低置信）</span></div>
+          <div class="hs"><b class="bad">1</b><span>方向冲突项 · 强扩张假设</span></div>
+          <div class="hs"><b class="ok">2</b><span>方向支持项 · 延期 / 财政</span></div>
+          <div class="hs"><b id="hashShort">9eae82680ae3</b><span>输入指纹 input_hash</span></div>
+        </div>
+        <div class="stamp" id="stamp">内核 v1 · 参数 huicheng_model.v0.2 · SEED 42 · N 20,000 ｜ as-of 2026-12-30</div>
+      </div>
+      <aside class="donut-card">
+        <div class="dc-title"><span>回检判定分布</span><em id="statusText">低置信 · 只做方向判断</em></div>
+        <svg id="donut" viewBox="0 0 260 260" role="img" aria-label="回检判定分布：支持2、冲突1、混合1、不可验证1、缺口1"></svg>
+        <div id="donutLegend"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="checks">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">01 / 六个方向回检</div>
+        <h2>现实在支持什么，<span>又在打脸什么</span></h2>
+      </div>
+      <p>每一项都写成“模型假设 vs 官方观测 vs 判定”。判定不是打分，是方向核对；样本只有 2 个观测点，所以全部标低置信。</p>
+    </div>
+    <div class="check-grid" id="checkGrid"></div>
+  </section>
+
+  <section class="section" id="reality">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 / 官方数字</div>
+        <h2>同一只温度计，<span>读数变冷</span></h2>
+      </div>
+      <p>2025 全年初步核算 vs 2026 年 1-9 月累计快报。快报不是年度终值，只用来判断方向，不拿来当 2030 实测。</p>
+    </div>
+    <div class="reality-grid">
+      <div class="card">
+        <div class="card-head">
+          <h3>五个核心指标：2025 全年 → 2026 1-9 月</h3>
+          <small>单位：% · 2026 为累计快报</small>
+        </div>
+        <div class="chart-hint">← 左右滑动查看完整横轴 →</div>
+        <div class="chart-scroll"><svg id="slopeChart" viewBox="0 0 1000 400" role="img" aria-label="2025全年与2026年1-9月五个核心指标对比"></svg></div>
+        <div class="legend-inline">
+          <span><i style="background:#7f95b0"></i>2025 全年</span>
+          <span><i style="background:var(--cyan)"></i>2026 1-9 月（累计快报）</span>
+          <span style="color:var(--dim)">区间只表示数值方向，不代表预测</span>
+        </div>
+        <div class="note-line">口径提示：2026 为 1-9 月累计值，不能与 2025 全年增速直接相加或比较；全部指标为全区口径，非高新区产值口径。</div>
+      </div>
+
+      <div class="side-col">
+        <div class="card">
+          <div class="card-head">
+            <h3>重点项目进度：时间 75%，产业类 60.8%</h3>
+            <small>2026 1-9 月</small>
+          </div>
+          <div class="progress-row">
+            <div class="pr-top"><span>年度计划完成率（整体）</span><b>71.27%</b></div>
+            <div class="pr-track"><i style="--w:71.27%"></i></div>
+          </div>
+          <div class="progress-row">
+            <div class="pr-top"><span>产业类项目完成率</span><b>60.83%</b></div>
+            <div class="pr-track lag"><i style="--w:60.83%"></i></div>
+          </div>
+          <div class="pr-note"><b>金线 = 75%（9/12 月）</b>：整体略慢 3.7pp，产业类落后 14.2pp；138 宗项目完成投资 103.05 亿 / 年度计划 144.59 亿。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>下次回检触发</h3>
+            <small>事件驱动，不按日重跑</small>
+          </div>
+          <div class="timeline">
+            <div class="tl-item done"><span class="tl-dot"></span><span class="tl-k"><b>2025 全年公报</b> · 基线事实</span><span class="tl-st">已入库</span></div>
+            <div class="tl-item done"><span class="tl-dot"></span><span class="tl-k"><b>2026 1-9 快报</b> · 方向回检 6 项</span><span class="tl-st">已完成</span></div>
+            <div class="tl-item pending"><span class="tl-dot"></span><span class="tl-k"><b>2026 年度公报</b> · 核对高新区 800 亿目标</span><span class="tl-st">待发布</span></div>
+            <div class="tl-item pending"><span class="tl-dot"></span><span class="tl-k"><b>2027 初</b> · 补 2025 基线？启用误差门</span><span class="tl-st">待触发</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gates">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 / 模型边界</div>
+        <h2>三道门，<span>一个动作</span></h2>
+      </div>
+      <p>跑出推演数字 ≠ 可以进事实卡。误差门、覆盖门、指纹门各自说真话；没过就不装过。</p>
+    </div>
+    <div class="gate-grid">
+      <div class="gate red">
+        <div class="gno">GATE 01</div>
+        <div class="gnm">误差门 <span class="gst">未过</span></div>
+        <div class="grd">缺基线<i>0 项点误差可算</i></div>
+        <div class="gds">判据：回测相对误差 ≤ 5%。内核未留存 2025 年初预测值，2 项回测保持“待接入”；<b>不用事后拟合冒充预测</b>。</div>
+      </div>
+      <div class="gate amber">
+        <div class="gno">GATE 02</div>
+        <div class="gnm">覆盖门 <span class="gst">待测算</span></div>
+        <div class="grd">—<i>不伪造覆盖率</i></div>
+        <div class="gds">判据：P10–P90 覆盖实测值 ≥ 80%。模型只给 2030 分布，2030 实际值不存在；2026 1-9 是累计快报，<b>不是年度终值</b>，覆盖率不可计算。</div>
+      </div>
+      <div class="gate green">
+        <div class="gno">GATE 03</div>
+        <div class="gnm">指纹门 <span class="gst">通过</span></div>
+        <div class="grd">已锁定<i>可复算</i></div>
+        <div class="gds">内核 v1 + 参数 huicheng_model.v0.2 + SEED 42 / N 20,000 的 input_hash 已登记：<b id="hashFull">9eae8268…</b>，可用 scripts/gen_model_verify.js 复算。</div>
+      </div>
+    </div>
+    <div class="action-band">
+      <div>
+        <div class="ab-k">THIS ROUND ACTION · 本轮动作</div>
+        <div class="ab-code">none_no_auto_recalibrate</div>
+        <p>只出方向冲突与覆盖率描述报告；<b>不改任何权重、阈值、档位、参数</b>。模型数一律 <b>not_forecast: true</b>，不进事实卡。</p>
+      </div>
+      <div>
+        <div class="ab-k">CANDIDATE NOTES · 候选观察（不自动执行）</div>
+        <p>① 2026 年报确认高新区产值若明显低于 800 亿目标，由凌哥拍板是否调整路径先验；② 补齐 632.7 亿官方原文关闭 D6 缺口；③ 从下一版开始保存年初预测快照，才能启用误差门。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sources">
+    <div class="src-card">
+      <h4>官方来源（只读证据库 · data/huicheng-history-series-v1.json）</h4>
+      <div class="src-list" id="srcList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>惠城产业风洞 · 08 模型回检与证伪 ｜ 机器可读：data/model-verify-v1.json ｜ 报告：docs/模型回检与证伪报告-2026-12-30.md</span>
+  <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="windtunnel.html">07 风洞主战场</a><a href="report.html">08 报告</a><a href="index.html">回到首页</a></div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const $ = (id) => document.getElementById(id);
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 内联快照：即使 file:// 或 fetch 失败也能完整渲染；线上优先用 data/*.json 实时覆盖 */
+const FALLBACK = {
+  verify: {
+    generated_at: '2026-12-30T17:10:00+08:00',
+    model: { version: 'v0.2（内核 v1）', params_version: 'huicheng_model.v0.2', seed: 42, N: 20000, input_hash: 'sha256:9eae82680ae39feeefcdfda01702d3366569b75d7a6fb419c0df9377de778622', as_of: '2026-12-30' },
+    verification: {
+      as_of: '2026-12-30', status: 'direction_conflict_low_confidence',
+      sample: { observations: 2, periods: ['2025 全年（初步核算）', '2026年1-9月（累计快报）'] },
+      directional_checks: [
+        { id:'D1', claim:'新投产项目 μ=500、三大集群 μ=200 的强扩张假设', observed:'2026 1-9 规上工业增加值 +0.8%（2025 全年 +10.8%）；固投 -40.7%、工业投资 -46.1%', verdict:'conflict', confidence:'low', note:'方向冲突：现实工业动能与投资明显弱于强扩张叙事；但口径为全区增加值/投资，非高新区产值，且为累计快报，不自动改参。' },
+        { id:'D2', claim:'投产延期压力通道（固投/工期是主要约束）', observed:'2026 1-9 固投 -40.7%，降幅较 2025 全年 -37.1% 继续扩大', verdict:'support', confidence:'medium', note:'方向一致：投资收缩延续，延期风险具现实基础；无事件级因果识别。' },
+        { id:'D3', claim:'外需走弱压力通道（作用于三大集群）', observed:'2026 1-9 出口 +4.4%（较 2025 全年 +17.6% 回落），进出口 +11.4%', verdict:'mixed', confidence:'low', note:'出口增速回落但整体外贸仍正增长，不能判定“外需走弱”已发生；方向部分支持、强度不足。' },
+        { id:'D4', claim:'财政/配套压力通道（影响投产与通勤配套）', observed:'2026 1-9 区本级一般公共预算收入 -4.1%（2025 全年 +3.5%）', verdict:'support', confidence:'medium', note:'财政收入转负，对配套投入形成约束，方向与 delay/commute 压力一致。' },
+        { id:'D5', claim:'通勤压力双向失血（服务业带动 + 新投产 0.3×）', observed:'缺真实出行起止数据', verdict:'unverifiable', confidence:'low', note:'维持第四级估算，不参与本次核对。' },
+        { id:'D6', claim:'BASE 632.7 亿（2025 高新区规上工业实测）', observed:'现有官方真源（S1）仅含全区规上工业总产值 937.92 亿，无高新区字段', verdict:'gap', confidence:'—', note:'锚点官方原文待补；属证据缺口，不擅自改数。' }
+      ],
+      directional_summary: { total:6, support:2, conflict:1, mixed:1, unverifiable:1, gap:1 }
+    }
+  },
+  history: {
+    sources: [
+      { id:'S1', name:'惠城区2025年国民经济和社会发展统计公报', publisher:'惠城区统计局', url:'https://www.hcq.gov.cn/ecgk/jjfz/content/post_5705666.html', published:'2026' },
+      { id:'S2', name:'惠城区2026年前三季度经济运行数据', publisher:'惠城区统计局', url:'http://www.hcq.gov.cn/zfxxgkml/hcqtjj/ywgz/content/post_5886184.html', published:'2026-11-03' },
+      { id:'S3', name:'惠城区2026年1-8月经济运行简况', publisher:'惠城区统计局', url:'http://www.hcq.gov.cn/hzhctjj/gkmlpt/content/5/5864/mpost_5864154.html', published:'2026-10-08' },
+      { id:'S4', name:'惠城高新区2026年冲刺800亿元规上工业产值目标', publisher:'惠州市人民政府', url:'https://www.huizhou.gov.cn/zwgk/hzsz/xqyw/content/mpost_5705628.html', published:'2026-02-03' },
+      { id:'S5', name:'惠城区2026年1-9月重点项目进度', publisher:'惠城区人民政府', url:'http://www.hcq.gov.cn/hcqzdlyxxgk/zdjsxm/ssqk/content/post_5872769.html', published:'2026-10-16' }
+    ]
+  }
+};
+
+/* 五个官方指标：2025 全年 vs 2026 1-9（%） */
+const SERIES = [
+  { key:'ind_va', name:'规上工业增加值', a:10.8, b:0.8, color:'#62f3ff', note:'增速大幅放缓' },
+  { key:'gdp', name:'GDP 增速', a:4.3, b:1.1, color:'#4be08a', note:'低于目标约 6%' },
+  { key:'rev', name:'区本级财政收入', a:3.5, b:-4.1, color:'#b99aff', note:'由正转负' },
+  { key:'export', name:'出口增速', a:17.6, b:4.4, color:'#ffd45a', note:'回落但仍正增长' },
+  { key:'fai', name:'固定资产投资', a:-37.1, b:-40.7, color:'#ff5a4d', note:'降幅继续扩大' }
+];
+const VERDICT_META = {
+  support:{ label:'支持', color:'#4be08a', cls:'v-support' },
+  conflict:{ label:'冲突', color:'#ff5a4d', cls:'v-conflict' },
+  mixed:{ label:'混合', color:'#ffd45a', cls:'v-mixed' },
+  unverifiable:{ label:'不可验证', color:'#9fb8d4', cls:'v-unverifiable' },
+  gap:{ label:'数据缺口', color:'#b99aff', cls:'v-gap' }
+};
+const CONF_LABEL = { high:'高置信', medium:'中置信', low:'低置信', '—':'—' };
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ===== 数字滚动 ===== */
+function countUp(el){
+  if (el.dataset.done === '1') return;
+  el.dataset.done = '1';
+  const target = Number(el.dataset.target || el.textContent);
+  if (reduce) { el.textContent = String(target); return; }
+  const t0 = performance.now(), dur = 900;
+  function tick(now){
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * e).toString();
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ===== 圆环（判定分布） ===== */
+function renderDonut(checks){
+  const svg = $('donut'), ns = 'http://www.w3.org/2000/svg';
+  const counts = { support:0, conflict:0, mixed:0, unverifiable:0, gap:0 };
+  checks.forEach(c => { counts[c.verdict] = (counts[c.verdict] || 0) + 1; });
+  const order = ['support','conflict','mixed','unverifiable','gap'];
+  const R = 86, C = 2 * Math.PI * R, cx = 130, cy = 130;
+  svg.innerHTML = '';
+  const bg = document.createElementNS(ns, 'circle');
+  bg.setAttribute('cx', cx); bg.setAttribute('cy', cy); bg.setAttribute('r', R);
+  bg.setAttribute('fill', 'none'); bg.setAttribute('stroke', 'rgba(255,255,255,.07)'); bg.setAttribute('stroke-width', '16');
+  svg.appendChild(bg);
+  const total = checks.length || 1;
+  let offset = 0;
+  const segs = [];
+  order.forEach((k) => {
+    if (!counts[k]) return;
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', R);
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke', VERDICT_META[k].color);
+    c.setAttribute('stroke-width', '16'); c.setAttribute('stroke-linecap', 'butt');
+    c.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
+    c.setAttribute('pathLength', '100');
+    c.setAttribute('stroke-dasharray', '0 100');
+    c.setAttribute('stroke-dashoffset', String(-offset));
+    c.style.filter = `drop-shadow(0 0 6px ${VERDICT_META[k].color}88)`;
+    c.dataset.frac = (counts[k] / total) * 100;
+    svg.appendChild(c); segs.push(c);
+    offset += (counts[k] / total) * 100;
+  });
+  const t1 = document.createElementNS(ns, 'text');
+  t1.setAttribute('x', cx); t1.setAttribute('y', cy - 2); t1.setAttribute('text-anchor', 'middle');
+  t1.setAttribute('fill', '#eaf3ff'); t1.setAttribute('font-size', '44'); t1.setAttribute('font-weight', '820');
+  t1.setAttribute('class', 'donut-center'); t1.textContent = 'n=2';
+  const t2 = document.createElementNS(ns, 'text');
+  t2.setAttribute('x', cx); t2.setAttribute('y', cy + 24); t2.setAttribute('text-anchor', 'middle');
+  t2.setAttribute('fill', 'rgba(255,212,90,.9)'); t2.setAttribute('font-size', '12'); t2.setAttribute('letter-spacing', '0.12em');
+  t2.setAttribute('class', 'donut-center'); t2.textContent = '低置信 · 方向回检';
+  svg.appendChild(t1); svg.appendChild(t2);
+  // 动画增长
+  const animateSegs = () => {
+    if (reduce) { segs.forEach(s => s.setAttribute('stroke-dasharray', `${s.dataset.frac} ${100 - s.dataset.frac}`)); return; }
+    const t0 = performance.now(), dur = 1100;
+    function frame(now){
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      segs.forEach(s => { const f = Number(s.dataset.frac); s.setAttribute('stroke-dasharray', `${(f * e).toFixed(2)} ${(100 - f * e).toFixed(2)}`); });
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(animateSegs);
+  // 图例
+  $('donutLegend').innerHTML = order.map(k => `<div class="dl"><i style="background:${VERDICT_META[k].color};color:${VERDICT_META[k].color}"></i>${VERDICT_META[k].label}<b>${counts[k] || 0}</b></div>`).join('');
+}
+
+/* ===== 方向回检卡片 ===== */
+function renderChecks(checks){
+  const grid = $('checkGrid');
+  grid.innerHTML = checks.map((c, idx) => {
+    const vm = VERDICT_META[c.verdict] || VERDICT_META.unverifiable;
+    const isConflict = c.id === 'D1';
+    const isWide = c.id === 'D6';
+    const body = isWide ? `
+      <div class="wide-cols">
+        <div class="claim">模型锚点：${esc(c.claim)}</div>
+        <div class="obs">${esc(c.observed)}</div>
+        <div class="note">${esc(c.note)}</div>
+      </div>` : isConflict ? `
+      <div class="conflict-body">
+        <div>
+          <div class="claim"><b style="color:#ff9a94">模型假设：</b>${esc(c.claim)}</div>
+          <div class="obs">${esc(c.observed)}</div>
+        </div>
+        <div>
+          <div class="mini-compare">
+            <div class="mc-row"><span>工业增加值</span><span class="mc-track"><i style="--w:${Math.min(100, Math.abs(10.8) / 20 * 100)}%"></i></span><b>10.8% → 0.8%</b></div>
+            <div class="mc-row"><span>固定投资</span><span class="mc-track neg"><i style="--w:${Math.min(100, Math.abs(-40.7) / 50 * 100)}%"></i></span><b>-37.1% → -40.7%</b></div>
+            <div class="mc-row"><span>工业投资</span><span class="mc-track neg"><i style="--w:${Math.min(100, Math.abs(-46.1) / 50 * 100)}%"></i></span><b>2026 1-9 · -46.1%</b></div>
+          </div>
+          <div class="note" style="margin-top:10px">${esc(c.note)}</div>
+        </div>
+      </div>` : `
+      <div class="obs">${esc(c.observed)}</div>
+      <div class="note">${esc(c.note)}</div>`;
+    return `<article class="chk ${isConflict ? 'conflict' : ''} ${isWide ? 'wide' : ''}" style="transition-delay:${idx * 70}ms">
+      <div class="chk-top">
+        <span class="chk-id">${esc(c.id)} / CHECK</span>
+        <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+          <span class="conf-tag">${esc(CONF_LABEL[c.confidence] || c.confidence || '—')}</span>
+          <span class="verdict ${vm.cls}">${vm.label}</span>
+        </span>
+      </div>
+      <h3>${isConflict ? '强扩张假设 vs 2026 工业低增、投资收缩' : esc(c.claim.split('（')[0])}</h3>
+      ${isConflict ? `<div class="claim">模型假设：${esc(c.claim)}（模型设定，非实测）</div>` : ''}
+      ${body}
+    </article>`;
+  }).join('');
+}
+
+/* ===== 哑铃图：2025 vs 2026 1-9 ===== */
+function renderSlope(){
+  const svg = $('slopeChart');
+  const ns = 'http://www.w3.org/2000/svg';
+  const W = 1000, left = 160, right = 56, rowH = 62, top = 42;
+  const xmin = -50, xmax = 22;
+  const x = (v) => left + (v - xmin) / (xmax - xmin) * (W - left - right);
+  const parts = [];
+  // 竖向网格与刻度
+  [-50,-40,-30,-20,-10,0,10,20].forEach(v => {
+    parts.push(`<line class="grid-line" x1="${x(v)}" y1="${top - 12}" x2="${x(v)}" y2="${top + rowH * SERIES.length - 8}"></line>`);
+    parts.push(`<text class="axis-lab" x="${x(v)}" y="${top + rowH * SERIES.length + 12}" text-anchor="middle">${v > 0 ? '+' + v : v}%</text>`);
+  });
+  parts.push(`<line class="baseline" x1="${x(0)}" y1="${top - 16}" x2="${x(0)}" y2="${top + rowH * SERIES.length - 4}"></line>`);
+  SERIES.forEach((s, i) => {
+    const y = top + rowH * i + 24;
+    const xa = x(s.a), xb = x(s.b);
+    const delta = s.b - s.a;
+    const better = s.key === 'fai' ? (s.b > s.a) : (s.b > s.a);
+    const dcol = better ? '#4be08a' : '#ff8a75';
+    const dTxt = (delta >= 0 ? '+' : '') + delta.toFixed(1) + 'pp';
+    parts.push(`<text class="row-lab" x="0" y="${y + 4}">${esc(s.name)}</text>`);
+    parts.push(`<text class="axis-lab" x="0" y="${y + 19}">${esc(s.note)}</text>`);
+    parts.push(`<line class="row-sep" x1="0" y1="${y + 31}" x2="${W}" y2="${y + 31}"></line>`);
+    // 连线（从 2025 点长到 2026 点）
+    const dir = xb >= xa ? 1 : -1;
+    const line = `<line class="dumb-line" data-i="${i}" x1="${xa}" y1="${y}" x2="${xa}" y2="${y}" stroke="${s.color}" style="stroke-dasharray:${Math.abs(xb - xa)};stroke-dashoffset:${Math.abs(xb - xa)}"></line>`;
+    parts.push(line);
+    parts.push(`<circle class="dot25" cx="${xa}" cy="${y}" r="5" fill="#7f95b0" stroke="#04070d" stroke-width="2"></circle>`);
+    parts.push(`<circle class="dot26" cx="${xb}" cy="${y}" r="7" fill="${s.color}" stroke="#04070d" stroke-width="2" style="filter:drop-shadow(0 0 8px ${s.color}aa)"></circle>`);
+    parts.push(`<text class="val25" x="${xa + (dir > 0 ? -12 : 12)}" y="${y - 10}" text-anchor="${dir > 0 ? 'end' : 'start'}">${s.a > 0 ? '+' : ''}${s.a.toFixed(1)}%</text>`);
+    parts.push(`<text class="val26" x="${xb + (dir > 0 ? 12 : -12)}" y="${y - 10}" text-anchor="${dir > 0 ? 'start' : 'end'}">${s.b > 0 ? '+' : ''}${s.b.toFixed(1)}%</text>`);
+    parts.push(`<text class="delta-lab" x="${(xa + xb) / 2}" y="${y + 22}" text-anchor="middle" fill="${dcol}">${dTxt}</text>`);
+  });
+  svg.innerHTML = parts.join('');
+  // 生长动画：连线从 2025 长到 2026
+  const lines = [...svg.querySelectorAll('.dumb-line')];
+  if (reduce) { lines.forEach(l => l.style.strokeDashoffset = '0'); return; }
+  const t0 = performance.now(), dur = 1150;
+  function frame(now){
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    lines.forEach((l, i) => {
+      const d = Number(l.getAttribute('stroke-dasharray'));
+      l.style.strokeDashoffset = String(d * (1 - Math.min(1, Math.max(0, e * 1.15 - i * 0.06))));
+      l.style.opacity = p > i * 0.05 ? 1 : 0;
+    });
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(() => requestAnimationFrame(frame));
+}
+
+/* ===== 来源 ===== */
+function renderSources(sources){
+  $('srcList').innerHTML = (sources || []).map(s => `<div class="src"><span class="sid">${esc(s.id)}</span><span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><small>${esc(s.publisher || '')} · ${esc(s.published || '')}</small></span></div>`).join('');
+}
+
+/* ===== 更新头部指纹 ===== */
+function applyMeta(verify){
+  if (!verify) return;
+  const m = verify.model || {};
+  const v = verify.verification || {};
+  const h = (m.input_hash || '').replace('sha256:', '');
+  if (h) {
+    $('hashShort').textContent = h.slice(0, 12);
+    $('hashFull').textContent = h.slice(0, 16) + '…';
+    $('hashFull').title = m.input_hash || '';
+  }
+  const kern = String(m.kernel_version || 'kernel v1').replace('kernel ', '');
+  $('stamp').textContent = `内核 ${kern} · 参数 ${m.params_version || 'huicheng_model.v0.2'} · SEED ${m.seed || 42} · N ${Number(m.N || 20000).toLocaleString()} ｜ as-of ${v.as_of || '2026-12-30'}`;
+}
+
+/* ===== 首次进入视口：触发动画 ===== */
+function boot(){
+  const obs = new IntersectionObserver((es) => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.count').forEach(countUp);
+        if (e.target.id === 'checks' || e.target.contains(document.getElementById('slopeChart'))) {
+          // 图表动画在各自容器进入时启动
+        }
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.hero, .section').forEach(el => obs.observe(el));
+
+  // 进入时启动哑铃图
+  const slopeWrap = document.querySelector('.reality-grid');
+  if (slopeWrap) {
+    const o2 = new IntersectionObserver((es) => {
+      if (es[0].isIntersecting) { renderSlope(); o2.disconnect(); }
+    }, { threshold: 0.12 });
+    o2.observe(slopeWrap);
+  }
+}
+
+async function loadData(){
+  let verify = FALLBACK.verify, history = FALLBACK.history;
+  try {
+    const [rv, rh] = await Promise.all([
+      fetch('data/model-verify-v1.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('data/huicheng-history-series-v1.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+    if (rv && rv.verification) verify = rv;
+    if (rh && rh.sources) history = rh;
+  } catch (e) {}
+  const checks = verify.verification.directional_checks || [];
+  applyMeta(verify);
+  renderDonut(checks);
+  renderChecks(checks);
+  renderSources(history.sources);
+  boot();
+}
+loadData();
+})();
+</script>
+</body>
+</html>
