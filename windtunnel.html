@@ -305,11 +305,12 @@ a{color:inherit}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<link rel="stylesheet" href="ui/night-3d.css">
 </head>
-<body data-sn-theme="dark">
+<body class="night-windtunnel" data-sn-theme="dark">
 
 <section class="hero" id="top">
-  <img class="hero-bg" src="assets/night-hero.jpg" alt="">
+  <img class="hero-bg" src="assets/hc3d-windtunnel.jpg" alt="">
   <div class="hero-shade"></div>
   <div class="vignette"></div>
   <div class="grain"></div>
@@ -347,6 +348,7 @@ a{color:inherit}
         <div class="lock-stamp"><b>实时重算</b>同一套内核 · 种子 42<span>SEED 42 · N 20,000</span></div>
       </div>
       <div class="number-caption"><span class="line"></span><span class="txt" id="numberCaption">“六压一档”下的达标概率 · <b>2 万次蒙特卡洛重算</b></span></div>
+      <div class="plain-talk" id="plainTalk"></div>
       <div class="compare">
         <div class="compare-item base"><div class="k">无冲击基准</div><div class="v" id="baseHit">66.4<small>%</small></div></div>
         <div class="compare-item delta" id="deltaItem"><div class="k">当前组合带来的变化</div><div class="v" id="deltaHit">-50.5<small>pp</small></div></div>
@@ -442,6 +444,7 @@ a{color:inherit}
       <div class="panel-title">按杀伤力排序 <span>各压力单独加一档</span></div>
       <div class="rank-list" id="rankList"></div>
       <div class="rank-note" id="rank2-note"></div>
+      <div class="relief" id="relief"></div>
     </div>
   </div>
   <div class="conclusion" id="final"></div>
@@ -511,6 +514,8 @@ const $=id=>document.getElementById(id);
 const keys=['delay','invest','export','shen','dragon','commute'];
 const effects={delay:[0,40,90,180],invest:[0,50,110,170],export:[0,30,70,120],shen:[0,15,30,45],dragon:[0,50],commute:[0,60,120,190]};
 const names={delay:'投产延期',invest:'招商不及预期',export:'外需走弱',shen:'融深变慢',dragon:'龙头扩产落空',commute:'通勤压力'};
+/* 六压与 3D 主视觉中六色气流的对应色 */
+const PCOL={delay:'#ffb347',invest:'#2ea8ff',export:'#38e085',shen:'#a9c6ff',dragon:'#ff7a2a',commute:'#ff4d4d'};
 const levels={
   delay:['不延期','1/3晚半年','一半晚一年','关键项目晚两年'],
   invest:['100%完成','完成80%','完成60%','完成40%'],
@@ -562,7 +567,7 @@ function isAll(st,val){return keys.every(k=>st[k]===val);}
 /* ===== Dock ===== */
 function buildDock(){
   $('dock').innerHTML=keys.map((k,i)=>`<div class="pctrl" data-key="${k}">
-    <div class="pname"><span>0${i+1}</span>${names[k]}</div>
+    <div class="pname"><i class="pdot" style="--pc:${PCOL[k]}"></i><span>0${i+1}</span>${names[k]}</div>
     <div class="plevel" id="lvl-${k}"></div>
     <div class="pticks">${levels[k].map((lab,l)=>`<button type="button" class="ptick" data-key="${k}" data-level="${l}" title="${lab}" aria-label="${names[k]}：${lab}"></button>`).join('')}</div>
   </div>`).join('');
@@ -575,7 +580,7 @@ function buildDock(){
 function buildList(){
   $('plist').innerHTML=keys.map((k,i)=>`<button type="button" class="prow" data-key="${k}">
     <span class="pno">0${i+1}</span>
-    <span class="pinfo"><b>${names[k]}</b><small id="row-lvl-${k}"></small></span>
+    <span class="pinfo"><b><i class="pdot" style="--pc:${PCOL[k]}"></i>${names[k]}</b><small id="row-lvl-${k}"></small></span>
     <span class="pval" id="row-val-${k}"></span>
   </button>`).join('');
   $('plist').addEventListener('click',e=>{
@@ -685,6 +690,32 @@ $('inspLevels').addEventListener('click',e=>{
   setLevel(selected,Number(b.dataset.level));
 });
 
+/* ===== 人话翻译 + 松哪一阀 ===== */
+function talkText(hit){
+  if(hit<=0)return '说人话：这组压力下，2 万次推演没有一次摸到 1500 亿。';
+  if(hit>=50)return '说人话：这组压力下，超过一半的推演能达标（约每 10 次里有 '+Math.round(hit/10)+' 次）。';
+  const n=Math.max(2,Math.round(100/hit));
+  return '说人话：按这组压力，大约每 <b>'+n+'</b> 次推演，只有 <b>1</b> 次能摸到 1500 亿。';
+}
+function renderRelief(){
+  const box=$('relief'); if(!box)return;
+  const cur=runState(state);
+  const rows=keys.map(k=>{
+    const st2=Object.assign({},state); st2[k]=0;
+    const r=runState(st2);
+    return {k,gain:r.hit-cur.hit,to:r.hit};
+  }).sort((a,b)=>b.gain-a.gain);
+  const any=rows.some(r=>r.gain>0.05);
+  if(!any){box.innerHTML='<div class="relief-head"><b>松哪一阀</b><span>只把一压退回零档、其余五压不动</span></div><div class="relief-empty">当前六压都在最低档，没有可再松的阀。</div>';return;}
+  const max=Math.max.apply(null,rows.map(r=>r.gain));
+  box.innerHTML='<div class="relief-head"><b>松哪一阀</b><span>只把一压退回零档、其余五压不动，达标把握能回到多少</span></div>'+
+    rows.map(r=>`<div class="rl-row">
+      <span class="rl-name"><i class="pdot" style="--pc:${PCOL[r.k]}"></i>${names[r.k]}</span>
+      <span class="rl-bar"><i style="width:${Math.max(3,r.gain/max*100).toFixed(1)}%;background:${PCOL[r.k]}"></i></span>
+      <span class="rl-val">${cur.hit.toFixed(1)} → ${r.to.toFixed(1)}<small>%　+${r.gain.toFixed(1)}pp</small></span>
+    </div>`).join('');
+}
+
 /* ===== 主视觉 ===== */
 function renderHero(){
   const cur=runState(state);
@@ -693,6 +724,7 @@ function renderHero(){
   $('heroTitle').innerHTML=(all1?'六压一档，':zero?'无冲击，':'这组压力，')+'<br><span>底线在哪？</span>';
   $('numberCaption').innerHTML=(all1?'“六压一档”':zero?'“无冲击”':'“当前组合”')+'下的达标概率 · <b>2 万次蒙特卡洛重算</b>';
   $('bigHit').textContent=cur.hit.toFixed(1);
+  $('plainTalk').innerHTML=talkText(cur.hit);
   $('baseHit').innerHTML=BASE.hit.toFixed(1)+'<small>%</small>';
   const delta=cur.hit-BASE.hit;
   $('deltaHit').innerHTML=(delta>=0?'+':'')+delta.toFixed(1)+'<small>pp</small>';
@@ -712,6 +744,7 @@ function renderHero(){
   $('gaugeGap').style.top=yT+'%';
   $('gaugeGap').style.height=Math.max(0,y10-yT)+'%';
   drawHistogram($('dist'),BASE.results,cur.results,{pad:{l:54,r:54,t:42,b:18}});
+  renderRelief();
   document.querySelectorAll('[data-preset]').forEach(b=>{
     const on=(b.dataset.preset==='all1'&&all1)||(b.dataset.preset==='zero'&&zero);
     b.classList.toggle('on',on);
@@ -774,7 +807,7 @@ function renderRank(){
   rows.forEach((r,i)=>{if(lastDrop===null||Math.abs(r.drop-lastDrop)>1e-6)rank=i+1;r.rank=rank;lastDrop=r.drop;});
   const max=Math.max(...rows.map(r=>r.drop),1);
   $('rankList').innerHTML=rows.map(r=>`<div class="rk-row ${r.k==='commute'?'hot':''}">
-    <span class="rk-no">${r.rank}</span><span class="rk-name">${names[r.k]}</span>
+    <span class="rk-no">${r.rank}</span><span class="rk-name"><i class="pdot" style="--pc:${PCOL[r.k]}"></i>${names[r.k]}</span>
     <span class="rk-bar"><i style="width:${Math.max(2,r.drop/max*100).toFixed(1)}%"></i></span>
     <span class="rk-val">-${r.drop.toFixed(1)}pp</span>
   </div>`).join('');
