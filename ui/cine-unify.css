@@ -1,0 +1,139 @@
+/* 惠城产业风洞 · 黑金电影数据风统一层
+   作用：把 network / role / commute / poster / report 五页从浅色 premium 覆盖层收回到
+   与主视觉一致的黑金电影体系；只改美术与排版，不动数据、模型、评分口径。
+   加载顺序：ui.css / ui-pages.css → ui/cine.css → ui/cine-unify.css */
+
+/* ---------- 公共 ---------- */
+html:has(body.cu-page){background:#05080f!important}
+body.cu-page{background:#05080f!important;color:#e8edf3;color-scheme:dark}
+body.cu-page .cine-banner{border-bottom-color:rgba(227,189,127,.2)}
+body.cu-page .cine-banner h1.cb-title{font-weight:300}
+body.cu-page ::selection{background:rgba(227,189,127,.32);color:#fff}
+
+/* 统一滚动条（暗色） */
+body.cu-page::-webkit-scrollbar{width:10px;height:10px}
+body.cu-page::-webkit-scrollbar-thumb{background:#243247;border-radius:6px}
+body.cu-page::-webkit-scrollbar-track{background:#070b14}
+
+/* ---------- network：建构世界 ---------- */
+html:has(body.cu-network),body.cu-network{height:auto!important;min-height:100%!important;overflow:auto!important}
+body.cu-network{background:#070b18!important}
+body.cu-network .cine-banner{height:auto;min-height:clamp(370px,44vh,440px)}
+body.cu-network .scene{position:fixed;inset:0;z-index:0}
+body.cu-network .hud{height:auto!important;min-height:calc(100vh - 48px);padding-bottom:28px;overflow:visible}
+body.cu-network .main{flex:none}
+body.cu-network .stage{height:min(68vh,720px);min-height:480px;flex:none}
+body.cu-network .readcard{border-color:rgba(227,189,127,.2)}
+body.cu-network .controls{gap:10px}
+body.cu-network .stage svg{background:radial-gradient(circle at 50% 42%,#0b1730,#050a15 74%)}
+@media(max-width:1023px){
+  body.cu-network .hud{min-height:auto}
+  body.cu-network .stage{height:auto;min-height:430px}
+}
+
+/* ---------- role：你在哪 ---------- */
+html:has(body.cu-role),body.cu-role{height:auto!important;overflow:auto!important}
+body.cu-role{background:linear-gradient(180deg,#0d1729 0,#070c16 520px,#05080f 100%)!important}
+body.cu-role .cine-banner{height:auto;min-height:460px}
+body.cu-role .cine-banner .cb-in{padding-top:46px;padding-bottom:38px}
+body.cu-role .nav{display:none!important}
+body.cu-role .wrap{max-width:1240px;padding:26px 18px 44px}
+body.cu-role .wrap>h1,body.cu-role .wrap>.sub{display:none}
+body.cu-role .roles{gap:12px;margin-bottom:18px}
+body.cu-role .rc{position:relative;padding:16px 12px 14px;border-radius:14px;text-align:center;
+  background:linear-gradient(165deg,rgba(17,25,44,.94),rgba(8,13,24,.96));
+  border:1px solid rgba(227,189,127,.16);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+body.cu-role .rc:hover{transform:translateY(-2px);border-color:rgba(227,189,127,.55);box-shadow:0 14px 32px -18px rgba(0,0,0,.9)}
+body.cu-role .rc.on{border-color:rgba(227,189,127,.78);background:linear-gradient(165deg,rgba(48,39,22,.72),rgba(9,14,26,.96));
+  box-shadow:0 0 0 1px rgba(227,189,127,.2),0 16px 40px -22px rgba(227,189,127,.45)}
+body.cu-role .rc .i{width:46px;height:46px;margin:0 auto 8px;display:grid;place-items:center;font-size:0;line-height:0;
+  border-radius:13px;color:#e3bd7f;background:rgba(227,189,127,.07);border:1px solid rgba(227,189,127,.24);
+  box-shadow:inset 0 0 18px rgba(227,189,127,.06)}
+body.cu-role .rc.on .i{color:#f0d5a2;background:rgba(227,189,127,.14);border-color:rgba(227,189,127,.65);box-shadow:0 0 22px -6px rgba(227,189,127,.45)}
+body.cu-role .rc .i svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:none;border-radius:0}
+body.cu-role .rc .t{font-size:14px;font-weight:700;color:#f4f1ea;letter-spacing:.02em}
+body.cu-role .rc .s{font-size:11px;color:#8b9bb0;margin-top:3px}
+body.cu-role .card{border-radius:14px;background:linear-gradient(170deg,rgba(16,24,44,.9),rgba(8,13,24,.92));
+  border-color:rgba(227,189,127,.14)!important;box-shadow:0 18px 44px -30px rgba(0,0,0,.9)}
+body.cu-role .card b{color:#f0e7d6}
+body.cu-role .ego-svg{background:radial-gradient(circle at 50% 42%,#0d1a30,#081222 72%)!important;
+  border:1px solid rgba(227,189,127,.16)!important;border-radius:12px}
+body.cu-role .deg-cap{color:#93a2b0!important}
+body.cu-role .mut{color:#8796a8}
+body.cu-role .worry{background:rgba(42,16,22,.72);border-left:3px solid #f87171;color:#f9b4b4}
+body.cu-role .chk{border-color:rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.02)}
+body.cu-role .chk:hover,body.cu-role .chk.on{border-color:rgba(227,189,127,.55);background:rgba(227,189,127,.07)}
+body.cu-role .cmp,body.cu-role .met{border-bottom-color:rgba(255,255,255,.07)}
+body.cu-role .cmp .r.cy{color:#f0c987}
+body.cu-role .met .b{color:#8fe3b0}
+body.cu-role .disc{background:rgba(8,13,24,.7);border:1px solid rgba(255,255,255,.06);color:#7f90a3;border-radius:10px}
+@media(max-width:900px){
+  body.cu-role .cine-banner{min-height:370px}
+  body.cu-role .cine-banner .cb-in{padding:42px 24px 36px}
+  body.cu-commute .cine-banner{min-height:360px}
+  body.cu-commute .cine-banner .cb-in{padding:38px 24px 32px}
+}
+@media(max-width:800px){
+  body.cu-role .wrap{padding:18px 14px 34px}
+  body.cu-role .rc{padding:12px 8px}
+  body.cu-role .rc .i{width:38px;height:38px;border-radius:11px}
+  body.cu-role .rc .i svg{width:19px;height:19px}
+}
+
+/* ---------- commute：通勤案例 ---------- */
+body.cu-commute{background:linear-gradient(180deg,#0c1628 0,#070c16 520px,#05080f 100%)!important}
+body.cu-commute .cine-banner{height:auto!important;min-height:clamp(430px,50vh,490px)}
+body.cu-commute .cine-banner .cb-in{padding-top:40px;padding-bottom:36px}
+body.cu-commute .cine-banner h1.cb-title{font-size:clamp(34px,4.4vw,70px)}
+body.cu-commute .nav{display:none!important}
+body.cu-commute .wrap{max-width:1180px;padding:24px 18px 56px}
+body.cu-commute .wrap>.hero{display:none!important}
+body.cu-commute .console{border-radius:16px;border-color:rgba(227,189,127,.18);box-shadow:0 24px 60px -36px rgba(0,0,0,.9)}
+body.cu-commute .result-strip{border-radius:14px;border-color:rgba(227,189,127,.16)}
+
+/* ---------- poster：冲击海报 ---------- */
+html:has(body.cu-poster),body.cu-poster{height:auto!important;overflow:auto!important}
+body.cu-poster{background:radial-gradient(1200px 680px at 50% 78%,#0e1828 0%,#05080f 70%)!important;padding-bottom:56px}
+body.cu-poster .cine-banner{height:clamp(320px,40vh,430px);min-height:320px}
+body.cu-poster .cine-banner h1.cb-title{font-size:clamp(34px,4.7vw,66px)}
+body.cu-poster .poster{margin:34px auto 0;border-radius:18px;
+  box-shadow:0 0 0 1px rgba(227,189,127,.28),0 46px 120px -40px rgba(0,0,0,.95),0 0 90px -30px rgba(90,150,220,.35)}
+body.cu-poster .bignum .u{color:#93a2b0}
+@media(max-width:600px){
+  body.cu-poster{display:flex;flex-direction:column;align-items:center;padding-bottom:34px}
+  body.cu-poster .poster{zoom:.66;margin:22px 0 0;border-radius:16px}
+}
+
+/* ---------- report：分析报告 ---------- */
+body.cu-report{background:linear-gradient(180deg,#04070f 0%,#080d1c 40%,#060a16 100%)!important}
+body.cu-report .cover{border-radius:16px;box-shadow:0 30px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(227,189,127,.18)}
+/* 11 节目录条：覆盖内联白底 */
+body.cu-report div[style*="max-width:1080px"]{background:transparent!important}
+body.cu-report div[style*="max-width:1080px"]>div[style*="background:#fff"]{
+  background:linear-gradient(160deg,rgba(15,22,40,.9),rgba(8,13,24,.92))!important;
+  border:1px solid rgba(227,189,127,.2)!important;border-radius:14px!important;
+  box-shadow:0 20px 50px -34px rgba(0,0,0,.9)!important;backdrop-filter:blur(10px)}
+body.cu-report div[style*="max-width:1080px"]>div>div:first-child{color:#c9a66e!important;letter-spacing:.14em!important}
+body.cu-report a[href^="#s"]{
+  background:rgba(255,255,255,.035)!important;border:1px solid rgba(227,189,127,.2)!important;
+  color:#d5dfea!important;border-radius:999px!important;transition:all .2s ease}
+body.cu-report a[href^="#s"]:hover{background:rgba(227,189,127,.14)!important;border-color:rgba(227,189,127,.6)!important;color:#f4f1ea!important}
+/* 折叠详情块（原内联白底） */
+body.cu-report details[style*="background:#fff"],body.cu-report details[style*="background: #fff"]{
+  background:linear-gradient(170deg,rgba(15,22,40,.88),rgba(8,13,24,.9))!important;
+  border:1px solid rgba(227,189,127,.18)!important;border-radius:14px!important;color:#c8d3df}
+body.cu-report details summary{color:#e8d3ac}
+/* 头部数据小卡与正文卡片统一描边 */
+body.cu-report .metric{background:linear-gradient(165deg,rgba(17,25,44,.9),rgba(8,13,24,.92))!important;
+  border:1px solid rgba(227,189,127,.14)!important;border-radius:14px!important;box-shadow:0 16px 40px -28px rgba(0,0,0,.9)}
+body.cu-report .metric:hover{border-color:rgba(227,189,127,.45)!important}
+
+/* 报告页：小屏八项指标卡不被压成竖条 */
+@media(max-width:700px){
+  body.cu-report .scan-grid{grid-template-columns:repeat(2,1fr)!important}
+  body.cu-report .scan-grid .metric{padding:10px 10px 8px!important}
+}
+@media(max-width:520px){
+  body.cu-report .scan-verdict{flex-direction:column}
+  body.cu-report .scan-verdict .sv{width:100%}
+}
