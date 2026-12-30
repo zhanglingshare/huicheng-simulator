@@ -31,7 +31,7 @@ const six1 = HT.run(SEED, N, apply(CFG, JSON.parse(JSON.stringify(HT.DEFAULT_PAT
 const r2 = (v) => +v.toFixed(2);
 const outputs = [
   { id: 'base_hit_2030', kind: 'sim', value: r2(base.hit), unit: '%', not_forecast: true, params_version: CFG.version, assump: '五路径 μ/σ + 8% 噪声先验，SEED=42 N=20000，无压力' },
-  { id: 'base_p50_2030', kind: 'dist', value: Math.round(base.p50), unit: '亿元', not_forecast: true, params_version: CFG.version, assump: '同上；1500 亿为模型外延参考刻度，非官方目标' },
+  { id: 'base_p50_2030', kind: 'dist', value: Math.round(base.p50), unit: '亿元', not_forecast: true, params_version: CFG.version, assump: '同上；1500 亿为 2030 官方公开目标，模型仅作参考刻度，非硬约束' },
   { id: 'six1_hit_2030', kind: 'sim', value: r2(six1.hit), unit: '%', not_forecast: true, params_version: CFG.version, assump: '六压各一档（v0.2 桥梁方程与通道），SEED=42 N=20000' },
   { id: 'six1_p50_2030', kind: 'dist', value: Math.round(six1.p50), unit: '亿元', not_forecast: true, params_version: CFG.version, assump: '同上' },
   { id: 'six1_p10_2030', kind: 'dist', value: Math.round(six1.p10), unit: '亿元', not_forecast: true, params_version: CFG.version, assump: '同上' }
@@ -41,7 +41,7 @@ const outputHash = 'sha256:' + sha(JSON.stringify(outputs));
 const mv = {
   schema_version: 'model-verify-v1',
   region: 'huicheng',
-  generated_at: '2026-12-30T17:10:00+08:00',
+  generated_at: '2026-12-31T02:45:00+08:00',
   model: {
     name: '惠城情景内核',
     file: 'model.js',
@@ -49,7 +49,7 @@ const mv = {
     kernel_version: 'kernel v1',
     params_version: CFG.schema_version,
     params_file: 'models/huicheng_model.v0.2.json',
-    as_of: '2026-12-30',
+    as_of: '2026-12-31',
     seed: SEED,
     N: N,
     input_hash: inputHash,
@@ -61,7 +61,12 @@ const mv = {
     { k: 'GDP 增速 2025', v: 4.3, unit: '%（不变价）', src: '惠城区2025年统计公报（初步核算数）' },
     { k: '规上工业增加值 2025', v: 10.8, unit: '%（同比）', src: '惠城区2025年统计公报（初步核算数）' },
     { k: '地区生产总值 2026 前三季度', v: 883.46, unit: '亿元', src: '惠城区2026年前三季度经济运行数据（当期快报，非年度终值）' },
-    { k: '高新区规上工业总产值 2025（模型 BASE 锚点）', v: 632.7, unit: '亿元', src: 'model.js 口径：惠城高新区2025实测；现有官方真源仅披露全区规上工业总产值 937.92 亿，属待核验缺口（见 history gaps.G1）' }
+    { k: '规上工业增加值 2026 1-11', v: -1.4, unit: '%（同比）', src: '惠城区2026年1-11月经济运行简况（区统计局，2026-12-28）' },
+    { k: '固定资产投资 2026 1-11', v: -46.8, unit: '%（同比）', src: '惠城区2026年1-11月经济运行简况（区统计局，2026-12-28）' },
+    { k: '社会消费品零售总额 2026 1-11', v: 743.94, unit: '亿元', src: '惠城区2026年1-11月经济运行简况（区统计局，2026-12-28）' },
+    { k: '外贸进出口 2026 1-11', v: 408.8, unit: '亿元', src: '惠城区2026年1-11月经济运行简况（区统计局，2026-12-28）' },
+    { k: '区本级一般公共预算收入 2026 1-11', v: 55.92, unit: '亿元', src: '惠城区2026年1-11月经济运行简况（区统计局，2026-12-28）' },
+    { k: '高新区规上工业总产值 2025（模型 BASE 锚点）', v: 632.7, unit: '亿元', src: '惠州市人民政府 2026-02-03 公开报道：2025 年惠城高新区规上工业总产值 632.69 亿元（模型取 632.7 亿，四舍五入）' }
   ],
   outputs,
   outputs_note: '情景输出、蒙特卡洛分位为模型推演数（not_forecast=true），不进事实卡；旧口径 v0.1 快照保留在 models/ 目录。',
@@ -76,24 +81,24 @@ const mv = {
       period: '2025', metric: '规上工业增加值增速', actual: 10.8,
       actual_src: '惠城区2025年统计公报（初步核算数）',
       modeled: null, abs_err: null, rel_err: null, threshold_pct: 5, status: '待接入',
-      note: '同上，缺预测基线；2026 1-9 为累计快报（+0.8%），不能作为 2026 年度终值做点误差。'
+      note: '同上，缺预测基线；2026 1-11 为累计快报（-1.4%），不能作为 2026 年度终值做点误差。'
     }
   ],
   verification: {
-    as_of: '2026-12-30',
+    as_of: '2026-12-31',
     history_file: 'data/huicheng-history-series-v1.json',
     report_file: 'docs/模型回检与证伪报告-2026-12-30.md',
     status: 'direction_conflict_low_confidence',
     sample: {
-      observations: 2,
-      periods: ['2025 全年（初步核算）', '2026年1-9月（累计快报）'],
+      observations: 3,
+      periods: ['2025 全年（初步核算）', '2026年1-9月（累计快报）', '2026年1-11月（累计快报）'],
       note: '无 2030 实际值、无 2025 年初预测基线；样本少，全部结论低置信，只作方向回检。'
     },
     directional_checks: [
       {
         id: 'D1',
         claim: '新投产项目 μ=500、三大集群 μ=200 的强扩张假设',
-        observed: '2026 1-9 规上工业增加值 +0.8%（2025 全年 +10.8%）；固投 -40.7%、工业投资 -46.1%',
+        observed: '2026 1-11 规上工业增加值 -1.4%（2025 全年 +10.8%）；固投 -46.8%、工业投资 -49.0%',
         verdict: 'conflict',
         confidence: 'low',
         note: '方向冲突：现实工业动能与投资明显弱于强扩张叙事；但口径为全区增加值/投资，非高新区产值，且为累计快报，不自动改参。'
@@ -101,7 +106,7 @@ const mv = {
       {
         id: 'D2',
         claim: '投产延期压力通道（固投/工期是主要约束）',
-        observed: '2026 1-9 固投 -40.7%，降幅较 2025 全年 -37.1% 继续扩大',
+        observed: '2026 1-11 固投 -46.8%，降幅较 2025 全年 -37.1% 继续扩大',
         verdict: 'support',
         confidence: 'medium',
         note: '方向一致：投资收缩延续，延期风险具现实基础；无事件级因果识别。'
@@ -109,7 +114,7 @@ const mv = {
       {
         id: 'D3',
         claim: '外需走弱压力通道（作用于三大集群）',
-        observed: '2026 1-9 出口 +4.4%（较 2025 全年 +17.6% 回落），进出口 +11.4%',
+        observed: '2026 1-11 出口 +11.5%（较 2025 全年 +17.6% 回落），进出口 +16.9%',
         verdict: 'mixed',
         confidence: 'low',
         note: '出口增速回落但整体外贸仍正增长，不能判定“外需走弱”已发生；方向部分支持、强度不足。'
@@ -117,7 +122,7 @@ const mv = {
       {
         id: 'D4',
         claim: '财政/配套压力通道（影响投产与通勤配套）',
-        observed: '2026 1-9 区本级一般公共预算收入 -4.1%（2025 全年 +3.5%）',
+        observed: '2026 1-11 区本级一般公共预算收入 -5.6%（2025 全年 +3.5%）',
         verdict: 'support',
         confidence: 'medium',
         note: '财政收入转负，对配套投入形成约束，方向与 delay/commute 压力一致。'
@@ -133,26 +138,26 @@ const mv = {
       {
         id: 'D6',
         claim: 'BASE 632.7 亿（2025 高新区规上工业实测）',
-        observed: '现有官方真源（S1）仅含全区规上工业总产值 937.92 亿，无高新区字段',
-        verdict: 'gap',
-        confidence: '—',
-        note: '锚点官方原文待补；属证据缺口，不擅自改数。'
+        observed: '惠州市人民政府 2026-02-03 公开报道：2025 年惠城高新区规上工业总产值 632.69 亿元，模型取 632.7 亿为四舍五入',
+        verdict: 'support',
+        confidence: 'high',
+        note: '锚点官方原文已核实（S4）；原 G1 证据缺口关闭，不改变模型参数。'
       }
     ],
     directional_summary: {
       total: 6,
-      support: 2,
+      support: 3,
       conflict: 1,
       mixed: 1,
       unverifiable: 1,
-      gap: 1,
-      headline: '1 项方向冲突（强扩张假设 vs 2026 工业低增/投资收缩），2 项支持（延期、财政约束），1 项混合、1 项不可验证、1 项数据缺口；样本 n=2，低置信。'
+      gap: 0,
+      headline: '1 项方向冲突（强扩张假设 vs 2026 1-11 工业负增长/投资收缩），3 项支持（延期、财政约束、632.7 锚点已核实），1 项混合、1 项不可验证；样本 n=3，低置信。'
     },
     coverage: {
       status: '待接入',
       p10_p90_coverage: null,
       threshold_pct: 80,
-      note: '模型只给 2030 分布，2026 1-9 为年内累计快报，不是可对照的年度终值；不计算覆盖率，不以快报充当年终观测。'
+      note: '模型只给 2030 分布，2026 1-9/1-11 为年内累计快报，不是可对照的年度终值；不计算覆盖率，不以快报充当年终观测。'
     },
     error_gate: {
       status: '未过',
@@ -161,7 +166,7 @@ const mv = {
     action: 'none_no_auto_recalibrate',
     candidate_notes: [
       '若 2026 年报确认高新区产值明显低于 800 亿目标，可由凌哥拍板是否新增/调整压力档位或路径先验（本轮不改任何权重/阈值/参数）。',
-      '待补高新区 632.7 亿官方原文与 2025 年初预测基线后，再启用误差门与覆盖门的数值判定。'
+      '632.7 亿锚点已由 S4 官方原文核实（G1 关闭）；下一步从 2027 年起保存年度预测基线，再启用误差门与覆盖门数值判定。'
     ]
   },
   frequency: {

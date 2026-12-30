@@ -47,7 +47,7 @@ const cnt = (vd) => v.directional_checks.filter(x => x.verdict === vd).length;
 const s = v.directional_summary || {};
 const okCounts = s.total === v.directional_checks.length && s.support === cnt('support') && s.conflict === cnt('conflict') && s.mixed === cnt('mixed') && s.unverifiable === cnt('unverifiable') && s.gap === cnt('gap');
 if (!okCounts) bad('directional_summary 与明细不一致'); else ok('方向回检 ' + s.total + ' 项：支持 ' + s.support + ' / 冲突 ' + s.conflict + ' / 混合 ' + s.mixed + ' / 不可验证 ' + s.unverifiable + ' / 缺口 ' + s.gap);
-if (v.sample.observations !== 2) bad('样本量应显式标 2'); else ok('样本量显式：n=' + v.sample.observations + '（低置信）');
+if (v.sample.observations !== 3) bad('样本量应显式标 3'); else ok('样本量显式：n=' + v.sample.observations + '（低置信）');
 if (v.coverage.p10_p90_coverage !== null) bad('覆盖门不应伪造覆盖率'); else ok('覆盖门：不伪造覆盖率（' + v.coverage.status + '）');
 if (v.error_gate.status !== '未过') bad('误差门应保持未过'); else ok('误差门：' + v.error_gate.status + '（' + v.error_gate.reason + '）');
 if (!mv.backtest.every(b => b.status !== '待接入' || b.modeled === null)) bad('回测待接入项不应有 modeled'); else ok('点回测 2 项保持待接入（无预测基线，不事后拟合）');
@@ -56,7 +56,7 @@ if (!mv.backtest.every(b => b.status !== '待接入' || b.modeled === null)) bad
 const srcIds = new Set((hist.sources || []).map(x => x.id));
 if (hist.sources.some(x => !/^https?:\/\//.test(x.url))) bad('history sources 存在非法 URL'); else ok('证据源 ' + hist.sources.length + ' 个，均为官方 URL');
 if (!hist.series.every(x => srcIds.has(x.source_id))) bad('series 存在未登记 source_id'); else ok('历史序列 ' + hist.series.length + ' 条，来源 id 均可追溯');
-if (!(hist.gaps || []).some(g => g.id === 'G1' && /632\.7/.test(g.item))) bad('缺少 632.7 亿口径缺口登记'); else ok('证据缺口已登记（G1 632.7 亿官方原文待补）');
+if (!(hist.gaps || []).some(g => g.id === 'G1' && /632\.7/.test(g.item))) bad('缺少 632.7 亿口径缺口登记'); else ok('G1 632.7 亿锚点已核实关闭（官方 632.69 亿）');
 if (!fs.existsSync(path.join(ROOT, 'docs/模型回检与证伪报告-2026-12-30.md'))) bad('缺回检报告文档'); else ok('回检报告文档存在');
 const wt = fs.readFileSync(path.join(ROOT, 'windtunnel.html'), 'utf8');
 if (!/方向回检/.test(wt) || !/data\/model-verify-v1\.json/.test(wt)) bad('风洞页未接入回检摘要'); else ok('风洞页边界区已接入回检摘要与指纹显示');

@@ -354,10 +354,10 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
 
   drawSpotCharts();
   function drawSpotCharts(){
-    var fai25=parseFloat(off('fai').v)||-37.1, fai26=parseFloat(cur('fai').yoy)||-40.7;
+    var fai25=parseFloat(off('fai').v)||-37.1, fai26=parseFloat(cur('fai').yoy)||-46.8;
     var indF=(cur('fai').note||'').match(/-?\d+\.?\d*%/g);
-    var indFai=parseFloat(indF?indF[indF.length-1]:'-46.1%')||-46.1;
-    var va25=parseFloat(off('ind_va').v)||10.8, va26=parseFloat(cur('ind_va').yoy)||0.8, gdp2=parseFloat(cur('gdp2').yoy)||-1.6;
+    var indFai=parseFloat(indF?indF[indF.length-1]:'-49.0%')||-49.0;
+    var va25=parseFloat(off('ind_va').v)||10.8, va26=parseFloat(cur('ind_va').yoy)||-1.4, gdp2=parseFloat(cur('gdp2').yoy)||-1.6;
     var proj=parseFloat((cur('proj').yoy||'71.27').match(/[0-9.]+/)?.[0]||71.27), indProj=60.83;
 
     // 图1：固投跌幅三柱（向下）
@@ -415,13 +415,13 @@ h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(240,179,94,
     // 反差区：五项官方指标哑铃图
     (function(){
       var el=document.getElementById('vsDumb'); if(!el) return;
-      var pTr=parseFloat((cur('trade').yoy||'16.9').match(/[+-]?[0-9.]+/)?.[0]||11.4);
+      var pTr=parseFloat((cur('trade').yoy||'16.9').match(/[+-]?[0-9.]+/)?.[0]||16.9);
       var rows=[
         {k:'规上工业增加值',a:va25,b:va26},
         {k:'GDP 增速',a:parseFloat(off('gdp').v)||4.3,b:parseFloat(cur('gdp').yoy)||1.1},
         {k:'固定资产投资',a:fai25,b:fai26},
         {k:'外贸进出口',a:parseFloat(off('trade').v)||7.1,b:pTr},
-        {k:'区本级财政收入',a:parseFloat(off('rev').v)||3.5,b:parseFloat(cur('rev').yoy)||-4.1}
+        {k:'区本级财政收入',a:parseFloat(off('rev').v)||3.5,b:parseFloat(cur('rev').yoy)||-5.6}
       ];
       var W=640, x0=132, x1=520, dMin=-50, dMax=20, top=60, step=35;
       function X(v){return x0+(Math.max(dMin,Math.min(dMax,v))-dMin)/(dMax-dMin)*(x1-x0);}

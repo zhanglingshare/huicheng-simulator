@@ -1,7 +1,7 @@
 {
   "schema_version": "huicheng-history-series-v1",
   "region": "huicheng",
-  "generated_at": "2026-12-30T17:05:00+08:00",
+  "generated_at": "2026-12-31T02:40:00+08:00",
   "purpose": "模型外部回检用官方实际值序列（只读证据，不改模型参数）",
   "sources": [
     {
@@ -30,11 +30,11 @@
     },
     {
       "id": "S4",
-      "name": "惠城高新区2026年冲刺800亿元规上工业产值目标（市政府发布）",
+      "name": "惠城高新区：今年冲刺800亿元（2025产值632.69亿元；2026冲刺800亿、2027千亿级、2030突破1500亿）",
       "publisher": "惠州市人民政府",
       "url": "https://www.huizhou.gov.cn/zwgk/hzsz/xqyw/content/mpost_5705628.html",
       "published": "2026-02-03",
-      "note": "2026 年高新区目标 800 亿；2027 突破千亿、2030 参考刻度 1500 亿为模型外延，非官方目标"
+      "note": "2025 年惠城高新区规上工业总产值 632.69 亿元（模型取 632.7 亿）；2026 冲刺 800 亿元、2027 进入千亿级产业园区、2030 突破 1500 亿元，均为官方公开目标"
     },
     {
       "id": "S5",
@@ -43,6 +43,14 @@
       "url": "http://www.hcq.gov.cn/hcqzdlyxxgk/zdjsxm/ssqk/content/post_5872769.html",
       "published": "2026-10-16",
       "note": "全区138宗重点项目完成年度计划71.27%，产业类60.83%"
+    },
+    {
+      "id": "S6",
+      "name": "惠城区2026年1-11月经济运行简况",
+      "publisher": "惠城区统计局",
+      "url": "http://www.hcq.gov.cn/zwgk/sjfb/tjfx/content/post_5924845.html",
+      "published": "2026-12-28",
+      "note": "当期累计快报，不是年度终值；月度简况不含 GDP 核算数与重点项目进度"
     }
   ],
   "series": [
@@ -95,14 +103,17 @@
       "unit": "亿元",
       "yoy_pct": 7.1,
       "source_id": "S1",
-      "extra": { "export_yoy_pct": 17.6, "export_value": 239.0 }
+      "extra": {
+        "export_yoy_pct": 17.6,
+        "export_value": 239.0
+      }
     },
     {
       "id": "rev_2025",
       "metric": "区本级一般公共预算收入",
       "period": "2025",
       "period_type": "annual_preliminary",
-      "value": 64.60,
+      "value": 64.6,
       "unit": "亿元",
       "yoy_pct": 3.5,
       "source_id": "S1"
@@ -136,7 +147,9 @@
       "unit": "%（同比）",
       "yoy_pct": -40.7,
       "source_id": "S2",
-      "extra": { "industrial_investment_yoy_pct": -46.1 }
+      "extra": {
+        "industrial_investment_yoy_pct": -46.1
+      }
     },
     {
       "id": "trade_2026_1_9",
@@ -147,7 +160,10 @@
       "unit": "亿元",
       "yoy_pct": 11.4,
       "source_id": "S2",
-      "extra": { "export_value": 167.4, "export_yoy_pct": 4.4 }
+      "extra": {
+        "export_value": 167.4,
+        "export_yoy_pct": 4.4
+      }
     },
     {
       "id": "retail_2026_1_9",
@@ -198,7 +214,75 @@
       "unit": "%",
       "yoy_pct": null,
       "source_id": "S5",
-      "extra": { "industrial_completion_pct": 60.83, "project_count": 138 }
+      "extra": {
+        "industrial_completion_pct": 60.83,
+        "project_count": 138
+      }
+    },
+    {
+      "id": "ind_va_2026_1_11",
+      "metric": "规上工业增加值",
+      "period": "2026年1-11月",
+      "period_type": "ytd_flash",
+      "value": null,
+      "unit": "%（同比）",
+      "yoy_pct": -1.4,
+      "source_id": "S6"
+    },
+    {
+      "id": "fai_2026_1_11",
+      "metric": "固定资产投资",
+      "period": "2026年1-11月",
+      "period_type": "ytd_flash",
+      "value": null,
+      "unit": "%（同比）",
+      "yoy_pct": -46.8,
+      "source_id": "S6",
+      "extra": {
+        "industrial_investment_yoy_pct": -49.0,
+        "infrastructure_investment_yoy_pct": -36.4,
+        "realestate_investment_yoy_pct": -55.2
+      }
+    },
+    {
+      "id": "retail_2026_1_11",
+      "metric": "社会消费品零售总额",
+      "period": "2026年1-11月",
+      "period_type": "ytd_flash",
+      "value": 743.94,
+      "unit": "亿元",
+      "yoy_pct": -0.1,
+      "source_id": "S6"
+    },
+    {
+      "id": "trade_2026_1_11",
+      "metric": "外贸进出口",
+      "period": "2026年1-11月",
+      "period_type": "ytd_flash",
+      "value": 408.8,
+      "unit": "亿元",
+      "yoy_pct": 16.9,
+      "source_id": "S6",
+      "extra": {
+        "export_value": 246.0,
+        "export_yoy_pct": 11.5,
+        "import_value": 162.7,
+        "import_yoy_pct": 26.2
+      }
+    },
+    {
+      "id": "rev_2026_1_11",
+      "metric": "区本级一般公共预算收入",
+      "period": "2026年1-11月",
+      "period_type": "ytd_flash",
+      "value": 55.92,
+      "unit": "亿元",
+      "yoy_pct": -5.6,
+      "source_id": "S6",
+      "extra": {
+        "tax_value": 32.26,
+        "tax_yoy_pct": -2.0
+      }
     }
   ],
   "targets": [
@@ -209,15 +293,33 @@
       "value": 800,
       "unit": "亿元",
       "source_id": "S4",
-      "note": "官方公开目标（冲刺值），不是实测值"
+      "note": "官方公开目标（2026 冲刺 800 亿元），不是实测值"
+    },
+    {
+      "id": "target_gxq_2027",
+      "metric": "惠城高新区规上工业产值",
+      "period": "2027",
+      "value": null,
+      "unit": "千亿级园区",
+      "source_id": "S4",
+      "note": "官方原话：2027 年进入千亿级产业园区行列；不把 1000 亿当成精确目标值"
+    },
+    {
+      "id": "target_gxq_2030",
+      "metric": "惠城高新区规上工业产值",
+      "period": "2030",
+      "value": 1500,
+      "unit": "亿元",
+      "source_id": "S4",
+      "note": "官方公开目标：2030 年产值突破 1500 亿元；模型仅作参考刻度，非硬约束"
     }
   ],
   "gaps": [
     {
       "id": "G1",
       "item": "BASE 632.7 亿（2025 惠城高新区规上工业实测）",
-      "status": "gap",
-      "note": "现有 hc-viz 官方真源（S1）仅披露全区规上工业总产值 937.92 亿，未含高新区口径字段；632.7 亿作为模型输入锚点沿用自 model.js，尚待补高新区官方原文核验。"
+      "status": "verified_closed",
+      "note": "已由 S4 官方报道核实：2025 年惠城高新区规上工业总产值 632.69 亿元，模型取 632.7 亿为四舍五入；G1 关闭（2026-12-31）。"
     },
     {
       "id": "G2",
@@ -232,5 +334,5 @@
       "note": "真实出行起止数据缺失，通勤压力参数仍为第四级估算，不参与本次核对。"
     }
   ],
-  "note": "全部为官方公开数据摘录；period_type=ytd_flash 为累计快报，不能替代年度终值，也不与 annual_preliminary 直接相加或比较。"
+  "note": "全部为官方公开数据摘录；period_type=ytd_flash 为累计快报，不能替代年度终值，也不与 annual_preliminary 直接相加或比较。2026-12-31 补入 1-11 月快报并校正高新区官方目标口径。"
 }

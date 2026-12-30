@@ -1,0 +1,288 @@
+{
+  "schema_version": "hard-data-audit-v1",
+  "generated_at": "2026-12-31T02:38:06+08:00",
+  "period": "2026年1-11月",
+  "source_url": "http://www.hcq.gov.cn/zwgk/sjfb/tjfx/content/post_5924845.html",
+  "summary": {
+    "passed": 28,
+    "total": 28,
+    "findings": 0,
+    "allowed_mentions": 1
+  },
+  "checks": [
+    {
+      "check": "官方快报期间",
+      "ok": true,
+      "detail": "data.js=2026年1-11月 / live=2026年1-11月"
+    },
+    {
+      "check": "规上工业增加值",
+      "ok": true,
+      "detail": "data.js=-1.4% / 官方=-1.4%"
+    },
+    {
+      "check": "固定资产投资",
+      "ok": true,
+      "detail": "data.js=-46.8% / 官方=-46.8%"
+    },
+    {
+      "check": "社消零总额",
+      "ok": true,
+      "detail": "data.js=743.94 / 官方=743.94亿元"
+    },
+    {
+      "check": "社消零增速",
+      "ok": true,
+      "detail": "data.js=-0.1% / 官方=-0.1%"
+    },
+    {
+      "check": "进出口总额",
+      "ok": true,
+      "detail": "data.js=408.8 / 官方=408.8亿元"
+    },
+    {
+      "check": "进出口增速",
+      "ok": true,
+      "detail": "data.js=+16.9% / 官方=16.9%"
+    },
+    {
+      "check": "区本级财政收入",
+      "ok": true,
+      "detail": "data.js=55.92 / 官方=55.92亿元"
+    },
+    {
+      "check": "区本级财政增速",
+      "ok": true,
+      "detail": "data.js=-5.6% / 官方=-5.6%"
+    },
+    {
+      "check": "出口/税收附注",
+      "ok": true,
+      "detail": "HC_CURRENT 附注含出口 246 亿/+11.5%、税收 32.26 亿/-2.0%"
+    },
+    {
+      "check": "S4 官方来源",
+      "ok": true,
+      "detail": "惠城高新区：今年冲刺800亿元（2025产值632.69亿元；2026冲刺800亿、2027千亿级、2030突破1500亿）"
+    },
+    {
+      "check": "S6 1-11快报来源",
+      "ok": true,
+      "detail": "http://www.hcq.gov.cn/zwgk/sjfb/tjfx/content/post_5924845.html"
+    },
+    {
+      "check": "历史序列 ind_va_2026_1_11",
+      "ok": true,
+      "detail": "-1.4 vs -1.4"
+    },
+    {
+      "check": "历史序列 fai_2026_1_11",
+      "ok": true,
+      "detail": "-46.8 vs -46.8"
+    },
+    {
+      "check": "历史序列 retail_2026_1_11",
+      "ok": true,
+      "detail": "-0.1 vs -0.1"
+    },
+    {
+      "check": "历史序列 trade_2026_1_11",
+      "ok": true,
+      "detail": "16.9 vs 16.9"
+    },
+    {
+      "check": "历史序列 rev_2026_1_11",
+      "ok": true,
+      "detail": "-5.6 vs -5.6"
+    },
+    {
+      "check": "官方目标 2026=800",
+      "ok": true,
+      "detail": "800"
+    },
+    {
+      "check": "官方目标 2030=1500",
+      "ok": true,
+      "detail": "1500"
+    },
+    {
+      "check": "G1 632.69 已核实关闭",
+      "ok": true,
+      "detail": "verified_closed"
+    },
+    {
+      "check": "回检样本 n=3",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "check": "D6 已转支持",
+      "ok": true,
+      "detail": "D6"
+    },
+    {
+      "check": "回检无数据缺口",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "活跃文件无 820 目标",
+      "ok": true,
+      "detail": "0 处"
+    },
+    {
+      "check": "活跃文件无 1500 非官方口径",
+      "ok": true,
+      "detail": "0 处"
+    },
+    {
+      "check": "活跃文件无旧 1-9 快报数值",
+      "ok": true,
+      "detail": "0 处"
+    },
+    {
+      "check": "首页 66.4% 与模型一致",
+      "ok": true,
+      "detail": "model=66.43 / 页=66.4"
+    },
+    {
+      "check": "首页 16.4% 与模型一致",
+      "ok": true,
+      "detail": "model=16.35 / 页=16.4"
+    }
+  ],
+  "findings": [],
+  "allowed_mentions": [
+    {
+      "file": "models/changelog.md",
+      "line": 34,
+      "type": "错误口径 1500 非官方",
+      "match": "非官方目标",
+      "excerpt": "- 2027 年官方目标为 **进入千亿级产业园区行列**；2030 年官方目标为 **产值突破 1500 亿元**（此前“非官方目标/模型外延”的标注有误，已更正；模型仍只把 1500 作为参考刻度，不作为硬约束）。"
+    }
+  ],
+  "canonical": {
+    "live_facts": {
+      "ind_va_yoy": -1.4,
+      "fai_yoy": -46.8,
+      "ind_invest_yoy": -49.0,
+      "infra_invest_yoy": -36.4,
+      "realestate_invest_yoy": -55.2,
+      "retail_total_yi": 743.94,
+      "retail_yoy": -0.1,
+      "trade_total_yi": 408.8,
+      "trade_yoy": 16.9,
+      "export_total_yi": 246.0,
+      "export_yoy": 11.5,
+      "rev_total_yi": 55.92,
+      "rev_yoy": -5.6,
+      "tax_total_yi": 32.26,
+      "tax_yoy": -2.0,
+      "gdp_note": "月度经济运行简况不含 GDP 核算数；GDP 以季度发布为准"
+    },
+    "official_targets": [
+      {
+        "id": "target_gxq_2026",
+        "metric": "惠城高新区规上工业产值",
+        "period": "2026",
+        "value": 800,
+        "unit": "亿元",
+        "source_id": "S4",
+        "note": "官方公开目标（2026 冲刺 800 亿元），不是实测值"
+      },
+      {
+        "id": "target_gxq_2027",
+        "metric": "惠城高新区规上工业产值",
+        "period": "2027",
+        "value": null,
+        "unit": "千亿级园区",
+        "source_id": "S4",
+        "note": "官方原话：2027 年进入千亿级产业园区行列；不把 1000 亿当成精确目标值"
+      },
+      {
+        "id": "target_gxq_2030",
+        "metric": "惠城高新区规上工业产值",
+        "period": "2030",
+        "value": 1500,
+        "unit": "亿元",
+        "source_id": "S4",
+        "note": "官方公开目标：2030 年产值突破 1500 亿元；模型仅作参考刻度，非硬约束"
+      }
+    ],
+    "hc_current_metrics": [
+      {
+        "id": "gdp_2609",
+        "k": "地区生产总值",
+        "v": "883.46",
+        "unit": "亿元",
+        "yoy": "+1.1%",
+        "status": "b",
+        "note": "2026年1-9月核算数（月度简况未披露当季GDP）；全市 4712.55 亿、+3.7%"
+      },
+      {
+        "id": "gdp2_2609",
+        "k": "第二产业",
+        "v": "237.92",
+        "unit": "亿元",
+        "yoy": "-1.6%",
+        "status": "b",
+        "note": "2026年1-9月核算数；上半年 -4.1%，降幅收窄 2.5pct"
+      },
+      {
+        "id": "proj_2609",
+        "k": "重点项目进度",
+        "yoy": "71.27%",
+        "status": "n",
+        "note": "2026年1-9月口径（月度简况未披露）；138 宗 · 年度计划 144.59 亿 · 完成 103.05 亿 · 产业类仅 60.83%"
+      },
+      {
+        "id": "ind_va_2611",
+        "k": "规上工业增加值",
+        "yoy": "-1.4%",
+        "status": "b",
+        "note": "1-11月累计；工业投资 -49.0%"
+      },
+      {
+        "id": "fai_2611",
+        "k": "固定资产投资",
+        "yoy": "-46.8%",
+        "status": "b",
+        "note": "1-11月累计；工业投资 -49.0%、基础设施 -36.4%、房地产 -55.2%"
+      },
+      {
+        "id": "retail_2611",
+        "k": "社会消费品零售",
+        "yoy": "-0.1%",
+        "status": "n",
+        "note": "1-11月累计",
+        "v": "743.94",
+        "unit": "亿元"
+      },
+      {
+        "id": "trade_2611",
+        "k": "外贸进出口",
+        "yoy": "+16.9%",
+        "status": "n",
+        "note": "出口 246 亿、+11.5%（1-11月累计）",
+        "v": "408.8",
+        "unit": "亿元"
+      },
+      {
+        "id": "rev_2611",
+        "k": "区本级一般公共预算收入",
+        "yoy": "-5.6%",
+        "status": "b",
+        "note": "税收 32.26 亿、-2.0%（1-11月累计）",
+        "v": "55.92",
+        "unit": "亿元"
+      }
+    ],
+    "model_outputs": {
+      "base_hit_2030": 66.43,
+      "base_p50_2030": 1579,
+      "six1_hit_2030": 16.35,
+      "six1_p50_2030": 1332,
+      "six1_p10_2030": 1125
+    }
+  }
+}

@@ -329,18 +329,18 @@
       {
         id: 'econ-briefing',
         name: '规上工业运行监测',
-        rule: '若 1-10 月经济运行简况（预计 11 月下旬发布）发布时，规上工业增加值增速仍 < +2%，建议逐月调度。',
+        rule: '若最新一期经济运行简况发布时，规上工业增加值增速仍 < +2%，建议逐月调度。',
         current: {
           value: indVaVal, unit: '%',
-          label: indVaVal != null ? String(indVa.yoy) + '（1-9 月）' : '待发布',
+          label: indVaVal != null ? String(indVa.yoy) + '（' + String(indVa.period || '当期').replace(/^20\d{2}年/, '') + '）' : '待发布',
           source: indVa ? indVa.note : '',
-          evidence: 'B级·快报（2026 年 1-9 月，2026-11-03 发布）'
+          evidence: 'B级·快报（' + (indVa && indVa.period || '当期') + '，' + (indVa && indVa.released_at || '') + ' 发布）'
         },
         threshold: { operator: '<', value: 2.0, unit: '%', source: '本任务指令（用户指定监测规则）' },
         status: 'watching',
-        statusNote: '简况待发布；1-9 月已低于阈值，持续观察。',
-        action: '逐月调度（待 1-10 月简况发布后复核）',
-        evidence: '当前值来自 HC_CURRENT 规上工业快报（B级）；规则阈值来自本任务指令；1-10 月简况待发布。'
+        statusNote: (indVaVal != null && indVaVal < 2) ? '最新一期快报已低于阈值，持续观察。' : '待最新简况更新。',
+        action: '逐月调度（按最新一期简况持续复核）',
+        evidence: '当前值来自 HC_CURRENT 最新一期规上工业快报（B级）；规则阈值来自本任务指令；以官方最新发布为准。'
       },
       {
         id: 'project-industrial',
@@ -411,7 +411,7 @@
       triggers: trig,
       pedigree: [
         { param: '2025 全年指标（HC_OFFICIAL）', level: 'A级（统计公报，初步核算数）', verify: '已核验 2026-11-13' },
-        { param: '2026 1-9 月指标（HC_CURRENT）', level: 'B级（官方快报 2026-11-03）', verify: '来源已核验（口径不可与全年比较）' },
+        { param: (root.HC_CURRENT && root.HC_CURRENT.period || '当期') + '指标（HC_CURRENT）', level: 'B级（官方快报 ' + (root.HC_CURRENT && root.HC_CURRENT.released_at || '') + '）', verify: '来源已核验（口径不可与全年比较）' },
         { param: '外推噪声 σ', level: 'C级（模型假设）', verify: '待核验' },
         { param: '压力耦合系数', level: 'C级（模型假设，非因果）', verify: '待核验' },
         { param: '触发阈值（<+2% / <70% / 金澜动工）', level: '用户指定监测规则（本任务指令）', verify: '规则输入' },

@@ -147,7 +147,7 @@
     const t1 = {
       id: "econ-briefing",
       name: "规上工业运行监测",
-      rule: "若 1-10 月经济运行简况（预计 11 月下旬发布）发布时，规上工业增加值增速仍 < +2%，建议逐月调度。",
+      rule: "若最新一期经济运行简况发布时，规上工业增加值增速仍 < +2%，建议逐月调度。",
       current: {
         value: indVaYoy,
         numeric: indVaNum,
@@ -159,11 +159,13 @@
       },
       threshold: { metric: "规上工业增加值增速", op: "<", value: 2, unit: "%", source: "本任务指令" },
       status: "watching",
-      statusLabel: "简况待发布；1-9 月已低于阈值",
+      statusLabel: (indVaNum != null && indVaNum < 2)
+        ? ((root.HC_CURRENT && root.HC_CURRENT.period ? String(root.HC_CURRENT.period).replace(/^20\d{2}年/, '') : '当期') + " 已低于阈值")
+        : "待最新简况更新",
       action: "逐月调度",
       evidence: "B",
       thresholdSource: "本任务指令",
-      caliber: "1-9 月为当期累计快报，与全年口径不可直接比较；触发判断以 1-10 月简况发布时口径为准。"
+      caliber: "当期累计快报与全年口径不可直接比较；触发判断以最新一期经济运行简况口径为准。"
     };
 
     // 触发 2：重点项目产业类进度监测
@@ -258,7 +260,7 @@
       year: off.year || null
     }));
 
-    // 2026 1-9 月快报：evidence B + verify verified（快报口径不可与全年比较）
+    // 当期快报：evidence B + verify verified（快报口径不可与全年比较）
     const current = cur.metrics.map(m => ({
       id: m.id,
       k: m.k,
@@ -268,7 +270,7 @@
       note: m.note || null,
       evidence: "B",
       verify: "verified",
-      verifyNote: "快报口径不可与全年直接比较；来源已核验（2026-11-03 发布）",
+      verifyNote: "快报口径不可与全年直接比较；来源已核验（" + (cur.released_at || cur.period || "当期发布") + "）",
       source: cur.source || null,
       period: cur.period || null,
       released_at: cur.released_at || null
@@ -297,7 +299,7 @@
         records: { official: official.length, current: current.length },
         evidence: "A/B",
         verify: "verified",
-        note: "data.js 真实数据底座：2025 全年 A 级（初步核算数）+ 2026 1-9 月 B 级快报；引擎 C 级假设另列。"
+        note: "data.js 真实数据底座：2025 全年 A 级（初步核算数）+ " + (root.HC_CURRENT && root.HC_CURRENT.period || "当期") + " B 级快报；引擎 C 级假设另列。"
       });
       audit("source.load", "读取 data.js 真源，建立基线版本 v" + versionSeq, {
         counts: { official: official.length, current: current.length }

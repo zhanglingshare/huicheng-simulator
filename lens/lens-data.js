@@ -7,23 +7,23 @@
 'use strict';
 
 const LENS_META={
-  name:'惠城结构透镜', asof:'2026 年 1-9 月', released:'2026-11-03', checked:'2026-11-09',
-  note:'只呈现可向公开来源回指的事实；数据只到行业大类，算不出的部分留白。'
+  name:'惠城结构透镜', asof:'2026 年 1-11 月', released:'2026-12-28', checked:'2026-12-31',
+  note:'只呈现可向公开来源回指的事实；除标注 1-9 月的 GDP/第二产业/市级对比/重点项目外，其余为 2026 年 1-11 月快报；算不出的部分留白。'
 };
 
 /* ===== 能力底盘 · 图表数据 ===== */
 
 /* 1) 当期同比发散条形（%，按值排序：负→正） */
 const YOY_BARS=[
- {name:'工业投资',v:-46.1},
- {name:'固定资产投资',v:-40.7},
- {name:'区财政收入',v:-4.1},
- {name:'第二产业',v:-1.6},
- {name:'规上工业增加值',v:0.8},
- {name:'税收',v:1.7},
- {name:'社会消费品零售',v:2.0},
- {name:'出口',v:4.4},
- {name:'外贸进出口',v:11.4}
+ {name:'工业投资',v:-49.0},
+ {name:'固定资产投资',v:-46.8},
+ {name:'区财政收入',v:-5.6},
+ {name:'税收',v:-2.0},
+ {name:'第二产业（1-9月）',v:-1.6},
+ {name:'规上工业增加值',v:-1.4},
+ {name:'社会消费品零售',v:-0.1},
+ {name:'出口',v:11.5},
+ {name:'外贸进出口',v:16.9}
 ];
 
 /* 2) 惠城 vs 全市（同比 %） */
@@ -36,19 +36,19 @@ const CITY_COMPARE=[
 
 /* 3) 年初目标 vs 实际（%） */
 const TARGET_GAP=[
- {name:'GDP',goal:6,actual:1.1},
- {name:'规上工业',goal:9,actual:0.8},
- {name:'固定资产投资',goal:1,actual:-40.7},
- {name:'社会消费品零售',goal:6,actual:2.0},
- {name:'区财政收入',goal:3,actual:-4.1}
+ {name:'GDP（1-9月）',goal:6,actual:1.1},
+ {name:'规上工业',goal:9,actual:-1.4},
+ {name:'固定资产投资',goal:1,actual:-46.8},
+ {name:'社会消费品零售',goal:6,actual:-0.1},
+ {name:'区财政收入',goal:3,actual:-5.6}
 ];
 
 /* 4) 产业链环节状态（ok/warn/bad） */
 const CHAIN=[
- {name:'原料',state:'ok',detail:'进口 +22.6%'},
- {name:'加工制造',state:'bad',detail:'工业投资 -46.1%'},
- {name:'配套',state:'warn',detail:'基建投资 -28.3%'},
- {name:'出货',state:'ok',detail:'出口 +4.4%'}
+ {name:'原料',state:'ok',detail:'进口 +26.2%'},
+ {name:'加工制造',state:'bad',detail:'工业投资 -49.0%'},
+ {name:'配套',state:'warn',detail:'基础设施投资 -36.4%'},
+ {name:'出货',state:'ok',detail:'出口 +11.5%'}
 ];
 
 /* 5) 能力块状态灯（精简，相邻可能保留） */
@@ -78,10 +78,10 @@ const MED={beds:325,area:50900,curBeds:null};
 
 /* 主要 KPI（大数字卡） */
 const KPI=[
- {k:'社会消费品零售',v:'622.07',unit:'亿元',yoy:'+2.0%',state:'grow'},
- {k:'区本级财政收入',v:'46.05',unit:'亿元',yoy:'-4.1%',state:'shrink'},
- {k:'外贸进出口',v:'337.0',unit:'亿元',yoy:'+11.4%',state:'grow'},
- {k:'重点项目进度',v:'71.27',unit:'%',yoy:'产业类 60.83%',state:'flat'}
+ {k:'社会消费品零售',v:'743.94',unit:'亿元',yoy:'-0.1%',state:'flat'},
+ {k:'区本级财政收入',v:'55.92',unit:'亿元',yoy:'-5.6%',state:'shrink'},
+ {k:'外贸进出口',v:'408.8',unit:'亿元',yoy:'+16.9%',state:'grow'},
+ {k:'重点项目进度（1-9月）',v:'71.27',unit:'%',yoy:'产业类 60.83%',state:'flat'}
 ];
 
 /* 项目阶段（流程可视化） */
@@ -103,7 +103,9 @@ const BLANKS=[
 
 /* ===== 公开来源 ===== */
 const SOURCES=[
- {id:'L1',label:'惠城区 2026 年 1-9 月经济运行情况（区统计局，2026-11-03）',
+ {id:'L1',label:'惠城区 2026 年 1-11 月经济运行简况（区统计局，2026-12-28）',
+  url:'http://www.hcq.gov.cn/zwgk/sjfb/tjfx/content/post_5924845.html'},
+ {id:'L6',label:'惠城区 2026 年 1-9 月经济运行情况（区统计局，2026-11-03；市级对比口径）',
   url:'http://www.hcq.gov.cn/zfxxgkml/hcqtjj/ywgz/content/post_5886184.html'},
  {id:'L2',label:'惠州市第一人民医院三期用地预审批前公示（区自然资源局，2026-11-09）',
   url:'http://www.hcq.gov.cn/hzhczrzyj/gkmlpt/content/5/5890/post_5890084.html'},

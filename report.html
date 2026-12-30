@@ -460,7 +460,7 @@ svg{max-width:100%;height:auto}
     </div>
     <div class="future-flex">
       <div>
-        <div class="cap" style="margin-bottom:6px">产值（亿元，高新区规上工业口径）· 白点＝2025 实测锚点（高新区 632.7 亿），灰虚线＝线性参考（非逐年预测），彩色扇形＝2028→2030 <b>可能范围</b>（仅 2030 端点 偏低 10% / 偏高 10% 为模型真实分布，2028–2029 为视觉引导、不代表逐年概率），黄线＝中间的典型值，金虚线＝1500 亿模型参考刻度（非官方目标）</div>
+        <div class="cap" style="margin-bottom:6px">产值（亿元，高新区规上工业口径）· 白点＝2025 实测锚点（高新区 632.7 亿），灰虚线＝线性参考（非逐年预测），彩色扇形＝2028→2030 <b>可能范围</b>（仅 2030 端点 偏低 10% / 偏高 10% 为模型真实分布，2028–2029 为视觉引导、不代表逐年概率），黄线＝中间的典型值，金虚线＝1500 亿（2030 官方目标，模型参考刻度）</div>
         <div style="height:320px"><canvas id="futureMain"></canvas></div>
       </div>
       <div class="future-panel">
@@ -1073,7 +1073,7 @@ new Chart(document.getElementById('shockP').getContext('2d'),{
         borderColor:(ctx)=>ctx.dataIndex>=3?SC[0].color:'transparent',borderWidth:1.6,pointRadius:0,pointHoverRadius:0,fill:false,order:6,tension:0},
       {type:'line',label:'中间值轨迹',data:coneData(res[0],'p50'),borderColor:(ctx)=>ctx.dataIndex>=3?'#fbbf24':'transparent',borderWidth:2.2,pointRadius:0,pointHoverRadius:0,fill:false,order:5,spanGaps:true},
       {type:'line',label:'线性参考（非逐年预测）',data:refLine.slice(),borderColor:'#94a3b8',borderDash:[6,5],pointRadius:0,pointHoverRadius:0,borderWidth:1.6,order:4,spanGaps:true},
-      {type:'line',label:'1500亿参考刻度（非官方目标）',data:YRS.map(()=>1500),borderColor:'#fbbf24',borderDash:[2,4],pointRadius:0,borderWidth:1.4,order:3},
+      {type:'line',label:'1500亿（2030官方目标/模型参考）',data:YRS.map(()=>1500),borderColor:'#fbbf24',borderDash:[2,4],pointRadius:0,borderWidth:1.4,order:3},
       {type:'scatter',label:'2025实测锚点',data:[HT.BASE,null,null,null,null,null],backgroundColor:'#fff',pointRadius:6,borderColor:'#38bdf8',borderWidth:2,order:2}
     ]},
     options:{responsive:true,maintainAspectRatio:false,
@@ -1266,15 +1266,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
 })();
 </script>
 <!-- 百度统计：去 mtj.baidu.com 注册后替换 YOUR_ID -->
-<script>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?YOUR_ID";
-  var s = document.getElementsByTagName("script")[0]; 
-  s.parentNode.insertBefore(hm, s);
-})();
-</script>
 <script src="ui/ui.js" defer></script>
 <script src="ui/site-nav.js"></script>
 <script>
