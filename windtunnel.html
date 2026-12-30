@@ -481,19 +481,19 @@ a{color:inherit}
       <div class="gno">GATE 01</div>
       <div class="gnm">误差门 <span class="gst">未过</span></div>
       <div class="grd">缺基线<i>无法回测</i></div>
-      <div class="gds">判据：回测相对误差 ≤ 5%。当前内核未留存 2025 年初预测值，回测两项状态均为“待接入”。</div>
+      <div class="gds">判据：回测相对误差 ≤ 5%。内核未留存 2025 年初预测值，可计算点误差 0 项（2 项“待接入”）；2026 1-9 为累计快报，不冒充年度终值。</div>
     </div>
     <div class="gate amber">
       <div class="gno">GATE 02</div>
       <div class="gnm">覆盖门 <span class="gst">待测算</span></div>
       <div class="grd">—<i>区间待跑</i></div>
-      <div class="gds">判据：P10–P90 覆盖实测值 ≥ 80%。分布尚未接入本页，低于 80% 直接判“区间过窄”。</div>
+      <div class="gds">判据：P10–P90 覆盖实测值 ≥ 80%。模型只给 2030 分布，2030 实际值不存在；2026 1-9 只能做方向回检（样本 n=2，低置信），不计算覆盖率。</div>
     </div>
     <div class="gate green">
       <div class="gno">GATE 03</div>
       <div class="gnm">指纹门 <span class="gst">通过</span></div>
-      <div class="grd">未变<i>不重跑</i></div>
-      <div class="gds">输入与上一版一致（种子 42 / 2 万次）。参数、数据版本、种子都没动 → 输出应保持上一版。</div>
+      <div class="grd">已锁定<i>可复算</i></div>
+      <div class="gds">内核 v1 + 参数 huicheng_model.v0.2 + 种子 42 / 2 万次的 input_hash 已登记在 data/model-verify-v1.json，可用 scripts/gen_model_verify.js 复算。</div>
     </div>
   </div>
 
@@ -504,7 +504,8 @@ a{color:inherit}
       ① 参数敏感性（见⑤未来页）：逐个参数 ±20% 扰动，其他不变，看达标概率和中位产值变多少。回答的是“哪个参数最敏感”。<br>
       ② 受控场景压测（本页）：注入具体现实事件（投产延期、招商不及预期、通勤堵塞等），看系统怎么反应。回答的是“如果这件事发生，会怎样”。<br>
       前者是参数微分，后者是事件注入。两把尺子，两个问题，不放在同一个排序里比。<br><br>
-      损失量是按模型设定算出来的，不是实测；具体通勤流量缺真实出行起止数据，为第四级估算。不测极端黑天鹅（战争、重大疫情、金融危机）。
+      损失量是按模型设定算出来的，不是实测；具体通勤流量缺真实出行起止数据，为第四级估算。不测极端黑天鹅（战争、重大疫情、金融危机）。<br><br>
+      <b>2026-12-30 外部回检（低置信）：</b>官方实际值样本 n=2（2025 全年、2026 1-9 累计快报）；方向回检 6 项：支持 2 · <b>冲突 1</b>（强扩张假设 vs 2026 工业增加值 +0.8%、固投 -40.7%）· 混合 1 · 不可验证 1 · 数据缺口 1（632.7 亿高新区口径待补官方原文）。覆盖率不可计算，未改任何参数；详见 docs/模型回检与证伪报告-2026-12-30.md。
       <div class="fold-asof">
         <span id="wt-asof">as-of —</span>
         <span class="g">判据与阈值见 docs/change-rubric.md</span>
@@ -961,7 +962,9 @@ try{
   fetch('data/model-verify-v1.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
     if(!d)return;const el=$('wt-asof');if(!el)return;
     const t=(d.generated_at||'').replace('T',' ').slice(0,16);
-    el.textContent='as-of '+(t||'—')+' ｜ 模型 '+((d.model&&d.model.version)||'—')+' ｜ 回测 '+((d.backtest||[]).length)+' 项待接入 ｜ 本次更新 0 项（no-op）';
+    const v=d.verification||{}, ds=(v.directional_checks||[]), conf=ds.filter(x=>x.verdict==='conflict').length;
+    const h=((d.model&&d.model.input_hash)||'').replace('sha256:','').slice(0,12);
+    el.textContent='as-of '+(t||'—')+' ｜ 模型 '+((d.model&&d.model.version)||'—')+' ｜ 指纹 '+(h||'—')+' ｜ 点回测 '+((d.backtest||[]).length)+' 项待接入 ｜ 方向回检 '+ds.length+' 项（冲突 '+conf+'，低置信）｜ 未自动改参';
   }).catch(()=>{});
 }catch(e){}
 })();

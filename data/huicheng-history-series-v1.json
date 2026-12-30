@@ -1,0 +1,236 @@
+{
+  "schema_version": "huicheng-history-series-v1",
+  "region": "huicheng",
+  "generated_at": "2026-12-30T17:05:00+08:00",
+  "purpose": "模型外部回检用官方实际值序列（只读证据，不改模型参数）",
+  "sources": [
+    {
+      "id": "S1",
+      "name": "惠城区2025年国民经济和社会发展统计公报",
+      "publisher": "惠城区统计局",
+      "url": "https://www.hcq.gov.cn/ecgk/jjfz/content/post_5705666.html",
+      "published": "2026",
+      "note": "2025 全年初步核算数；规上工业总产值/增加值是两个口径"
+    },
+    {
+      "id": "S2",
+      "name": "惠城区2026年前三季度经济运行数据（2026年1-9月）",
+      "publisher": "惠城区统计局",
+      "url": "http://www.hcq.gov.cn/zfxxgkml/hcqtjj/ywgz/content/post_5886184.html",
+      "published": "2026-11-03",
+      "note": "当期累计快报，不是年度终值，不与全年增速直接比较"
+    },
+    {
+      "id": "S3",
+      "name": "惠城区2026年1-8月经济运行简况",
+      "publisher": "惠城区统计局",
+      "url": "http://www.hcq.gov.cn/hzhctjj/gkmlpt/content/5/5864/mpost_5864154.html",
+      "published": "2026-10-08",
+      "note": "月度趋势参考，非年度锚点"
+    },
+    {
+      "id": "S4",
+      "name": "惠城高新区2026年冲刺800亿元规上工业产值目标（市政府发布）",
+      "publisher": "惠州市人民政府",
+      "url": "https://www.huizhou.gov.cn/zwgk/hzsz/xqyw/content/mpost_5705628.html",
+      "published": "2026-02-03",
+      "note": "2026 年高新区目标 800 亿；2027 突破千亿、2030 参考刻度 1500 亿为模型外延，非官方目标"
+    },
+    {
+      "id": "S5",
+      "name": "惠城区2026年1-9月重点项目进度",
+      "publisher": "惠城区人民政府",
+      "url": "http://www.hcq.gov.cn/hcqzdlyxxgk/zdjsxm/ssqk/content/post_5872769.html",
+      "published": "2026-10-16",
+      "note": "全区138宗重点项目完成年度计划71.27%，产业类60.83%"
+    }
+  ],
+  "series": [
+    {
+      "id": "gdp_2025",
+      "metric": "地区生产总值",
+      "period": "2025",
+      "period_type": "annual_preliminary",
+      "value": 1203.33,
+      "unit": "亿元",
+      "yoy_pct": 4.3,
+      "source_id": "S1"
+    },
+    {
+      "id": "ind_output_2025",
+      "metric": "规上工业总产值（全区）",
+      "period": "2025",
+      "period_type": "annual_preliminary",
+      "value": 937.92,
+      "unit": "亿元",
+      "yoy_pct": 9.6,
+      "source_id": "S1"
+    },
+    {
+      "id": "ind_va_2025",
+      "metric": "规上工业增加值（全区）",
+      "period": "2025",
+      "period_type": "annual_preliminary",
+      "value": null,
+      "unit": "%（同比）",
+      "yoy_pct": 10.8,
+      "source_id": "S1"
+    },
+    {
+      "id": "fai_2025",
+      "metric": "固定资产投资（全区）",
+      "period": "2025",
+      "period_type": "annual_preliminary",
+      "value": null,
+      "unit": "%（同比）",
+      "yoy_pct": -37.1,
+      "source_id": "S1"
+    },
+    {
+      "id": "trade_2025",
+      "metric": "货物进出口（全区）",
+      "period": "2025",
+      "period_type": "annual_preliminary",
+      "value": 383.6,
+      "unit": "亿元",
+      "yoy_pct": 7.1,
+      "source_id": "S1",
+      "extra": { "export_yoy_pct": 17.6, "export_value": 239.0 }
+    },
+    {
+      "id": "rev_2025",
+      "metric": "区本级一般公共预算收入",
+      "period": "2025",
+      "period_type": "annual_preliminary",
+      "value": 64.60,
+      "unit": "亿元",
+      "yoy_pct": 3.5,
+      "source_id": "S1"
+    },
+    {
+      "id": "gdp_2026_1_9",
+      "metric": "地区生产总值",
+      "period": "2026年1-9月",
+      "period_type": "ytd_flash",
+      "value": 883.46,
+      "unit": "亿元",
+      "yoy_pct": 1.1,
+      "source_id": "S2"
+    },
+    {
+      "id": "ind_va_2026_1_9",
+      "metric": "规上工业增加值",
+      "period": "2026年1-9月",
+      "period_type": "ytd_flash",
+      "value": null,
+      "unit": "%（同比）",
+      "yoy_pct": 0.8,
+      "source_id": "S2"
+    },
+    {
+      "id": "fai_2026_1_9",
+      "metric": "固定资产投资",
+      "period": "2026年1-9月",
+      "period_type": "ytd_flash",
+      "value": null,
+      "unit": "%（同比）",
+      "yoy_pct": -40.7,
+      "source_id": "S2",
+      "extra": { "industrial_investment_yoy_pct": -46.1 }
+    },
+    {
+      "id": "trade_2026_1_9",
+      "metric": "外贸进出口",
+      "period": "2026年1-9月",
+      "period_type": "ytd_flash",
+      "value": 337.0,
+      "unit": "亿元",
+      "yoy_pct": 11.4,
+      "source_id": "S2",
+      "extra": { "export_value": 167.4, "export_yoy_pct": 4.4 }
+    },
+    {
+      "id": "retail_2026_1_9",
+      "metric": "社会消费品零售总额",
+      "period": "2026年1-9月",
+      "period_type": "ytd_flash",
+      "value": 622.07,
+      "unit": "亿元",
+      "yoy_pct": 2.0,
+      "source_id": "S2"
+    },
+    {
+      "id": "rev_2026_1_9",
+      "metric": "区本级一般公共预算收入",
+      "period": "2026年1-9月",
+      "period_type": "ytd_flash",
+      "value": 46.05,
+      "unit": "亿元",
+      "yoy_pct": -4.1,
+      "source_id": "S2"
+    },
+    {
+      "id": "ind_va_2026_1_8",
+      "metric": "规上工业增加值",
+      "period": "2026年1-8月",
+      "period_type": "ytd_flash",
+      "value": null,
+      "unit": "%（同比）",
+      "yoy_pct": 1.4,
+      "source_id": "S3"
+    },
+    {
+      "id": "fai_2026_1_8",
+      "metric": "固定资产投资",
+      "period": "2026年1-8月",
+      "period_type": "ytd_flash",
+      "value": null,
+      "unit": "%（同比）",
+      "yoy_pct": -45.4,
+      "source_id": "S3"
+    },
+    {
+      "id": "key_projects_2026_1_9",
+      "metric": "重点项目年度计划完成率",
+      "period": "2026年1-9月",
+      "period_type": "ytd_flash",
+      "value": 71.27,
+      "unit": "%",
+      "yoy_pct": null,
+      "source_id": "S5",
+      "extra": { "industrial_completion_pct": 60.83, "project_count": 138 }
+    }
+  ],
+  "targets": [
+    {
+      "id": "target_gxq_2026",
+      "metric": "惠城高新区规上工业产值",
+      "period": "2026",
+      "value": 800,
+      "unit": "亿元",
+      "source_id": "S4",
+      "note": "官方公开目标（冲刺值），不是实测值"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "item": "BASE 632.7 亿（2025 惠城高新区规上工业实测）",
+      "status": "gap",
+      "note": "现有 hc-viz 官方真源（S1）仅披露全区规上工业总产值 937.92 亿，未含高新区口径字段；632.7 亿作为模型输入锚点沿用自 model.js，尚待补高新区官方原文核验。"
+    },
+    {
+      "id": "G2",
+      "item": "2025 年初预测基线",
+      "status": "gap",
+      "note": "内核未留 2025 年初预测值，无法计算点预测误差。"
+    },
+    {
+      "id": "G3",
+      "item": "通勤流量与出行起止数据",
+      "status": "gap",
+      "note": "真实出行起止数据缺失，通勤压力参数仍为第四级估算，不参与本次核对。"
+    }
+  ],
+  "note": "全部为官方公开数据摘录；period_type=ytd_flash 为累计快报，不能替代年度终值，也不与 annual_preliminary 直接相加或比较。"
+}
