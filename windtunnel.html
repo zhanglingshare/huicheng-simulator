@@ -126,6 +126,20 @@ a{color:inherit}
 .ptick:hover{background:rgba(98,243,255,.36)}
 .ptick.on{background:var(--cyan);box-shadow:0 0 12px rgba(98,243,255,.45)}
 .ptick:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.plain-assume{margin-top:8px;font-size:10.5px;color:rgba(170,194,219,.5);line-height:1.7;max-width:640px}
+.peffect{font-size:9px;color:rgba(170,194,219,.55);margin-top:5px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peffect b{color:rgba(220,232,246,.82);font-weight:600}
+.pdead{font-size:9px;color:#ffb347;margin-top:2px;line-height:1.4;display:none}
+.pdead.show{display:block}
+.ptick.dead{opacity:.22;cursor:not-allowed}
+.rl-row .tie{font-style:normal;font-size:9px;color:var(--gold);border:1px solid rgba(255,212,90,.4);border-radius:999px;padding:0 5px;margin-left:5px;vertical-align:1px}
+.relief-foot{font-size:10.5px;color:rgba(170,194,219,.52);line-height:1.65;margin-top:10px}
+.conclusion-split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.conclusion-split .cs{padding:12px 16px;border-left:2px solid var(--cyan);background:rgba(98,243,255,.045);font-size:12px;line-height:1.8;color:rgba(210,226,244,.78)}
+.conclusion-split .cs.no{border-left-color:rgba(170,194,219,.35);background:rgba(255,255,255,.025)}
+.conclusion-split .cs b{color:var(--cyan);font-size:11px;letter-spacing:.06em}
+.conclusion-split .cs.no b{color:rgba(190,214,242,.65)}
+@media(max-width:760px){.conclusion-split{grid-template-columns:1fr;gap:10px}}
 
 .chart-wrap{position:absolute;left:0;right:0;bottom:0;height:200px;z-index:8;pointer-events:none}
 #dist{position:absolute;left:0;bottom:0;width:100%;height:200px}
@@ -260,7 +274,7 @@ a{color:inherit}
   .gate:first-child{border-top:0}
 }
 @media(max-width:760px){
-  .hero{min-height:0;padding:82px 20px 374px}
+  .hero{min-height:0;padding:82px 20px 452px}
   .topbar{padding:16px 20px 0}
   .top-right a{display:none}
   .top-tag{font-size:8px}
@@ -344,28 +358,29 @@ a{color:inherit}
       </div>
       <h1 id="heroTitle">六压一档，<br><span>底线在哪？</span></h1>
       <div class="big-row">
-        <div class="big-number"><span id="bigHit">15.9</span><small>%</small></div>
-        <div class="lock-stamp"><b>实时重算</b>同一套内核 · 种子 42<span>SEED 42 · N 20,000</span></div>
+        <div class="big-number"><span id="bigHit">16.4</span><small>%</small></div>
+        <div class="lock-stamp"><b>实时重算</b>内核 v1 · 参数 v0.2<span>SEED 42 · N 20,000</span></div>
       </div>
       <div class="number-caption"><span class="line"></span><span class="txt" id="numberCaption">“六压一档”下的达标概率 · <b>2 万次蒙特卡洛重算</b></span></div>
       <div class="plain-talk" id="plainTalk"></div>
+      <div class="plain-assume">推演设定：五条路径 μ/σ 与六压扣减均为未标定先验（非实测）；成本、见效时间未纳入模型，本页不作判断。</div>
       <div class="compare">
         <div class="compare-item base"><div class="k">无冲击基准</div><div class="v" id="baseHit">66.4<small>%</small></div></div>
-        <div class="compare-item delta" id="deltaItem"><div class="k">当前组合带来的变化</div><div class="v" id="deltaHit">-50.5<small>pp</small></div></div>
-        <div class="compare-item"><div class="k">P50 中位</div><div class="v" id="p50">1329<small>亿</small></div></div>
+        <div class="compare-item delta" id="deltaItem"><div class="k">当前组合带来的变化</div><div class="v" id="deltaHit">-50.1<small>pp</small></div></div>
+        <div class="compare-item"><div class="k">P50 中位</div><div class="v" id="p50">1332<small>亿</small></div></div>
       </div>
     </div>
 
     <aside class="gauge" aria-label="底线刻度">
       <div class="gauge-kicker">底线 / P10</div>
-      <div class="gauge-value" id="p10">1122<small>亿</small></div>
-      <div class="gauge-sub" id="gaugeSub">最坏 10% 情况 · 离 1500 亿目标缺口 378 亿</div>
+      <div class="gauge-value" id="p10">1125<small>亿</small></div>
+      <div class="gauge-sub" id="gaugeSub">最坏 10% 情况 · 离 1500 亿目标缺口 375 亿</div>
       <div class="gauge-track">
         <div class="gauge-fill" id="gaugeFill"></div>
         <div class="gauge-gap" id="gaugeGap"></div>
         <div class="gauge-mark target" id="markTarget"><span class="lab">目标</span><span class="val">1500 亿</span></div>
-        <div class="gauge-mark p50" id="markP50"><span class="lab">P50</span><span class="val" id="gaugeP50">1329 亿</span></div>
-        <div class="gauge-mark p10" id="markP10"><span class="lab">P10</span><span class="val" id="gaugeP10">1122 亿</span></div>
+        <div class="gauge-mark p50" id="markP50"><span class="lab">P50</span><span class="val" id="gaugeP50">1332 亿</span></div>
+        <div class="gauge-mark p10" id="markP10"><span class="lab">P10</span><span class="val" id="gaugeP10">1125 亿</span></div>
       </div>
     </aside>
   </div>
@@ -449,7 +464,7 @@ a{color:inherit}
   </div>
   <div class="conclusion" id="final"></div>
   <div class="conclusion-ask">这一段要是先断，第一个被问到的是谁，你比我清楚。<span>（这一格归谁，此处不填。）</span></div>
-  <div class="conclusion-note">注：达标把握由 model.js 同一套算法（起点 632.7 亿、种子 42、2 万次）重算；“基准”指六项压力都为 0、什么都不发生的情况。损失量是按设定算出来的，不是实测。</div>
+  <div class="conclusion-note">注：达标把握由 model.js 同一套算法（内核 v1 未改，起点 632.7 亿、种子 42、2 万次）按参数版本 <b>huicheng_model.v0.2</b> 重算；“基准”指六项压力都为 0。损失量是按设定算出的反事实假设，不是实测；成本、见效时间未纳入模型。旧口径 v0.1 与本次变更记录见 models/changelog.md。边界：压力扣减为未标定先验；六压未覆盖 AI 机器人路径；招商不及预期、外需走弱、龙头扩产落空共用“三大集群”通道，融深变慢独立作用于“融深融湾”。</div>
 </section>
 
 <section class="section boundary" id="boundary">
@@ -507,43 +522,40 @@ a{color:inherit}
   </div>
 </section>
 
+<script src="hc_stats.js"></script>
+<script src="models/huicheng_model.v0.2.js"></script>
 <script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const keys=['delay','invest','export','shen','dragon','commute'];
-const effects={delay:[0,40,90,180],invest:[0,50,110,170],export:[0,30,70,120],shen:[0,15,30,45],dragon:[0,50],commute:[0,60,120,190]};
-const names={delay:'投产延期',invest:'招商不及预期',export:'外需走弱',shen:'融深变慢',dragon:'龙头扩产落空',commute:'通勤压力'};
-/* 六压与 3D 主视觉中六色气流的对应色 */
-const PCOL={delay:'#ffb347',invest:'#2ea8ff',export:'#38e085',shen:'#a9c6ff',dragon:'#ff7a2a',commute:'#ff4d4d'};
-const levels={
-  delay:['不延期','1/3晚半年','一半晚一年','关键项目晚两年'],
-  invest:['100%完成','完成80%','完成60%','完成40%'],
-  export:['维持高增长','增速降到8%','零增长','下降10%'],
-  shen:['2029如期','2030才通','2031才通','通了客流也低'],
-  dragon:['如期扩产','扩产落空'],
-  commute:['畅通','通勤+20%','通勤+40%','通勤+60%']
-};
-const notes={
-  delay:'现实苗头：固投 -37.1%、财政偏紧，工期最容易滑。',
-  invest:'现实苗头：新增规上 75 家目标不低，周边城市都在抢。',
-  export:'现实苗头：出口增速 17.6%，但全球复苏缓慢。',
-  shen:'现实苗头：深惠城际已延期至 2029。',
-  dragon:'现实苗头：龙头要扩产，但订单与产能可能不跟着来。',
-  commute:'通勤一压是双向失血：东江湾招工难，江北服务业丢消费。'
-};
-const SEED=42,N=20000;
+const CFG=window.HC_MODEL;
+if(!CFG){$('bigHit').textContent='—';console.error('huicheng_model 参数文件未加载');return;}
+const keys=Object.keys(CFG.pressures);
+const names={},PCOL={},levels={},notes={};
+keys.forEach(k=>{const p=CFG.pressures[k];names[k]=p.name;PCOL[k]=p.color;levels[k]=p.levels.map(l=>l.label);notes[k]=p.note||'';});
+const SEED=CFG.seed,N=CFG.N;
 const clone=o=>JSON.parse(JSON.stringify(o));
-const state={delay:1,invest:1,export:1,shen:1,dragon:1,commute:1};
+const state={};keys.forEach(k=>state[k]=1);
 let selected='commute';
 const cache=new Map();
 
-function applyDrop(p,key,drop){
-  if(drop<=0)return;
-  if(key==='delay'){p[0].mu=Math.max(0,p[0].mu-drop);}
-  else if(key==='invest'||key==='dragon'){p[1].mu=Math.max(0,p[1].mu-drop);}
-  else if(key==='export'||key==='shen'){p[4].mu=Math.max(0,p[4].mu-drop);}
-  else if(key==='commute'){p[3].mu=Math.max(0,p[3].mu-drop);p[0].mu=Math.max(0,p[0].mu-drop*0.3);}
+/* v0.2：桥梁方程外置在 models/huicheng_model.v0.2.json 的 drop_vec（每条路径扣减 亿元） */
+function applyLevel(p,key,level){
+  const pr=CFG.pressures[key]; if(!pr)return;
+  const lv=pr.levels[level]; if(!lv||!lv.drop_vec)return;
+  lv.drop_vec.forEach((d,i)=>{ if(d>0&&p[i]) p[i].mu=Math.max(0,p[i].mu-d); });
+}
+function muVector(st){
+  const p=clone(HT.DEFAULT_PATHS);
+  keys.forEach(k=>applyLevel(p,k,st[k]));
+  return p.map(x=>Math.round(x.mu));
+}
+function isDeadNext(st,key){
+  const maxL=levels[key].length-1;
+  if(st[key]>=maxL)return false;
+  const a=muVector(st).join(',');
+  const st2=Object.assign({},st); st2[key]=st[key]+1;
+  return muVector(st2).join(',')===a;
 }
 function sig(st){return keys.map(k=>st[k]).join('-');}
 function runPaths(p){return HT.run(SEED,N,p);}
@@ -552,14 +564,14 @@ function runState(st){
   const s=sig(st);
   if(cache.has(s))return cache.get(s);
   const p=clone(HT.DEFAULT_PATHS);
-  keys.forEach(k=>applyDrop(p,k,effects[k][st[k]]||0));
+  keys.forEach(k=>applyLevel(p,k,st[k]));
   const r=runPaths(p);cache.set(s,r);return r;
 }
 function runSingle(key,level){
   const ck='s|'+key+'|'+level;
   if(cache.has(ck))return cache.get(ck);
   const p=clone(HT.DEFAULT_PATHS);
-  applyDrop(p,key,effects[key][level]||0);
+  applyLevel(p,key,level);
   const r=runPaths(p);cache.set(ck,r);return r;
 }
 function isAll(st,val){return keys.every(k=>st[k]===val);}
@@ -570,9 +582,12 @@ function buildDock(){
     <div class="pname"><i class="pdot" style="--pc:${PCOL[k]}"></i><span>0${i+1}</span>${names[k]}</div>
     <div class="plevel" id="lvl-${k}"></div>
     <div class="pticks">${levels[k].map((lab,l)=>`<button type="button" class="ptick" data-key="${k}" data-level="${l}" title="${lab}" aria-label="${names[k]}：${lab}"></button>`).join('')}</div>
+    <div class="peffect" id="eff-${k}"></div>
+    <div class="pdead" id="dead-${k}"></div>
   </div>`).join('');
   $('dock').addEventListener('click',e=>{
     const b=e.target.closest('.ptick'); if(!b)return;
+    if(b.classList.contains('dead'))return;
     setLevel(b.dataset.key,Number(b.dataset.level));
   });
 }
@@ -589,12 +604,28 @@ function buildList(){
   });
 }
 function syncDock(){
+  const curVec=muVector(state).join(',');
   keys.forEach(k=>{
     $('lvl-'+k).textContent=levels[k][state[k]];
+    const lv=CFG.pressures[k].levels[state[k]];
+    const parts=[];
+    if(lv&&lv.drop_vec){
+      lv.drop_vec.forEach((d,i)=>{ if(d>0){ const q=HT.DEFAULT_PATHS[i]; parts.push(q.name+' '+q.mu+'→'+Math.max(0,Math.round(q.mu-d))+' 亿'); } });
+    }
+    $('eff-'+k).innerHTML=parts.length?('实际作用：'+parts.join(' · ')):'实际作用：未施加';
     document.querySelectorAll(`.ptick[data-key="${k}"]`).forEach(t=>{
-      const on=Number(t.dataset.level)===state[k];
+      const l=Number(t.dataset.level);
+      const on=l===state[k];
       t.classList.toggle('on',on); t.setAttribute('aria-pressed',on?'true':'false');
+      const st2=Object.assign({},state); st2[k]=l;
+      const same=l>state[k] && muVector(st2).join(',')===curVec;
+      t.classList.toggle('dead',same);
+      t.setAttribute('title',same?'已触底：更高档位模型结果不再变化':levels[k][l]);
     });
+    const dead=isDeadNext(state,k);
+    const el=$('dead-'+k);
+    el.textContent=dead?'下一档已触底：模型结果不变':'';
+    el.classList.toggle('show',dead);
   });
 }
 function syncList(){
@@ -679,10 +710,10 @@ function drawSingle(){
   $('inspLevels').innerHTML=levels[k].map((lab,i)=>`<button type="button" class="${i===l?'on':''}" data-level="${i}">${lab}</button>`).join('');
   $('inspNote').textContent=notes[k];
   const before=clone(HT.DEFAULT_PATHS),after=clone(HT.DEFAULT_PATHS);
-  applyDrop(after,k,effects[k][l]||0);
+  applyLevel(after,k,l);
   const parts=[];
   after.forEach((p,i)=>{if(Math.abs(p.mu-before[i].mu)>.01)parts.push(p.name+' <b>'+before[i].mu+' → '+Math.round(p.mu)+'</b> 亿');});
-  $('inspMech').innerHTML=parts.length?('被打穿的路径：'+parts.join(' · ')):'未施加压力：六条路径都保持原值。';
+  $('inspMech').innerHTML=parts.length?('被打穿的路径：'+parts.join(' · ')):'未施加压力：五条路径都保持原值。';
   drawHistogram($('singleDist'),BASE.results,m.results,{pad:{l:42,r:16,t:14,b:20}});
 }
 $('inspLevels').addEventListener('click',e=>{
@@ -703,17 +734,22 @@ function renderRelief(){
   const rows=keys.map(k=>{
     const st2=Object.assign({},state); st2[k]=0;
     const r=runState(st2);
-    return {k,gain:r.hit-cur.hit,to:r.hit};
-  }).sort((a,b)=>b.gain-a.gain);
-  const any=rows.some(r=>r.gain>0.05);
-  if(!any){box.innerHTML='<div class="relief-head"><b>松哪一阀</b><span>只把一压退回零档、其余五压不动</span></div><div class="relief-empty">当前六压都在最低档，没有可再松的阀。</div>';return;}
-  const max=Math.max.apply(null,rows.map(r=>r.gain));
-  box.innerHTML='<div class="relief-head"><b>松哪一阀</b><span>只把一压退回零档、其余五压不动，达标把握能回到多少</span></div>'+
+    const ci=window.HCStats?window.HCStats.pairedDiffCI(cur.rawResults,r.rawResults,HT.TARGET):null;
+    return {k,gain:r.hit-cur.hit,to:r.hit,ci};
+  }).filter(r=>state[r.k]>0).sort((a,b)=>b.gain-a.gain);
+  if(!rows.length){box.innerHTML='<div class="relief-head"><b>松哪一阀</b><span>只把一压退回零档、其余五压不动</span></div><div class="relief-empty">当前六压都在最低档，没有可再松的阀。</div>';return;}
+  rows.forEach((r,i)=>{
+    const tied=rows.some((o,j)=>j!==i&&Math.abs(o.gain-r.gain)<0.05);
+    r.tie=tied;
+  });
+  const max=Math.max(1,Math.max.apply(null,rows.map(r=>Math.abs(r.gain))));
+  box.innerHTML='<div class="relief-head"><b>松哪一阀</b><span>只把一压退回零档、其余五压不动，达标把握能回到多少（附配对 95% 抽样区间）</span></div>'+
     rows.map(r=>`<div class="rl-row">
-      <span class="rl-name"><i class="pdot" style="--pc:${PCOL[r.k]}"></i>${names[r.k]}</span>
-      <span class="rl-bar"><i style="width:${Math.max(3,r.gain/max*100).toFixed(1)}%;background:${PCOL[r.k]}"></i></span>
-      <span class="rl-val">${cur.hit.toFixed(1)} → ${r.to.toFixed(1)}<small>%　+${r.gain.toFixed(1)}pp</small></span>
-    </div>`).join('');
+      <span class="rl-name"><i class="pdot" style="--pc:${PCOL[r.k]}"></i>${names[r.k]}${r.tie?'<em class="tie">并列</em>':''}</span>
+      <span class="rl-bar"><i style="width:${Math.max(3,Math.abs(r.gain)/max*100).toFixed(1)}%;background:${PCOL[r.k]}"></i></span>
+      <span class="rl-val">${cur.hit.toFixed(1)} → ${r.to.toFixed(1)}<small>%　${r.gain>=0?'+':''}${r.gain.toFixed(1)}pp${r.ci?' ±'+r.ci.half.toFixed(1):''}</small></span>
+    </div>`).join('')+
+    '<div class="relief-foot">排序只看“模型设定下的反事实差值”，不代表投入产出性价比；区间只覆盖 2 万次抽样的数值误差，不覆盖参数先验误差。收益差 &lt; 0.05pp 记为并列。</div>';
 }
 
 /* ===== 主视觉 ===== */
@@ -722,7 +758,11 @@ function renderHero(){
   const all1=isAll(state,1),zero=isAll(state,0);
   $('heroKicker').textContent=all1?'六压齐下 / 六压一档':zero?'无冲击 / 基准':'当前组合 / 六项压力';
   $('heroTitle').innerHTML=(all1?'六压一档，':zero?'无冲击，':'这组压力，')+'<br><span>底线在哪？</span>';
-  $('numberCaption').innerHTML=(all1?'“六压一档”':zero?'“无冲击”':'“当前组合”')+'下的达标概率 · <b>2 万次蒙特卡洛重算</b>';
+  $('numberCaption').innerHTML=(all1?'“六压一档”':zero?'“无冲击”':'“当前组合”')+'下的达标概率 · <b>2 万次蒙特卡洛重算</b>'+(()=>{
+    if(!window.HCStats)return '';
+    const ci=window.HCStats.levelCI(cur.rawResults,HT.TARGET);
+    return ' · 抽样 95% 区间 '+ci.lo.toFixed(1)+'–'+ci.hi.toFixed(1)+'%';
+  })();
   $('bigHit').textContent=cur.hit.toFixed(1);
   $('plainTalk').innerHTML=talkText(cur.hit);
   $('baseHit').innerHTML=BASE.hit.toFixed(1)+'<small>%</small>';
@@ -761,7 +801,7 @@ function drawWaterfall(){
   const vals=[BASE.hit];
   const deltas=[0];
   keys.forEach(k=>{
-    applyDrop(p,k,effects[k][state[k]]||0);
+    applyLevel(p,k,state[k]);
     const cur=HT.run(SEED,N,p).hit;
     deltas.push(prev-cur); vals.push(cur); prev=cur;
   });
@@ -801,19 +841,29 @@ function drawWaterfall(){
 function renderRank(){
   const rows=keys.map(k=>{
     const r=runSingle(k,1);
-    return {k,drop:BASE.hit-r.hit};
+    return {k,drop:BASE.hit-r.hit,hit:r.hit};
   }).sort((a,b)=>b.drop-a.drop);
   let lastDrop=null,rank=0;
   rows.forEach((r,i)=>{if(lastDrop===null||Math.abs(r.drop-lastDrop)>1e-6)rank=i+1;r.rank=rank;lastDrop=r.drop;});
+  const groupSize={};
+  rows.forEach(r=>groupSize[r.rank]=(groupSize[r.rank]||0)+1);
   const max=Math.max(...rows.map(r=>r.drop),1);
   $('rankList').innerHTML=rows.map(r=>`<div class="rk-row ${r.k==='commute'?'hot':''}">
-    <span class="rk-no">${r.rank}</span><span class="rk-name"><i class="pdot" style="--pc:${PCOL[r.k]}"></i>${names[r.k]}</span>
+    <span class="rk-no">${r.rank}</span><span class="rk-name"><i class="pdot" style="--pc:${PCOL[r.k]}"></i>${names[r.k]}${groupSize[r.rank]>1?'<em style="font-style:normal;font-size:9px;color:var(--gold);margin-left:4px">并列</em>':''}</span>
     <span class="rk-bar"><i style="width:${Math.max(2,r.drop/max*100).toFixed(1)}%"></i></span>
     <span class="rk-val">-${r.drop.toFixed(1)}pp</span>
   </div>`).join('');
+  const seen={},tieGroups=[];
+  rows.forEach(r=>{if(groupSize[r.rank]>1&&!seen[r.rank]){seen[r.rank]=1;tieGroups.push(rows.filter(x=>x.rank===r.rank).map(x=>names[x.k]).join('与'));}});
+  const tieNote=tieGroups.length?'（并列：'+tieGroups.join('；')+'）':'（无并列）';
   const cr=rows.find(r=>r.k==='commute').rank,dr=rows.find(r=>r.k==='dragon').rank;
-  $('rank2-note').innerHTML='统一按“各压力单独加一档”排序。通勤压力排<b>第'+cr+'</b>，龙头扩产落空排<b>第'+dr+'</b>（与招商不及预期并列）。';
-  $('final').innerHTML='上半场四个常规压力，规划里都在盯着，这很对。<br>但把“龙头扩产落空”和“通勤压力”也放进来排序，结果有点反常识：<b>通勤压力排第'+cr+'</b>，<b>龙头扩产落空排第'+dr+'</b>。<br>龙头扩产落空当然疼，但集群还在；可通勤路一堵，是产业招工和城市消费两个轮子一起卡。<br>通勤在规划里叫“基础设施配套”，风洞却提示它更像传动轴。好消息是——改善通勤比招大项目便宜、见效快、自己可控；风险是一堵就双向失血。这是一个被低估、性价比很高的抓手。';
+  $('rank2-note').innerHTML='统一按“各压力单独加一档”排序（龙头扩产落空仅 2 档，1 档即满档）。通勤压力排<b>第'+cr+'</b>，龙头扩产落空排<b>第'+dr+'</b>'+tieNote+'。';
+  const top=rows[0], second=rows[1];
+  const secNote=second.k==='dragon'?'（龙头扩产落空仅 2 档，1 档即满档）':'';
+  const stAll1={};keys.forEach(k=>stAll1[k]=1);
+  const topBack=runState(Object.assign({},stAll1,{[top.k]:0}));
+  $('final').innerHTML='上半场四个常规压力，规划里都在盯着，这很对。<br>但把“龙头扩产落空”和“通勤压力”也放进来排序，结果有点反常识：<b>'+names[top.k]+'排第'+top.rank+'</b>，<b>'+names[second.k]+'排第'+second.rank+'</b>'+secNote+'。<br>这不是说其他压力不重要——六压一档下六项都在把把握往下压，只是按“单独加一档”的边际杀伤，通勤和龙头排在最前。'+
+    '<div class="conclusion-split"><div class="cs"><b>模型能说的</b><br>单压一档时，'+names[top.k]+'把达标把握从 '+BASE.hit.toFixed(1)+'% 压到 '+top.hit.toFixed(1)+'%（-'+top.drop.toFixed(1)+'pp）；六压一档下把它退回零档、其余五压不动，把握从 '+runState(stAll1).hit.toFixed(1)+'% 回到 '+topBack.hit.toFixed(1)+'%（+'+Math.max(0,topBack.hit-runState(stAll1).hit).toFixed(1)+'pp）。这是同一内核下的反事实差值。</div><div class="cs no"><b>模型不能说的</b><br>改善'+names[top.k]+'要花多少钱、几年见效，当前风洞没有成本与时间变量；六压扣减额度也都是未标定先验。这一格留给决策者。</div></div>';
 }
 
 /* ===== 风动效 ===== */
